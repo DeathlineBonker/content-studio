@@ -1,54 +1,83 @@
-# Remotion video
+# ICM Motion Studio
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Workspace ICM (Interpretable Context Methodology, dari Jake Van Clief) + Remotion
+untuk membuat video animasi/motion graphics, sepenuhnya lokal di disk D.
+Ditulis untuk James sebagai manusia.
 
-Welcome to your Remotion project!
+## Membuka studio
 
-## Commands
+Buka folder `D:\Projects\icm-motion-studio` di Claude Desktop, tab **Code**,
+environment **Local**. `CLAUDE.md` adalah map/router; `CONTEXT.md` adalah pipeline
+satu tabel; contract tiap stage ada di `stages/NN_*/CONTEXT.md`.
 
-**Install Dependencies**
+## Menjalankan Remotion Studio
 
-```console
-npm i --loglevel=error
+```powershell
+npm run studio
 ```
 
-**Start Preview**
+Ini membuka Remotion Studio lokal (browser). Studio dipakai untuk menonton scene
+bersama voice, memeriksa stills, dan cek visual sebelum render final.
+(`npm run dev` adalah script scaffold untuk hal yang sama; keduanya dijalankan.)
 
-```console
-npm run dev
+## Membuat video baru
+
+1. Salin folder `_templates/video` ke `videos/YYYY-MM-DD-<slug>/` (Claude yang
+   menyalin saat diminta; template sumber tidak diubah).
+2. Kerjakan stage berurutan sesuai `CONTEXT.md` dan **berhenti di setiap
+   person check** sampai James mengok-kan.
+3. Jangan lompat ke scene sebelum voice, transcript, dan cues lulus gate.
+4. Jangan render final sebelum stills/contact sheet dibuat dan scene + voice
+   ditonton.
+
+## Urutan stage dan gate
+
+`00_source` (hanya remake/series) → `01_voice` → `02_transcript` → `03_cues` →
+`04_scene` → `05_render`. Detail tiap stage ada di `stages/NN_*/CONTEXT.md`.
+
+## Menaruh aset
+
+- Voice, music, SFX, logo, gambar, ikon, font → folder yang sesuai di `_shared/`
+  (mis. `_shared/music`, `_shared/logo`, `_shared/fonts`).
+- Setiap aset eksternal wajib dicatat di `_shared/licenses.md` (nama file, sumber,
+  lisensi, tanggal, batas penggunaan). Lisensi tidak jelas → jangan dipakai.
+- Saat scene memakai aset, salin eksplisit ke `public/_shared/...` atau
+  `public/videos/<slug>/...`; Remotion hanya membaca dari `public/` via
+  `staticFile()`.
+- Ikon UI default: `lucide-react`. Ikon brand/logo milik James: file SVG/PNG di
+  `_shared/icons` atau `_shared/logo`.
+
+## Transcribe lokal (Whisper)
+
+Model `small` multilingual sudah diunduh lokal. Command dasar:
+
+```powershell
+npx remotion whisper transcribe videos/<slug>/01_voice/voice.wav --model small --language id --output videos/<slug>/02_transcript/captions.json
 ```
 
-**Render video**
+Untuk voice Inggris pakai `--language en`. Detail dan aturan ada di
+`stages/02_transcript/CONTEXT.md`. Catatan: mesin ini memakai GPU Intel UHD 620;
+bila WebGPU gagal, stop condition stage ini berlaku (laporkan, jangan pindah ke
+cloud diam-diam).
 
-```console
-npx remotion render
-```
+## Render
 
-**Upgrade Remotion**
+- Still: `npx remotion still <CompositionId> <output.png> --frame=N`
+- Contact sheet: still PNG → tile dengan FFmpeg (lihat `stages/04_scene/CONTEXT.md`).
+- Render utama: `npx remotion render <CompositionId> <out.mp4>`
+  (pilot: `npm run render:pilot`).
+- Phone copy 540p: FFmpeg lokal dari MP4 utama (contoh di `stages/05_render/CONTEXT.md`).
+- Thumbnail: still/frame terpilih yang diverifikasi.
 
-```console
-npx remotion upgrade
-```
+## Lisensi Remotion (fakta penting)
 
-## Docs
+Remotion gratis untuk individu dan organisasi sampai 3 orang, termasuk penggunaan
+komersial. Organisasi for-profit lebih dari 3 orang membutuhkan Company License.
+Tidak ada pembelian lisensi dalam setup ini. Rujuk:
+https://www.remotion.dev/docs/license/pricing
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+## Batas scope
 
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Semua kerja lokal: render, aset, model Whisper, Git lokal. **Tanpa** GitHub,
+Cloudflare, Chrome pribadi, cloud render, layanan TTS/music/image eksternal, atau
+upload/publish — kecuali batch contract baru dari James.

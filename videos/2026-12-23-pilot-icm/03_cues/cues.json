@@ -1,0 +1,68 @@
+[
+  {
+    "id": "title",
+    "section": "title",
+    "anchor": "Satu folder. Lima stage.",
+    "startMs": 340,
+    "endMs": 3340,
+    "visual": "Judul 'ICM Motion Studio' + subtitle 'Satu folder. Lima stage.' di tengah background gelap bersih; fade in 0-500ms, fade out 3340-3700ms",
+    "text": "ICM Motion Studio",
+    "music": "none",
+    "sfx": "none"
+  },
+  {
+    "id": "voice",
+    "section": "voice",
+    "anchor": "Voice menentukan timing",
+    "startMs": 3700,
+    "endMs": 5640,
+    "visual": "Kartu 01 Voice (ikon Mic) slide-up masuk, tetap terlihat sampai akhir",
+    "text": "01 · Voice",
+    "music": "none",
+    "sfx": "none"
+  },
+  {
+    "id": "transcript",
+    "section": "transcript",
+    "anchor": "Transcript mengunci kata",
+    "startMs": 6060,
+    "endMs": 8200,
+    "visual": "Kartu 02 Transcript (ikon Captions) muncul di baris kartu",
+    "text": "02 · Transcript",
+    "music": "none",
+    "sfx": "none"
+  },
+  {
+    "id": "cues",
+    "section": "cues",
+    "anchor": "Cues menjadi storyboard",
+    "startMs": 8580,
+    "endMs": 10740,
+    "visual": "Kartu 03 Cues (ikon ListChecks) muncul di baris kartu",
+    "text": "03 · Cues",
+    "music": "none",
+    "sfx": "none"
+  },
+  {
+    "id": "scene",
+    "section": "scene",
+    "anchor": "Scene dibuat dengan Remotion",
+    "startMs": 11140,
+    "endMs": 13300,
+    "visual": "Kartu 04 Scene (ikon Clapperboard) muncul di baris kartu",
+    "text": "04 · Scene",
+    "music": "none",
+    "sfx": "none"
+  },
+  {
+    "id": "render",
+    "section": "render",
+    "anchor": "Render selesai di komputer lokal",
+    "startMs": 13680,
+    "endMs": 15360,
+    "visual": "Kartu 05 Render (ikon MonitorPlay) muncul; kelima kartu terlihat sampai akhir",
+    "text": "05 · Render",
+    "music": "none",
+    "sfx": "none"
+  }
+]

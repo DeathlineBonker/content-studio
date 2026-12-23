@@ -2,6 +2,14 @@ node_modules
 dist
 .DS_Store
 .env
+*.log
+.env.*
+!.env.example
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+videos/*/05_render/*.mp4
+videos/*/05_render/sheets/
+public/videos/
+.cache/
+whisper.cpp/

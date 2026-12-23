@@ -1,0 +1,170 @@
+[
+  {
+    "text": "Satu",
+    "startMs": 340,
+    "endMs": 760,
+    "timestampMs": 550,
+    "confidence": null
+  },
+  {
+    "text": " folder",
+    "startMs": 760,
+    "endMs": 1540,
+    "timestampMs": 1150,
+    "confidence": null
+  },
+  {
+    "text": " Lima",
+    "startMs": 2000,
+    "endMs": 2380,
+    "timestampMs": 2190,
+    "confidence": null
+  },
+  {
+    "text": " stage",
+    "startMs": 2380,
+    "endMs": 3340,
+    "timestampMs": 2860,
+    "confidence": null
+  },
+  {
+    "text": " Voice",
+    "startMs": 3700,
+    "endMs": 3940,
+    "timestampMs": 3820,
+    "confidence": null
+  },
+  {
+    "text": " Menentuk",
+    "startMs": 3940,
+    "endMs": 4400,
+    "timestampMs": 4170,
+    "confidence": null
+  },
+  {
+    "text": " &",
+    "startMs": 4400,
+    "endMs": 4640,
+    "timestampMs": 4520,
+    "confidence": null
+  },
+  {
+    "text": " Timing",
+    "startMs": 4640,
+    "endMs": 5640,
+    "timestampMs": 5140,
+    "confidence": null
+  },
+  {
+    "text": " Transcript",
+    "startMs": 6060,
+    "endMs": 6580,
+    "timestampMs": 6320,
+    "confidence": null
+  },
+  {
+    "text": " Men",
+    "startMs": 6580,
+    "endMs": 6760,
+    "timestampMs": 6670,
+    "confidence": null
+  },
+  {
+    "text": " Gun",
+    "startMs": 6760,
+    "endMs": 7040,
+    "timestampMs": 6900,
+    "confidence": null
+  },
+  {
+    "text": " Psykata",
+    "startMs": 7040,
+    "endMs": 8200,
+    "timestampMs": 7620,
+    "confidence": null
+  },
+  {
+    "text": " Qz",
+    "startMs": 8580,
+    "endMs": 8840,
+    "timestampMs": 8710,
+    "confidence": null
+  },
+  {
+    "text": " Menjadi",
+    "startMs": 8840,
+    "endMs": 9480,
+    "timestampMs": 9160,
+    "confidence": null
+  },
+  {
+    "text": " Storyboard",
+    "startMs": 9480,
+    "endMs": 10740,
+    "timestampMs": 10110,
+    "confidence": null
+  },
+  {
+    "text": " Scene",
+    "startMs": 11140,
+    "endMs": 11360,
+    "timestampMs": 11250,
+    "confidence": null
+  },
+  {
+    "text": " Daiboat",
+    "startMs": 11360,
+    "endMs": 11820,
+    "timestampMs": 11590,
+    "confidence": null
+  },
+  {
+    "text": " Dengen",
+    "startMs": 11820,
+    "endMs": 12220,
+    "timestampMs": 12020,
+    "confidence": null
+  },
+  {
+    "text": " Remotion",
+    "startMs": 12220,
+    "endMs": 13300,
+    "timestampMs": 12760,
+    "confidence": null
+  },
+  {
+    "text": " Render",
+    "startMs": 13680,
+    "endMs": 14040,
+    "timestampMs": 13860,
+    "confidence": null
+  },
+  {
+    "text": " Selisei",
+    "startMs": 14040,
+    "endMs": 14500,
+    "timestampMs": 14270,
+    "confidence": null
+  },
+  {
+    "text": " Di",
+    "startMs": 14500,
+    "endMs": 14860,
+    "timestampMs": 14680,
+    "confidence": null
+  },
+  {
+    "text": " Computer",
+    "startMs": 14860,
+    "endMs": 15280,
+    "timestampMs": 15070,
+    "confidence": null
+  },
+  {
+    "text": " Local",
+    "startMs": 15280,
+    "endMs": 15360,
+    "timestampMs": 15320,
+    "confidence": null
+  }
+]

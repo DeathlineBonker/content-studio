@@ -9,7 +9,13 @@
   },
   "private": true,
   "dependencies": {
+    "@huggingface/transformers": "4.2.0",
+    "@remotion/captions": "4.0.551",
     "@remotion/cli": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "@remotion/transitions": "4.0.551",
+    "@remotion/whisper-webgpu": "4.0.551",
+    "lucide-react": "^1.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551"
@@ -26,7 +32,12 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "whisper:models": "remotion whisper ls",
+    "whisper:install": "remotion whisper install --model small",
+    "render:pilot": "remotion render PilotIcm videos/2026-12-23-pilot-icm/05_render/2026-12-23-pilot-icm.mp4"
   },
   "allowScripts": {
     "esbuild": false
