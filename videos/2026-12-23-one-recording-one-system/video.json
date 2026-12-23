@@ -1,5 +1,5 @@
 {
-  "currentStage": "05_render",
+  "currentStage": "complete",
   "experimentId": "EXP-002",
   "language": "en",
   "outputs": {
@@ -14,7 +14,7 @@
     "02_transcript": "person-check-pass",
     "03_cues": "person-check-pass",
     "04_scene": "person-check-pass",
-    "05_render": "waiting-render"
+    "05_render": "person-check-pass"
   },
   "style": "clean-education",
   "title": "One Recording, One System",
