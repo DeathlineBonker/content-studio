@@ -13,8 +13,8 @@ Locked structure:
 05_render
 ```
 
-Current stage: `04_scene`
-Person checks: Stage 01 passed 22:13 +08; Stage 02 passed 22:42 +08; Stage 03 passed 22:50 +08.
-Next stage blocked: `05_render` until scene person check passes.
+Current stage: `05_render`
+Person checks: Stage 01 passed 22:13 +08; Stage 02 passed 22:42 +08; Stage 03 passed 22:50 +08; Stage 04 passed 23:33 +08.
+Stage 05 render authorized by James after Stage 04 pass.
 
-Do not create render outputs until Stage 04 scene person check passes.
+Render outputs belong in `05_render/`; final person check still required after render.
