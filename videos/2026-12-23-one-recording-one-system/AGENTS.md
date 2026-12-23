@@ -13,8 +13,8 @@ Locked structure:
 05_render
 ```
 
-Current stage: `02_transcript`
-Person check: Stage 01 passed by James on 2026-12-23 22:13 +08.
-Next stage blocked: `03_cues` until transcript person check passes.
+Current stage: `04_scene`
+Person checks: Stage 01 passed 22:13 +08; Stage 02 passed 22:42 +08; Stage 03 passed 22:50 +08.
+Next stage blocked: `05_render` until scene person check passes.
 
-Do not create cues, scene, or render outputs until Stage 02 transcript outputs exist and its person check passes.
+Do not create render outputs until Stage 04 scene person check passes.

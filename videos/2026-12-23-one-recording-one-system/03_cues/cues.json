@@ -1,0 +1,125 @@
+{
+  "source": "03_cues/cues.md",
+  "generated": true,
+  "fps": 30,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "durationSec": 30,
+  "music": null,
+  "captionSource": "02_transcript/captions.json",
+  "sections": [
+    {
+      "id": "input",
+      "quote": "One recording should not become",
+      "startSec": 0.06,
+      "endSec": 8.38,
+      "sceneFunction": "InputScene",
+      "beats": [
+        {
+          "id": "input",
+          "quote": "One recording should not become",
+          "startSec": 0.06,
+          "endSec": 4.48,
+          "startFrame": 2,
+          "endFrame": 134
+        },
+        {
+          "id": "input.sources",
+          "quote": "Start with a clear voice",
+          "startSec": 4.48,
+          "endSec": 8.38,
+          "startFrame": 134,
+          "endFrame": 251
+        }
+      ],
+      "startFrame": 2,
+      "endFrame": 251
+    },
+    {
+      "id": "emphasis",
+      "quote": "add motion graphics",
+      "startSec": 8.38,
+      "endSec": 12.13,
+      "sceneFunction": "EmphasisScene",
+      "beats": [
+        {
+          "id": "emphasis",
+          "quote": "add motion graphics",
+          "startSec": 8.38,
+          "endSec": 12.13,
+          "startFrame": 251,
+          "endFrame": 364
+        }
+      ],
+      "startFrame": 251,
+      "endFrame": 364
+    },
+    {
+      "id": "outputs",
+      "quote": "turn one weekly episode",
+      "startSec": 12.13,
+      "endSec": 17.88,
+      "sceneFunction": "OutputsScene",
+      "beats": [
+        {
+          "id": "outputs",
+          "quote": "turn one weekly episode",
+          "startSec": 12.13,
+          "endSec": 17.88,
+          "startFrame": 364,
+          "endFrame": 536
+        }
+      ],
+      "startFrame": 364,
+      "endFrame": 536
+    },
+    {
+      "id": "repository",
+      "quote": "The repository holds the recipe",
+      "startSec": 17.88,
+      "endSec": 26.44,
+      "sceneFunction": "RepositoryScene",
+      "beats": [
+        {
+          "id": "repository",
+          "quote": "The repository holds the recipe",
+          "startSec": 17.88,
+          "endSec": 23.07,
+          "startFrame": 536,
+          "endFrame": 692
+        },
+        {
+          "id": "repository.repeat",
+          "quote": "team can repeat the process",
+          "startSec": 23.07,
+          "endSec": 26.44,
+          "startFrame": 692,
+          "endFrame": 793
+        }
+      ],
+      "startFrame": 536,
+      "endFrame": 793
+    },
+    {
+      "id": "outro",
+      "quote": null,
+      "startSec": 26.44,
+      "endSec": 30.0,
+      "sceneFunction": "OutroScene",
+      "beats": [
+        {
+          "id": "outro",
+          "quote": null,
+          "startSec": 26.44,
+          "endSec": 30.0,
+          "startFrame": 793,
+          "endFrame": 900
+        }
+      ],
+      "startFrame": 793,
+      "endFrame": 900
+    }
+  ]
+}

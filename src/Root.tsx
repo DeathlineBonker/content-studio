@@ -5,6 +5,7 @@ import {
   PilotIcmScene,
   VOICE_SECONDS,
 } from "../videos/2026-12-23-pilot-icm/04_scene/Scene";
+import {ONE_RECORDING_FRAMES, OneRecordingOneSystemScene} from "../videos/2026-12-23-one-recording-one-system/04_scene/Scene";
 import {
   CONTENT_ENGINE_30S_FRAMES,
   ContentEngine30sScene,
@@ -26,6 +27,14 @@ export const RemotionRoot: React.FC = () => {
         id="ContentEngine30s"
         component={ContentEngine30sScene}
         durationInFrames={CONTENT_ENGINE_30S_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="OneRecordingOneSystem"
+        component={OneRecordingOneSystemScene}
+        durationInFrames={ONE_RECORDING_FRAMES}
         fps={30}
         width={1920}
         height={1080}

@@ -1,0 +1,555 @@
+[
+  {
+    "text": "One",
+    "startMs": 60,
+    "endMs": 220,
+    "timestampMs": 300,
+    "confidence": 0.892859
+  },
+  {
+    "text": " recording",
+    "startMs": 220,
+    "endMs": 870,
+    "timestampMs": 640,
+    "confidence": 0.987767
+  },
+  {
+    "text": " should",
+    "startMs": 870,
+    "endMs": 1320,
+    "timestampMs": 940,
+    "confidence": 0.995957
+  },
+  {
+    "text": " not",
+    "startMs": 1320,
+    "endMs": 1540,
+    "timestampMs": 1320,
+    "confidence": 0.944894
+  },
+  {
+    "text": " become",
+    "startMs": 1540,
+    "endMs": 1980,
+    "timestampMs": 1720,
+    "confidence": 0.992843
+  },
+  {
+    "text": " one",
+    "startMs": 1980,
+    "endMs": 2200,
+    "timestampMs": 2100,
+    "confidence": 0.990966
+  },
+  {
+    "text": " video",
+    "startMs": 2200,
+    "endMs": 2560,
+    "timestampMs": 2480,
+    "confidence": 0.998605
+  },
+  {
+    "text": ".",
+    "startMs": 2560,
+    "endMs": 2800,
+    "timestampMs": 2820,
+    "confidence": 0.694566
+  },
+  {
+    "text": " It",
+    "startMs": 2800,
+    "endMs": 3090,
+    "timestampMs": 2960,
+    "confidence": 0.99902
+  },
+  {
+    "text": " should",
+    "startMs": 3090,
+    "endMs": 3380,
+    "timestampMs": 3200,
+    "confidence": 0.999378
+  },
+  {
+    "text": " become",
+    "startMs": 3380,
+    "endMs": 3760,
+    "timestampMs": 3440,
+    "confidence": 0.998011
+  },
+  {
+    "text": " a",
+    "startMs": 3760,
+    "endMs": 3830,
+    "timestampMs": 3600,
+    "confidence": 0.99923
+  },
+  {
+    "text": " system",
+    "startMs": 3830,
+    "endMs": 4480,
+    "timestampMs": 3980,
+    "confidence": 0.999561
+  },
+  {
+    "text": ".",
+    "startMs": 4480,
+    "endMs": 4480,
+    "timestampMs": 4540,
+    "confidence": 0.895021
+  },
+  {
+    "text": " Start",
+    "startMs": 4480,
+    "endMs": 4820,
+    "timestampMs": 4680,
+    "confidence": 0.999153
+  },
+  {
+    "text": " with",
+    "startMs": 4820,
+    "endMs": 5090,
+    "timestampMs": 4920,
+    "confidence": 0.999519
+  },
+  {
+    "text": " a",
+    "startMs": 5090,
+    "endMs": 5200,
+    "timestampMs": 5080,
+    "confidence": 0.997147
+  },
+  {
+    "text": " clear",
+    "startMs": 5200,
+    "endMs": 5510,
+    "timestampMs": 5340,
+    "confidence": 0.98092
+  },
+  {
+    "text": " voice",
+    "startMs": 5510,
+    "endMs": 5820,
+    "timestampMs": 5780,
+    "confidence": 0.998776
+  },
+  {
+    "text": ",",
+    "startMs": 5820,
+    "endMs": 5990,
+    "timestampMs": 6080,
+    "confidence": 0.985263
+  },
+  {
+    "text": " a",
+    "startMs": 5990,
+    "endMs": 6060,
+    "timestampMs": 6100,
+    "confidence": 0.784032
+  },
+  {
+    "text": " screen",
+    "startMs": 6060,
+    "endMs": 6440,
+    "timestampMs": 6460,
+    "confidence": 0.9983
+  },
+  {
+    "text": " recording",
+    "startMs": 6440,
+    "endMs": 7030,
+    "timestampMs": 6880,
+    "confidence": 0.99771
+  },
+  {
+    "text": " or",
+    "startMs": 7030,
+    "endMs": 7250,
+    "timestampMs": 7140,
+    "confidence": 0.443006
+  },
+  {
+    "text": " raw",
+    "startMs": 7250,
+    "endMs": 7570,
+    "timestampMs": 7440,
+    "confidence": 0.97169
+  },
+  {
+    "text": " footage",
+    "startMs": 7570,
+    "endMs": 8380,
+    "timestampMs": 7800,
+    "confidence": 0.996004
+  },
+  {
+    "text": ",",
+    "startMs": 8380,
+    "endMs": 8380,
+    "timestampMs": 8320,
+    "confidence": 0.57423
+  },
+  {
+    "text": " add",
+    "startMs": 8380,
+    "endMs": 8610,
+    "timestampMs": 8660,
+    "confidence": 0.996455
+  },
+  {
+    "text": " motion",
+    "startMs": 8610,
+    "endMs": 9070,
+    "timestampMs": 9000,
+    "confidence": 0.996949
+  },
+  {
+    "text": " graphics",
+    "startMs": 9070,
+    "endMs": 9690,
+    "timestampMs": 9500,
+    "confidence": 0.997603
+  },
+  {
+    "text": " where",
+    "startMs": 9690,
+    "endMs": 10060,
+    "timestampMs": 9820,
+    "confidence": 0.862192
+  },
+  {
+    "text": " the",
+    "startMs": 10060,
+    "endMs": 10290,
+    "timestampMs": 9980,
+    "confidence": 0.998894
+  },
+  {
+    "text": " idea",
+    "startMs": 10290,
+    "endMs": 10590,
+    "timestampMs": 10260,
+    "confidence": 0.99218
+  },
+  {
+    "text": " needs",
+    "startMs": 10590,
+    "endMs": 10970,
+    "timestampMs": 10580,
+    "confidence": 0.996326
+  },
+  {
+    "text": " emphasis",
+    "startMs": 10970,
+    "endMs": 11780,
+    "timestampMs": 11140,
+    "confidence": 0.996088
+  },
+  {
+    "text": ",",
+    "startMs": 11780,
+    "endMs": 11780,
+    "timestampMs": 11740,
+    "confidence": 0.766598
+  },
+  {
+    "text": " then",
+    "startMs": 11780,
+    "endMs": 12130,
+    "timestampMs": 12060,
+    "confidence": 0.998639
+  },
+  {
+    "text": " turn",
+    "startMs": 12130,
+    "endMs": 12480,
+    "timestampMs": 12420,
+    "confidence": 0.994127
+  },
+  {
+    "text": " one",
+    "startMs": 12480,
+    "endMs": 12740,
+    "timestampMs": 12840,
+    "confidence": 0.988308
+  },
+  {
+    "text": " weekly",
+    "startMs": 12740,
+    "endMs": 13270,
+    "timestampMs": 13240,
+    "confidence": 0.986568
+  },
+  {
+    "text": " episode",
+    "startMs": 13270,
+    "endMs": 13920,
+    "timestampMs": 13780,
+    "confidence": 0.998765
+  },
+  {
+    "text": " into",
+    "startMs": 13920,
+    "endMs": 14280,
+    "timestampMs": 14080,
+    "confidence": 0.920279
+  },
+  {
+    "text": " a",
+    "startMs": 14280,
+    "endMs": 14370,
+    "timestampMs": 14280,
+    "confidence": 0.991866
+  },
+  {
+    "text": " long",
+    "startMs": 14370,
+    "endMs": 14730,
+    "timestampMs": 14700,
+    "confidence": 0.998416
+  },
+  {
+    "text": " form",
+    "startMs": 14730,
+    "endMs": 15110,
+    "timestampMs": 14960,
+    "confidence": 0.605748
+  },
+  {
+    "text": " video",
+    "startMs": 15110,
+    "endMs": 15580,
+    "timestampMs": 15340,
+    "confidence": 0.997094
+  },
+  {
+    "text": " and",
+    "startMs": 15580,
+    "endMs": 15940,
+    "timestampMs": 15680,
+    "confidence": 0.99859
+  },
+  {
+    "text": " a",
+    "startMs": 15940,
+    "endMs": 16010,
+    "timestampMs": 16120,
+    "confidence": 0.996595
+  },
+  {
+    "text": " set",
+    "startMs": 16010,
+    "endMs": 16210,
+    "timestampMs": 16240,
+    "confidence": 0.999485
+  },
+  {
+    "text": " of",
+    "startMs": 16210,
+    "endMs": 16480,
+    "timestampMs": 16340,
+    "confidence": 0.999619
+  },
+  {
+    "text": " focused",
+    "startMs": 16480,
+    "endMs": 17030,
+    "timestampMs": 16700,
+    "confidence": 0.986542
+  },
+  {
+    "text": " shorts",
+    "startMs": 17030,
+    "endMs": 17880,
+    "timestampMs": 17200,
+    "confidence": 0.930023
+  },
+  {
+    "text": ".",
+    "startMs": 17880,
+    "endMs": 17880,
+    "timestampMs": 17920,
+    "confidence": 0.9969
+  },
+  {
+    "text": " The",
+    "startMs": 17880,
+    "endMs": 18090,
+    "timestampMs": 18080,
+    "confidence": 0.999451
+  },
+  {
+    "text": " repository",
+    "startMs": 18090,
+    "endMs": 18820,
+    "timestampMs": 18600,
+    "confidence": 0.988983
+  },
+  {
+    "text": " holds",
+    "startMs": 18820,
+    "endMs": 19180,
+    "timestampMs": 19040,
+    "confidence": 0.998704
+  },
+  {
+    "text": " the",
+    "startMs": 19180,
+    "endMs": 19390,
+    "timestampMs": 19240,
+    "confidence": 0.999146
+  },
+  {
+    "text": " recipe",
+    "startMs": 19390,
+    "endMs": 19820,
+    "timestampMs": 19700,
+    "confidence": 0.995323
+  },
+  {
+    "text": ",",
+    "startMs": 19820,
+    "endMs": 20000,
+    "timestampMs": 20040,
+    "confidence": 0.988851
+  },
+  {
+    "text": " the",
+    "startMs": 20000,
+    "endMs": 20290,
+    "timestampMs": 20100,
+    "confidence": 0.687566
+  },
+  {
+    "text": " tools",
+    "startMs": 20290,
+    "endMs": 20720,
+    "timestampMs": 20560,
+    "confidence": 0.999535
+  },
+  {
+    "text": ",",
+    "startMs": 20720,
+    "endMs": 20740,
+    "timestampMs": 20760,
+    "confidence": 0.586942
+  },
+  {
+    "text": " and",
+    "startMs": 20740,
+    "endMs": 21220,
+    "timestampMs": 20840,
+    "confidence": 0.988957
+  },
+  {
+    "text": " every",
+    "startMs": 21220,
+    "endMs": 21350,
+    "timestampMs": 21520,
+    "confidence": 0.998818
+  },
+  {
+    "text": " production",
+    "startMs": 21350,
+    "endMs": 22120,
+    "timestampMs": 21920,
+    "confidence": 0.997817
+  },
+  {
+    "text": " step",
+    "startMs": 22120,
+    "endMs": 22440,
+    "timestampMs": 22320,
+    "confidence": 0.985052
+  },
+  {
+    "text": ",",
+    "startMs": 22440,
+    "endMs": 22440,
+    "timestampMs": 22500,
+    "confidence": 0.371919
+  },
+  {
+    "text": " so",
+    "startMs": 22440,
+    "endMs": 22590,
+    "timestampMs": 22660,
+    "confidence": 0.998841
+  },
+  {
+    "text": " the",
+    "startMs": 22590,
+    "endMs": 23070,
+    "timestampMs": 23120,
+    "confidence": 0.990263
+  },
+  {
+    "text": " team",
+    "startMs": 23070,
+    "endMs": 23150,
+    "timestampMs": 23320,
+    "confidence": 0.999249
+  },
+  {
+    "text": " can",
+    "startMs": 23150,
+    "endMs": 23360,
+    "timestampMs": 23500,
+    "confidence": 0.999519
+  },
+  {
+    "text": " repeat",
+    "startMs": 23360,
+    "endMs": 23830,
+    "timestampMs": 23860,
+    "confidence": 0.999355
+  },
+  {
+    "text": " the",
+    "startMs": 23830,
+    "endMs": 24100,
+    "timestampMs": 24040,
+    "confidence": 0.997691
+  },
+  {
+    "text": " process",
+    "startMs": 24100,
+    "endMs": 24640,
+    "timestampMs": 24440,
+    "confidence": 0.999744
+  },
+  {
+    "text": " without",
+    "startMs": 24640,
+    "endMs": 25120,
+    "timestampMs": 25080,
+    "confidence": 0.999131
+  },
+  {
+    "text": " starting",
+    "startMs": 25120,
+    "endMs": 25670,
+    "timestampMs": 25520,
+    "confidence": 0.999436
+  },
+  {
+    "text": " from",
+    "startMs": 25670,
+    "endMs": 25940,
+    "timestampMs": 25740,
+    "confidence": 0.999386
+  },
+  {
+    "text": " zero",
+    "startMs": 25940,
+    "endMs": 26210,
+    "timestampMs": 26060,
+    "confidence": 0.995991
+  },
+  {
+    "text": ".",
+    "startMs": 26210,
+    "endMs": 26440,
+    "timestampMs": 26240,
+    "confidence": 0.996231
+  }
+]
