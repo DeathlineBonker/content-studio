@@ -1,0 +1,5 @@
+# previews
+
+Preview compositions and contact-sheet entry points.
+
+Status: skeleton only. Components enter this category only with source, license, metadata, preview, and QC recorded.
