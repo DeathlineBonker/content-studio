@@ -35,7 +35,7 @@ jobs:
         run: |
           node --version
           npm --version
-          npx remotion --version
+          npx remotion versions
       - name: Render PilotIcm (regression)
         run: |
           mkdir -p out
