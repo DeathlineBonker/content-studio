@@ -3,10 +3,13 @@
 This repo is a local-first ICM + Remotion video studio with GitHub Actions.
 
 ## Read first (in order)
-1. `CLAUDE.md` — map/router + hard rules (applies to all agents).
-2. `CONTEXT.md` — the pipeline as one table.
-3. `stages/NN_*/CONTEXT.md` — the contract for the stage you're touching.
-4. Remotion Agent Skills in `.agents/skills/` — before writing/changing any
+1. `.agents/skills/content-engine-operator/SKILL.md` — mandatory operator
+   skill and stage-gate discipline for every video/sample/experiment.
+2. `CLAUDE.md` — map/router + hard rules (applies to all agents).
+3. `CONTEXT.md` — the pipeline as one table.
+4. `docs/content-engine-contract.md` and `docs/experiment-log.md`.
+5. `stages/NN_*/CONTEXT.md` — the contract for the stage you're touching.
+6. Remotion Agent Skills in `.agents/skills/` — before writing/changing any
    composition. Do not invent Remotion APIs.
 
 ## Working rules
