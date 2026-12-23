@@ -1,16 +1,17 @@
 # ICM Motion Studio — Map / Router
 
-Studio animasi/motion graphics **lokal**. ICM (Interpretable Context Methodology, dari
+Studio animasi/motion graphics **local-first + GitHub Actions**. ICM (Interpretable Context Methodology, dari
 Jake Van Clief) adalah fundamental workflow; **Remotion** adalah engine animasi/render.
 Adaptasi James: bukan klaim bahwa Jake memakai Remotion.
 
 ## Aturan utama
 
-- Studio ini hanya untuk animasi/motion graphics lokal. Semua render lokal di disk D.
-  Tidak ada cloud render.
+- Studio ini hanya untuk animasi/motion graphics. Render dapat berjalan lokal
+  di disk D atau GitHub Actions sesuai workflow yang disetujui.
 - **Jangan membangun engine/runtime/kit/renderer sendiri.** Pakai tool mature:
   Remotion + Remotion Agent Skills (`.agents/skills/`), `@remotion/media`,
-  `@remotion/transitions`, `@remotion/captions`, `@remotion/whisper-webgpu`,
+  `@remotion/transitions`, `@remotion/captions`, `@remotion/install-whisper-cpp` untuk Actions CPU dan
+  `@remotion/whisper-webgpu` untuk lokal GPU,
   Lucide React, FFmpeg, Git, Node.js.
 - `CONTEXT.md` adalah pipeline dalam satu tabel. Baca sebelum mulai.
 - Baca contract stage yang relevan (`stages/NN_*/CONTEXT.md`) sebelum bekerja di
@@ -26,16 +27,17 @@ Adaptasi James: bukan klaim bahwa Jake memakai Remotion.
 - Aset bersama di `_shared/` (sumber kebenaran + `licenses.md`). Aset yang dipakai
   render disalin eksplisit ke `public/_shared/...` atau `public/videos/<slug>/...`;
   Remotion hanya membaca `public/` via `staticFile()`.
-- Cloudflare, Chrome pribadi, cloud render service, dan publish/upload video
-  tetap di luar scope.
+- Cloudflare, cloud render service berbayar, dan publish/upload video tetap
+  di luar scope.
 
 ## Batch 2: GitHub + CI (mulai 2026-12-23)
 
 - Repo publik GitHub (`content-studio`), lisensi MIT. **GitHub dan GitHub
   Actions sekarang in scope** untuk repo ini.
-- CI: `.github/workflows/ci.yml` (typecheck, lint, composition smoke test)
-  dan `render-pilot.yml` (render `PilotIcm` + contact sheet sebagai
-  regression test, upload artifact).
+- CI: `ci.yml`, `render-pilot.yml`, `transcribe.yml`, dan `render-video.yml`.
+  Workflow render/transcribe wajib install FFmpeg eksplisit. Transcript
+  Actions memakai Whisper.cpp CPU; hasil artifact belum lulus gate sebelum
+  person check James.
 - `AGENTS.md` adalah pintu masuk untuk AI agent apa pun; aturan di sini tetap
   berlaku untuk semua agent.
 - Sebelum klaim selesai: CI harus hijau.

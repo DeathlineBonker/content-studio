@@ -12,6 +12,12 @@
 - `videos/<slug>/02_transcript/transcript.md`
 
 ## Command dasar
+
+GitHub Actions (CPU, jalur resmi untuk VO baru): jalankan workflow
+`Transcribe` dengan `slug`, `language=id`, `model=small`. Artifact berisi
+`captions.json`, `words.json`, dan `transcript.md` untuk person check.
+
+Lokal GPU:
 ```powershell
 npx remotion whisper transcribe videos/<slug>/01_voice/voice.wav --model small --language id --output videos/<slug>/02_transcript/captions.json
 ```
@@ -31,7 +37,7 @@ npx remotion whisper transcribe videos/<slug>/01_voice/voice.wav --model small -
 - Timing masuk akal.
 
 ## Stop conditions
-- WebGPU/GPU tidak tersedia atau CLI Whisper gagal → berhenti pada bagian
-  Whisper, laporkan error exact, **jangan** mengganti diam-diam ke cloud
-  transcription.
+- WebGPU/GPU lokal tidak tersedia → gunakan workflow Actions Whisper.cpp CPU
+  yang sudah disetujui. Bila keduanya gagal, laporkan error exact dan jangan
+  mengganti diam-diam ke layanan transcription berbayar.
 - Voice berubah → jalankan ulang stage ini.

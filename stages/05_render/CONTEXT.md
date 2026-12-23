@@ -12,8 +12,10 @@
 - `DESCRIPTION.md`.
 
 ## Aturan
-- Render utama: Remotion CLI lokal.
-- Phone copy: FFmpeg lokal dari MP4 utama.
+- Render utama: Remotion CLI lokal atau workflow Actions `Render Video`.
+- Phone copy: FFmpeg dari MP4 utama.
+- Actions wajib install FFmpeg/ffprobe eksplisit dan upload artifact walau
+  step akhir gagal.
 - Thumbnail: Remotion still atau frame terpilih yang diverifikasi.
 - `DESCRIPTION.md` memuat: title options, description, chapters bertimestamp,
   sumber/lisensi aset, dan catatan klaim yang tidak boleh ditambah.
@@ -33,5 +35,5 @@ ffmpeg -y -i videos/<slug>/05_render/<slug>.mp4 -vf scale=-2:540 -c:v libx264 -p
 
 ## Stop conditions / batas
 - Upload/publish bukan bagian stage ini tanpa contract baru.
-- Render pilot gagal setelah satu perbaikan yang jelas dari error resmi
-  Remotion/FFmpeg → berhenti dan laporkan.
+- Render gagal → simpan log dan artifact diagnosis, berhenti pada batch itu,
+  lalu laporkan error exact sebelum perubahan berikutnya.

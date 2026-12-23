@@ -1,7 +1,7 @@
 # ICM Motion Studio
 
 Workspace ICM (Interpretable Context Methodology, dari Jake Van Clief) + Remotion
-untuk membuat video animasi/motion graphics, sepenuhnya lokal di disk D.
+untuk membuat video animasi/motion graphics, lokal di disk D dan GitHub Actions untuk transcript/render terverifikasi.
 Ditulis untuk James sebagai manusia.
 
 ## Membuka studio
@@ -84,13 +84,16 @@ https://www.remotion.dev/docs/license/pricing
   Gemini CLI, dll).
 - CI (`.github/workflows/`):
   - `ci.yml` — typecheck, lint, composition smoke test (tiap push/PR).
-  - `render-pilot.yml` — setelah CI hijau, render `PilotIcm` + stills +
-    contact sheet di ubuntu-latest, upload MP4 sebagai artifact. Ini
-    regression test mesin.
+  - `render-pilot.yml` — install FFmpeg, render `PilotIcm`, stills, contact
+    sheet, phone copy, ffprobe JSON, dan artifact. Ini regression test mesin.
+  - `transcribe.yml` — workflow manual: slug + bahasa + model → Whisper.cpp
+    CPU → captions/words/transcript artifact untuk person check.
+  - `render-video.yml` — workflow manual generik: slug + composition → MP4,
+    phone copy, contact sheet, thumbnail, description, ffprobe JSON.
 - Sebelum klaim selesai: `npm run typecheck` + CI hijau.
 
 ## Batas scope
 
-Render, aset, model Whisper, Git, dan GitHub/CI untuk repo ini. **Tanpa**
-Cloudflare, Chrome pribadi, cloud render service, layanan TTS/music/image
-eksternal, atau upload/publish video — kecuali batch contract baru dari James.
+Render, aset, model Whisper, Git, dan GitHub Actions untuk repo ini. **Tanpa**
+Cloudflare, cloud render service berbayar, layanan TTS/music/image eksternal,
+atau upload/publish video — kecuali batch contract baru dari James.

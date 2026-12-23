@@ -1,7 +1,7 @@
 {
   "name": "icm-motion-studio",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "ICM + Remotion motion graphics studio",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -12,6 +12,7 @@
     "@huggingface/transformers": "4.2.0",
     "@remotion/captions": "4.0.551",
     "@remotion/cli": "4.0.551",
+    "@remotion/install-whisper-cpp": "4.0.551",
     "@remotion/media": "4.0.551",
     "@remotion/transitions": "4.0.551",
     "@remotion/whisper-webgpu": "4.0.551",
@@ -37,7 +38,9 @@
     "typecheck": "tsc --noEmit",
     "whisper:models": "remotion whisper ls",
     "whisper:install": "remotion whisper install --model small",
-    "render:pilot": "remotion render PilotIcm videos/2026-12-23-pilot-icm/05_render/2026-12-23-pilot-icm.mp4"
+    "render:pilot": "remotion render PilotIcm videos/2026-12-23-pilot-icm/05_render/2026-12-23-pilot-icm.mp4",
+    "transcribe": "node scripts/transcribe.mjs",
+    "validate": "npm run typecheck && npx eslint src && npx remotion compositions"
   },
   "allowScripts": {
     "esbuild": false

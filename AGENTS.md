@@ -1,6 +1,6 @@
 # AGENTS.md — for ANY AI agent (Claude, Codex, Gemini CLI, ...)
 
-This repo is a local-first ICM + Remotion video studio.
+This repo is a local-first ICM + Remotion video studio with GitHub Actions.
 
 ## Read first (in order)
 1. `CLAUDE.md` — map/router + hard rules (applies to all agents).
@@ -15,7 +15,8 @@ This repo is a local-first ICM + Remotion video studio.
   don't guess.
 - One video = one `videos/<slug>/` folder, copied from `_templates/video`.
 - Never build your own engine/runtime/kit/renderer. Use Remotion +
-  `@remotion/media`/`transitions`/`captions`/`whisper-webgpu`, Lucide, FFmpeg.
+  `@remotion/media`/`transitions`/`captions`, Whisper.cpp in Actions,
+  Whisper WebGPU locally when GPU is available, Lucide, FFmpeg.
 - Never edit generated files: `words.json`, `captions.json`, `cues.json`,
   contact sheets, thumbnails, MP4s.
 - Assets: source of truth in `_shared/`; copy explicitly into `public/` before
@@ -24,9 +25,9 @@ This repo is a local-first ICM + Remotion video studio.
 
 ## Before claiming done
 - `npm run typecheck` and `npx eslint src` must pass.
-- CI must be green: `CI` (typecheck/lint/composition smoke test) and
-  `Render Pilot` (renders `PilotIcm` + contact sheet as a regression test,
-  uploads artifacts).
+- CI must be green: `CI` and `Render Pilot`. New voice acceptance also
+  requires `Transcribe`, person check, cues/scene approval, and
+  `Render Video` publish package verification.
 - Report verified facts, assumptions, and unknowns separately.
 
 ## Scope
