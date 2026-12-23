@@ -1,0 +1,9 @@
+import React from "react";
+import {FadeRise, Stagger} from "../motion/core";
+import {libraryTheme as t} from "../theme/tokens";
+
+const base: React.CSSProperties = {fontFamily: t.fontFamily, color: t.text};
+export const TitleCard: React.FC<{title: string; subtitle?: string}> = ({title, subtitle}) => <div style={{...base, position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 120}}><FadeRise><div style={{fontSize: 104, fontWeight: 850, letterSpacing: -2, lineHeight: 1.02}}>{title}</div></FadeRise>{subtitle ? <FadeRise delay={10}><div style={{marginTop: 28, fontSize: 42, color: t.muted}}>{subtitle}</div></FadeRise> : null}</div>;
+export const KineticWords: React.FC<{text: string}> = ({text}) => <div style={{...base, display: "flex", flexWrap: "wrap", gap: 18, fontSize: 76, fontWeight: 820, lineHeight: 1.05}}><Stagger gap={5}>{text.split(" ").map((w) => <span key={w}>{w}</span>)}</Stagger></div>;
+export const LowerThird: React.FC<{name: string; role: string}> = ({name, role}) => <div style={{...base, position: "absolute", left: 110, bottom: 120}}><FadeRise><div style={{borderLeft: `8px solid ${t.accent}`, paddingLeft: 24}}><div style={{fontSize: 48, fontWeight: 800}}>{name}</div><div style={{fontSize: 30, color: t.muted, marginTop: 6}}>{role}</div></div></FadeRise></div>;
+export const ChapterCard: React.FC<{number: string; title: string}> = ({number, title}) => <div style={{...base, position: "absolute", inset: 0, display: "flex", alignItems: "center", padding: 140}}><FadeRise><div><div style={{fontSize: 34, color: t.accent2, fontWeight: 800, letterSpacing: 4}}>CHAPTER {number}</div><div style={{fontSize: 92, fontWeight: 850, marginTop: 20}}>{title}</div></div></FadeRise></div>;

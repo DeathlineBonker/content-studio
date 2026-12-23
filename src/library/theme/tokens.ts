@@ -1,0 +1,16 @@
+export const libraryTheme = {
+  background: "#07111f",
+  surface: "#101c30",
+  surfaceRaised: "#16263f",
+  border: "#29415f",
+  text: "#f7faff",
+  muted: "#a9b8cc",
+  accent: "#5b8cff",
+  accent2: "#37d6a4",
+  warning: "#ffb454",
+  danger: "#ff6b7a",
+  fontFamily: "system-ui, 'Segoe UI', Roboto, Arial, sans-serif",
+  radius: 24,
+  safeX: 120,
+  safeY: 80,
+} as const;
