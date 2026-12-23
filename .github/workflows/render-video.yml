@@ -48,7 +48,8 @@ jobs:
           ffmpeg -version | head -1
           ffprobe -version | head -1
       - name: Install deps
-        run: npm ci
+        timeout-minutes: 3
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Stage voice for Remotion
         run: |
           mkdir -p "public/videos/$SLUG" out/sheets

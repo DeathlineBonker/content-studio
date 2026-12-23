@@ -23,16 +23,9 @@ jobs:
         run: |
           node --version
           npm --version
-      - name: Install deps (retry on transient network)
-        run: |
-          for i in 1 2 3; do
-            if npm ci --fetch-retries 5 --fetch-retry-mintimeout 10000 --fetch-retry-maxtimeout 60000; then
-              exit 0
-            fi
-            echo "npm ci failed (attempt $i/3), retrying in 20s..."
-            sleep 20
-          done
-          exit 1
+      - name: Install deps
+        timeout-minutes: 3
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Typecheck
         run: npm run typecheck
       - name: Lint

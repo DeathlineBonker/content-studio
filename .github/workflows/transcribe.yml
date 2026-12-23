@@ -45,7 +45,8 @@ jobs:
           path: whisper.cpp
           key: whisper-cpp-1.5.5-${{ runner.os }}-${{ inputs.model }}
       - name: Install deps
-        run: npm ci
+        timeout-minutes: 3
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Transcribe voice
         run: node scripts/transcribe.mjs "${{ inputs.slug }}" "${{ inputs.language }}" "${{ inputs.model }}"
       - name: Upload transcript package
