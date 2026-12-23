@@ -76,3 +76,29 @@ barunya.
   - Repurpose Shorts.
 - Keputusan: pertahankan pola folder proyek + manifest sebagai dasar Batch 1.
 - Update kontrak/batch: pola folder dan manifest dipertahankan untuk Batch 1; update GitHub Actions Node runtime masuk batch pemeliharaan workflow.
+
+## EXP-002 — Struktur anti-spaghetti dan R2 sementara
+
+- Tanggal: 2026-12-23
+- Operator: Muse
+- Status: planned
+- Tujuan: membuktikan struktur kanonis, generated registry, dan lifecycle R2
+  sebelum pipeline raw/screen recording diperbesar.
+- Hipotesis: episode fixture baru dapat didaftarkan tanpa edit manual
+  `Root.tsx`; raw sample dapat masuk R2 privat, diverifikasi checksum,
+  dibaca GitHub Actions, lalu dihapus melalui deletion gate dan lifecycle
+  prefix uji.
+- Exact files/resources: ditentukan pada Batch 0–1 dan Batch 3; belum ada
+  bucket/resource yang dibuat oleh catatan ini.
+- Berhasil: belum dijalankan.
+- Gagal: belum dijalankan.
+- Belum terbukti:
+  - Generated composition registry.
+  - Validator schema dan dependency.
+  - R2 upload/read/delete dari GitHub Actions.
+  - Lifecycle expiration pada prefix uji.
+  - Deletion ledger setelah publish.
+- Keputusan: jangan scale fitur produksi sebelum experiment struktur dan
+  storage ini lolos.
+- Update kontrak/batch: Batch 1 menjadi gerbang anti-spaghetti; Batch 3 dan
+  Batch 8 menjadi gerbang R2/deletion.

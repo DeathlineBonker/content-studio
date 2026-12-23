@@ -582,3 +582,188 @@ Aturan update:
 - Batas: voice sintetis untuk experiment; belum menguji VO James, raw video,
   screen recording, Whisper timing, PR preview otomatis, atau Shorts.
 - Status: `passed`; Render Video #2 sukses dan artifact tersedia. Detail bukti dicatat di `docs/experiment-log.md`.
+
+## 12. Refinement 2026-12-23 — validitas, anti-spaghetti, dan R2 sementara
+
+### 12.1 Verdict validitas
+
+Kontrak ini **valid sebagai arah arsitektur**, tetapi belum valid sebagai
+sistem production-ready. EXP-001 membuktikan jalur folder proyek → composition
+→ GitHub Actions → artifact. Itu belum membuktikan episode panjang, raw video,
+screen recording, transcript otomatis, PR staging, Shorts, storage privat,
+atau duplikasi oleh tim.
+
+Risiko spaghetti yang sudah terlihat dan harus dibereskan sebelum scale:
+
+- `src/Root.tsx` masih didaftarkan manual untuk setiap composition.
+- Sample lama menaruh scene di `src/SampleEnglish.tsx`, sedangkan pilot dan
+  EXP-001 menaruh scene di folder proyek; pola harus menjadi satu.
+- Nama domain belum final: `videos/` untuk sample, `episodes/` untuk target
+  mingguan. Migrasi harus eksplisit, bukan dua sistem hidup berdampingan.
+- Workflow masih menerima input manual dan berpotensi menampung logika bisnis
+  di YAML.
+- Component library masih terkumpul dalam satu `index.tsx`.
+- Belum ada schema, validator, fixture test, generated registry, atau aturan
+  dependency yang ditegakkan otomatis.
+- `.agents/` dan `.claude/` besar serta berpotensi duplikatif; keduanya adalah
+  referensi agent, bukan engine produksi, dan harus dipisahkan dari source
+  aplikasi dalam peta repo.
+
+Keputusan: **jangan menambah fitur produksi besar sebelum Batch 1
+merapikan struktur dan registry**. Menambah raw/shorts di atas pola manual
+akan mempercepat spaghetti.
+
+### 12.2 Struktur kanonis target
+
+```text
+content-studio/
+├── README.md                  # pintu masuk manusia
+├── AGENTS.md                  # pintu masuk AI agent
+├── CONTEXT.md                 # peta sistem satu halaman
+├── docs/
+│   ├── architecture.md
+│   ├── content-engine-contract.md
+│   ├── experiment-log.md
+│   ├── decisions/             # ADR bernomor
+│   └── runbooks/
+├── schemas/                   # kontrak data, satu sumber kebenaran
+├── engine/
+│   ├── cli/                   # command tipis untuk operator/workflow
+│   ├── domain/                # manifest, timeline, cues, shorts
+│   ├── media/                 # ffprobe, normalize, audio, QC
+│   ├── render/                # chunk, concat, package
+│   └── storage/               # R2 adapter
+├── src/
+│   ├── theme/
+│   ├── components/            # satu folder per komponen
+│   ├── templates/             # long-form, screen, talking-head, shorts
+│   └── registry.generated.ts  # dihasilkan dari manifest, jangan edit manual
+├── episodes/
+│   └── YYYY-MM-DD-slug/
+│       ├── episode.json
+│       ├── 00_source/
+│       ├── 01_voice/
+│       ├── 02_transcript/
+│       ├── 03_edit/
+│       ├── 04_scene/
+│       ├── 05_shorts/
+│       └── 06_publish/
+├── tests/
+│   ├── fixtures/
+│   ├── unit/
+│   └── contract/
+└── .github/workflows/         # tipis: checkout, setup, panggil engine CLI
+```
+
+Aturan struktur:
+
+1. Satu episode = satu folder; scene episode tidak tinggal di `src/`.
+2. `episode.json` adalah manifest; registry composition dihasilkan otomatis.
+3. Manusia dan AI mulai dari `README.md`/`AGENTS.md` → `CONTEXT.md` → stage
+   contract. Tidak ada pengetahuan kritis yang hanya ada di chat.
+4. Workflow YAML tidak berisi logika bisnis. YAML hanya memanggil command
+   engine yang sama dengan yang dapat dijalankan operator.
+5. Dependency satu arah:
+   `episodes → templates → components → theme`.
+   Komponen tidak mengimpor episode; engine tidak mengimpor scene episode.
+6. Setiap modul mempunyai satu tanggung jawab, test/fixture, dan README lokal
+   bila kontraknya tidak jelas dari nama file.
+7. File generated diberi nama `*.generated.*`, tidak diedit manual, dan
+   generatornya tercatat.
+8. Tidak ada file `utils.ts` raksasa, `index.tsx` berisi semua komponen, atau
+   script sekali pakai tanpa pemilik dan tanggal penghapusan.
+9. Nama file memakai kebab-case; slug episode memakai
+   `YYYY-MM-DD-kebab-case`; ID output stabil dan tidak memakai judul bebas.
+10. Perubahan schema wajib menaikkan `schemaVersion` dan menyediakan migrasi
+    atau penolakan yang jelas untuk manifest lama.
+
+### 12.3 R2 sebagai storage kerja sementara
+
+R2 dipilih sebagai **working storage privat**, bukan arsip permanen raw media
+dan bukan tempat publikasi publik.
+
+Satu bucket baru khusus proyek, misalnya `content-engine-work`, dengan prefix:
+
+```text
+raw/<episode-slug>/<input-id>/<filename>
+work/<episode-slug>/<run-id>/...
+preview/<episode-slug>/<pr-or-run-id>/...
+publish/<episode-slug>/<output-id>/<filename>
+quarantine/<episode-slug>/...
+```
+
+Aturan:
+
+- Bucket private; tidak ada public bucket/custom domain untuk raw.
+- Git menyimpan `episode.json`, object key, ukuran, SHA-256, status, dan
+  retention decision; Git tidak menyimpan raw besar.
+- Upload memakai multipart untuk file besar dan verifikasi checksum setelah
+  upload.
+- GitHub Actions membaca raw dengan credential least-privilege. Credential
+  upload operator, read render, dan delete cleanup dipisah bila memungkinkan.
+- Signed URL hanya untuk kebutuhan terbatas, berumur pendek, dan tidak dicatat
+  di log/PR.
+- `work/` dan `preview/` bersifat sementara dan boleh dihapus lebih cepat.
+- `publish/` dipertahankan sampai paket terverifikasi terunduh/terpublish dan
+  masa tenggang selesai.
+
+### 12.4 Penghapusan raw setelah publish
+
+Raw tidak dihapus tepat saat tombol publish ditekan. Penghapusan hanya boleh
+setelah semua gate berikut lolos:
+
+1. Long-form dan Shorts final lolos QC.
+2. Publish package lengkap dan checksum cocok.
+3. Platform tujuan mengonfirmasi upload/publish, atau James menyetujui paket
+   final sebagai arsip hasil.
+4. Masa tenggang revisi selesai; rekomendasi awal **14 hari setelah publish**.
+5. Episode tidak ditandai `retention: keep` atau legal/client hold.
+6. Deletion ledger mencatat object key, checksum, alasan, approver, waktu,
+   dan hasil penghapusan.
+
+Lifecycle R2 menjadi pengaman terakhir, bukan satu-satunya mekanisme:
+
+- `work/` dan `preview/`: expire 7–14 hari.
+- `raw/`: expire maksimum 45 hari sejak upload bila cleanup manual terlewat.
+- Multipart upload tidak selesai: abort 1–7 hari.
+- `publish/`: retention diputuskan terpisah; rekomendasi awal 90 hari atau
+  sampai James mengonfirmasi arsip final di tempat lain.
+
+Konsekuensi yang harus disadari: setelah raw dihapus, episode tidak dapat
+diedit ulang persis sama dari bahan asli. Yang tetap dapat direproduksi adalah
+resep, transcript, timeline, scene, metadata, dan final output yang disimpan.
+Bila James ingin kemampuan re-edit jangka panjang, raw terpilih harus diarsipkan
+di luar R2 sementara sebelum deletion gate.
+
+### 12.5 Batch yang diperbarui
+
+Urutan pelaksanaan diperketat:
+
+```text
+Batch 0  Keputusan privasi + R2 + retention
+Batch 1  Struktur kanonis, schema, validator, generated registry
+Batch 2  PR preview / merge final otomatis
+Batch 3  R2 intake, checksum, normalize, transcript
+Batch 4  Timeline raw/screen recording
+Batch 5  Brand, template, komponen kurasi
+Batch 6  Long-form chunk render, audio, caption, QC
+Batch 7  Shorts repurpose
+Batch 8  Publish package + deletion ledger
+Batch 9  Replikasi tim dan runbook
+Batch 10 Episode nyata + uji duplikasi
+```
+
+Acceptance tambahan Batch 1:
+
+- Menambah episode fixture tidak memerlukan edit manual `Root.tsx`.
+- Validator menolak manifest/schema/dependency yang melanggar kontrak.
+- Peta folder dapat dijelaskan manusia dan AI agent dari `CONTEXT.md` tanpa
+  membaca seluruh repo.
+- Tidak ada dua pola lokasi scene yang hidup bersamaan setelah migrasi.
+
+Acceptance tambahan Batch 3/8:
+
+- Raw sample dapat upload ke R2, diverifikasi checksum, dibaca Actions,
+  dirender, lalu dihapus melalui deletion gate.
+- Lifecycle rule terbukti pada prefix uji, bukan langsung pada raw produksi.
+- Credential bocor/log dan signed URL tidak muncul di artifact/PR.
