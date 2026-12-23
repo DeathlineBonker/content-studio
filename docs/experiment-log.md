@@ -28,7 +28,7 @@ barunya.
 
 - Tanggal: 2026-12-23
 - Operator: Muse
-- Status: passed
+- Status: failed
 - Tujuan: membuktikan satu folder proyek baru dapat membawa manifest, brief,
   script, voice English, transcript, cues, scene, dan description ke workflow
   render GitHub Actions yang sudah ada.
@@ -102,3 +102,19 @@ barunya.
   storage ini lolos.
 - Update kontrak/batch: Batch 1 menjadi gerbang anti-spaghetti; Batch 3 dan
   Batch 8 menjadi gerbang R2/deletion.
+
+### Koreksi EXP-001 setelah review James
+
+- Status sebelumnya `passed` salah. Artifact berhasil dibuat, tetapi video
+  dan caption tidak akurat terhadap voice-over.
+- Root cause: transcript hanya salinan script, bukan hasil Whisper;
+  `cues.json` memakai timing manual/tebakan; scene memakai frame hardcoded;
+  caption adalah parafrase, bukan teks yang diucapkan pada timestamp itu.
+- Gate yang dilewati: voice → Whisper word timing → person check → cues
+  dipin ke kata → scene membaca cues/captions → contact sheet dan caption
+  sync QC.
+- Kesimpulan: sistem saat itu mengizinkan AI agent melewati gate ICM dan
+  menyebut artifact sukses sebagai experiment berhasil. Itu tidak valid.
+- Perbaikan wajib: workflow/validator harus menolak render final bila
+  `words.json`, `captions.json`, person-check status, dan cues berbasis
+  timestamp tidak ada atau tidak konsisten.

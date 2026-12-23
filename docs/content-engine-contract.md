@@ -581,7 +581,7 @@ Aturan update:
   oleh workflow GitHub Actions yang sudah ada.
 - Batas: voice sintetis untuk experiment; belum menguji VO James, raw video,
   screen recording, Whisper timing, PR preview otomatis, atau Shorts.
-- Status: `passed`; Render Video #2 sukses dan artifact tersedia. Detail bukti dicatat di `docs/experiment-log.md`.
+- Status: `failed`; Render Video #2 menghasilkan artifact, tetapi review James menemukan video/caption tidak akurat terhadap voice-over. Detail root cause dicatat di `docs/experiment-log.md`.
 
 ## 12. Refinement 2026-12-23 — validitas, anti-spaghetti, dan R2 sementara
 
@@ -767,3 +767,29 @@ Acceptance tambahan Batch 3/8:
   dirender, lalu dihapus melalui deletion gate.
 - Lifecycle rule terbukti pada prefix uji, bukan langsung pada raw produksi.
 - Credential bocor/log dan signed URL tidak muncul di artifact/PR.
+
+
+### 12.6 Hard gate akurasi ICM
+
+Artifact yang berhasil dirender bukan bukti experiment berhasil.
+
+Render final wajib ditolak bila salah satu kondisi berikut terjadi:
+
+- Transcript belum dihasilkan dari voice aktual dengan word timing.
+- Person check transcript belum tercatat.
+- Cues tidak menunjuk timestamp kata/frasa dari transcript.
+- Scene memakai timing manual yang tidak dapat ditelusuri ke cues/captions.
+- Caption adalah parafrase atau tidak sinkron dengan kata yang diucapkan.
+- Contact sheet dan caption sync QC belum direview.
+
+Urutan yang tidak boleh dilewati:
+
+```text
+voice aktual
+→ Whisper words/captions
+→ person check
+→ cues dipin ke timestamp
+→ scene membaca cues/captions
+→ preview/contact sheet/caption sync QC
+→ final render
+```
