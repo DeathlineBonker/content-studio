@@ -16,7 +16,16 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: Install deps (retry on transient network)
+        run: |
+          for i in 1 2 3; do
+            if npm ci --fetch-retries 5 --fetch-retry-mintimeout 10000 --fetch-retry-maxtimeout 60000; then
+              exit 0
+            fi
+            echo "npm ci failed (attempt $i/3), retrying in 20s..."
+            sleep 20
+          done
+          exit 1
       - name: Render PilotIcm (regression)
         run: npx remotion render PilotIcm out/pilot-icm.mp4
       - name: Stills + contact sheet
