@@ -13,8 +13,8 @@ Locked structure:
 05_render
 ```
 
-Current stage: `01_voice`
-Person check: pending James listening to the whole voice take.
-Next stage blocked: `02_transcript`
+Current stage: `02_transcript`
+Person check: Stage 01 passed by James on 2026-12-23 22:13 +08.
+Next stage blocked: `03_cues` until transcript person check passes.
 
-Do not create transcript, cues, scene, or render outputs until the Stage 01 person check passes and is recorded.
+Do not create cues, scene, or render outputs until Stage 02 transcript outputs exist and its person check passes.

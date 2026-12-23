@@ -1,1 +1,28 @@
-{"schemaVersion":1,"experimentId":"EXP-002","slug":"2026-12-23-one-recording-one-system","title":"One Recording, One System","type":"voice-motion","style":"clean-education","language":"en","currentStage":"01_voice","stageStatus":{"00_source":"skipped-original","01_voice":"person-check-pending","02_transcript":"blocked","03_cues":"blocked","04_scene":"blocked","05_render":"blocked"},"voice":{"path":"01_voice/voice.mp3","durationSec":26.28,"sizeBytes":441572,"sha256":"1346f9c51dce9f1c12d6d244907a27ccdf5f12f1022138490d96d3e8744e5fd7"},"outputs":{"longForm":"1920x1080","shorts":"1080x1920-after-long-form-gates"}}
+{
+  "currentStage": "02_transcript",
+  "experimentId": "EXP-002",
+  "language": "en",
+  "outputs": {
+    "longForm": "1920x1080",
+    "shorts": "1080x1920-after-long-form-gates"
+  },
+  "schemaVersion": 1,
+  "slug": "2026-12-23-one-recording-one-system",
+  "stageStatus": {
+    "00_source": "skipped-original",
+    "01_voice": "person-check-pass",
+    "02_transcript": "pending-whisper",
+    "03_cues": "blocked",
+    "04_scene": "blocked",
+    "05_render": "blocked"
+  },
+  "style": "clean-education",
+  "title": "One Recording, One System",
+  "type": "voice-motion",
+  "voice": {
+    "durationSec": 26.28,
+    "path": "01_voice/voice.mp3",
+    "sha256": "1346f9c51dce9f1c12d6d244907a27ccdf5f12f1022138490d96d3e8744e5fd7",
+    "sizeBytes": 441572
+  }
+}
