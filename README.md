@@ -76,8 +76,21 @@ komersial. Organisasi for-profit lebih dari 3 orang membutuhkan Company License.
 Tidak ada pembelian lisensi dalam setup ini. Rujuk:
 https://www.remotion.dev/docs/license/pricing
 
+## GitHub + CI (Batch 2)
+
+- Repo publik: `content-studio` (MIT). Clone: `git clone <url>` →
+  `npm ci` → `npm run studio`.
+- `AGENTS.md` adalah pintu masuk untuk AI agent apa pun (Claude, Codex,
+  Gemini CLI, dll).
+- CI (`.github/workflows/`):
+  - `ci.yml` — typecheck, lint, composition smoke test (tiap push/PR).
+  - `render-pilot.yml` — setelah CI hijau, render `PilotIcm` + stills +
+    contact sheet di ubuntu-latest, upload MP4 sebagai artifact. Ini
+    regression test mesin.
+- Sebelum klaim selesai: `npm run typecheck` + CI hijau.
+
 ## Batas scope
 
-Semua kerja lokal: render, aset, model Whisper, Git lokal. **Tanpa** GitHub,
-Cloudflare, Chrome pribadi, cloud render, layanan TTS/music/image eksternal, atau
-upload/publish — kecuali batch contract baru dari James.
+Render, aset, model Whisper, Git, dan GitHub/CI untuk repo ini. **Tanpa**
+Cloudflare, Chrome pribadi, cloud render service, layanan TTS/music/image
+eksternal, atau upload/publish video — kecuali batch contract baru dari James.

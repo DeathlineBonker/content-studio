@@ -1,0 +1,48 @@
+name: Render Pilot
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main, master]
+
+jobs:
+  render-pilot:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Render PilotIcm (regression)
+        run: npx remotion render PilotIcm out/pilot-icm.mp4
+      - name: Stills + contact sheet
+        run: |
+          mkdir -p out/sheets
+          npx remotion still PilotIcm out/sheets/still-01-title.png --frame=30
+          npx remotion still PilotIcm out/sheets/still-02-voice.png --frame=120
+          npx remotion still PilotIcm out/sheets/still-03-transcript.png --frame=180
+          npx remotion still PilotIcm out/sheets/still-04-cues.png --frame=255
+          npx remotion still PilotIcm out/sheets/still-05-scene.png --frame=330
+          npx remotion still PilotIcm out/sheets/still-06-render.png --frame=405
+          ffmpeg -y \
+            -i out/sheets/still-01-title.png -i out/sheets/still-02-voice.png \
+            -i out/sheets/still-03-transcript.png -i out/sheets/still-04-cues.png \
+            -i out/sheets/still-05-scene.png -i out/sheets/still-06-render.png \
+            -filter_complex "[0][1][2][3][4][5]concat=n=6:v=1:a=0[t];[t]tile=3x2" \
+            -frames:v 1 out/sheets/contact-sheet.png
+      - name: ffprobe verification
+        run: |
+          ffprobe -hide_banner -show_entries format=duration,size -show_entries stream=codec_name,codec_type,width,height out/pilot-icm.mp4
+          ffprobe -hide_banner -show_entries format=duration -show_entries stream=codec_name out/sheets/contact-sheet.png || true
+      - name: Upload render artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pilot-icm-render
+          path: |
+            out/pilot-icm.mp4
+            out/sheets/
+          retention-days: 7

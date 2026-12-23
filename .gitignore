@@ -10,6 +10,10 @@ dist
 out
 videos/*/05_render/*.mp4
 videos/*/05_render/sheets/
-public/videos/
+# Aset pilot dipakai CI (render regression); di-exclude dari aturan di bawah.
+# (Git tidak bisa re-include file dalam directory yang excluded, jadi
+# exclude anak-anak public/videos/, lalu unexclude directory pilot.)
+public/videos/*
+!public/videos/2026-12-23-pilot-icm/
 .cache/
 whisper.cpp/

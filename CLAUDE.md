@@ -26,8 +26,21 @@ Adaptasi James: bukan klaim bahwa Jake memakai Remotion.
 - Aset bersama di `_shared/` (sumber kebenaran + `licenses.md`). Aset yang dipakai
   render disalin eksplisit ke `public/_shared/...` atau `public/videos/<slug>/...`;
   Remotion hanya membaca `public/` via `staticFile()`.
-- Jangan menyentuh GitHub, Cloudflare, Chrome pribadi, cloud render, atau layanan
-  eksternal tanpa batch contract baru dari James.
+- Cloudflare, Chrome pribadi, cloud render service, dan publish/upload video
+  tetap di luar scope.
+
+## Batch 2: GitHub + CI (mulai 2026-12-23)
+
+- Repo publik GitHub (`content-studio`), lisensi MIT. **GitHub dan GitHub
+  Actions sekarang in scope** untuk repo ini.
+- CI: `.github/workflows/ci.yml` (typecheck, lint, composition smoke test)
+  dan `render-pilot.yml` (render `PilotIcm` + contact sheet sebagai
+  regression test, upload artifact).
+- `AGENTS.md` adalah pintu masuk untuk AI agent apa pun; aturan di sini tetap
+  berlaku untuk semua agent.
+- Sebelum klaim selesai: CI harus hijau.
+- Aset pilot (`public/videos/2026-12-23-pilot-icm/`) ikut commit karena
+  dipakai CI; MP4/sheet tidak pernah masuk Git.
 - Jangan mengedit file generated secara manual: `words.json`, `captions.json`,
   `cues.json`, contact sheet, thumbnail hasil render, dan MP4. Kembali ke stage
   sebelumnya bila perlu mengubah.
