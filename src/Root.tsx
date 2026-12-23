@@ -5,6 +5,10 @@ import {
   PilotIcmScene,
   VOICE_SECONDS,
 } from "../videos/2026-12-23-pilot-icm/04_scene/Scene";
+import {
+  CONTENT_ENGINE_30S_FRAMES,
+  ContentEngine30sScene,
+} from "../videos/2026-12-23-content-engine-30s/04_scene/Scene";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -14,6 +18,14 @@ export const RemotionRoot: React.FC = () => {
         id="SampleEnglish"
         component={SampleEnglish}
         durationInFrames={450}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ContentEngine30s"
+        component={ContentEngine30sScene}
+        durationInFrames={CONTENT_ENGINE_30S_FRAMES}
         fps={30}
         width={1920}
         height={1080}
