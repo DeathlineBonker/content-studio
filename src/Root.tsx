@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import {LibraryCorePreview} from "./library/previews/CorePreview";
+import {LibraryProductionPreview} from "./library/previews/ProductionPreview";
 import { MyComposition } from "./Composition";
 import { SampleEnglish } from "./SampleEnglish";
 import {
@@ -16,6 +17,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <MyComposition />
+      <Composition id="LibraryProductionPreview" component={LibraryProductionPreview} durationInFrames={360} fps={30} width={1920} height={1080} />
       <Composition id="LibraryCorePreview" component={LibraryCorePreview} durationInFrames={300} fps={30} width={1920} height={1080} />
       <Composition
         id="SampleEnglish"
