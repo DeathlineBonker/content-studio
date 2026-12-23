@@ -581,4 +581,4 @@ Aturan update:
   oleh workflow GitHub Actions yang sudah ada.
 - Batas: voice sintetis untuk experiment; belum menguji VO James, raw video,
   screen recording, Whisper timing, PR preview otomatis, atau Shorts.
-- Status awal: `running`; hasil final dicatat di `docs/experiment-log.md`.
+- Status: `passed`; Render Video #2 sukses dan artifact tersedia. Detail bukti dicatat di `docs/experiment-log.md`.

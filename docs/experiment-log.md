@@ -28,7 +28,7 @@ barunya.
 
 - Tanggal: 2026-12-23
 - Operator: Muse
-- Status: running
+- Status: passed
 - Tujuan: membuktikan satu folder proyek baru dapat membawa manifest, brief,
   script, voice English, transcript, cues, scene, dan description ke workflow
   render GitHub Actions yang sudah ada.
@@ -52,15 +52,27 @@ barunya.
   - SHA-256 voice:
     `1346f9c51dce9f1c12d6d244907a27ccdf5f12f1022138490d96d3e8744e5fd7`
   - Composition 1.920×1.080, 30 fps, 900 frame = 30 detik.
-- Workflow/run/artifact: pending
-- Berhasil: pending
-- Gagal: pending
+- Workflow/run/artifact:
+  - Head commit: `6726a864f31d19fb69a9bd0df70198ab6ea11e78`
+  - Render Video #2: success, 2 menit 9 detik
+  - Run: https://github.com/DeathlineBonker/content-studio/actions/runs/51344786972
+  - Artifact: `publish-2026-12-23-content-engine-30s`, 16.501.684 byte
+  - Artifact digest: `sha256:28a58ecca519a3651508060e621dc3e533840381cb93b673dd5e086fd395449c`
+- Berhasil:
+  - Folder proyek lengkap diterima repo dan composition terdaftar.
+  - GitHub Actions merender sample 30 detik dengan voice English.
+  - Publish artifact tersedia dan belum expired saat diverifikasi.
+- Gagal:
+  - Tidak ada kegagalan render.
+  - Annotation non-failing: `actions/checkout@v4` dan
+    `actions/setup-node@v4` memicu peringatan deprecasi Node.js 20 dan
+    dipaksa berjalan dengan Node.js 24; perlu update action pada batch
+    pemeliharaan workflow.
 - Belum terbukti:
   - VO asli James.
   - Raw video dan screen recording.
   - Whisper word timing untuk proyek ini.
   - PR preview dan merge final otomatis.
   - Repurpose Shorts.
-- Keputusan: pending hasil render.
-- Update kontrak/batch: hasil experiment menentukan apakah pola folder dan
-  manifest ini dipertahankan untuk Batch 1.
+- Keputusan: pertahankan pola folder proyek + manifest sebagai dasar Batch 1.
+- Update kontrak/batch: pola folder dan manifest dipertahankan untuk Batch 1; update GitHub Actions Node runtime masuk batch pemeliharaan workflow.
