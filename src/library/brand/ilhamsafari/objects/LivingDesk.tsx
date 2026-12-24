@@ -148,8 +148,39 @@ export const LivingDesk: React.FC<{
       </g>
 
       {/* noda kopi / bekas pakai halus: meja yang dipakai, bukan template */}
-      <circle cx={1640} cy={250} r={46} fill="none" stroke="#C4A97E" strokeWidth={7} opacity={0.16} />
+      <circle cx={1640} cy={250} r={46} fill="none" stroke="#C4A97E" strokeWidth={7} opacity={0.22} />
       <circle cx={1640} cy={250} r={38} fill="none" stroke="#C4A97E" strokeWidth={3} opacity={0.12} />
+
+      {/* props meja yang dipakai: penggaris kuningan, botol tinta, tumpukan lembar */}
+      <g transform="translate(430 772) rotate(-2)">
+        <rect x={-260} y={-16} width={520} height={32} rx={3} fill="#C9A35F" />
+        <rect x={-260} y={-16} width={520} height={10} fill="#EAD096" />
+        {Array.from({length: 21}, (_, i) => (
+          <line key={i} x1={-240 + i * 24} y1={-16} x2={-240 + i * 24} y2={i % 5 === 0 ? 6 : -4} stroke="#7A5C30" strokeWidth={2.4} />
+        ))}
+      </g>
+      <g transform="translate(1618 372)">
+        <ellipse cx={4} cy={52} rx={52} ry={13} fill="#7A6A4E" opacity={0.3} />
+        <path d="M-38 48 L-30 -28 Q0 -44 30 -28 L38 48 Q0 60 -38 48 Z" fill="#23221E" />
+        <path d="M-30 -28 Q-34 14 -28 44 L-14 48 Q-20 6 -16 -32 Z" fill="#4B473C" opacity={0.8} />
+        <rect x={-20} y={-58} width={40} height={24} rx={5} fill="#8A6A3C" />
+        <rect x={-20} y={-58} width={40} height={8} rx={4} fill="#C9A35F" />
+        <circle cx={0} cy={12} r={15} fill="#F3ECDB" opacity={0.92} />
+        <circle cx={0} cy={12} r={7} fill={colors.sage} />
+      </g>
+      <g transform="translate(300 668) rotate(3)">
+        <rect x={-150} y={-92} width={300} height={196} fill="#E7DEC9" />
+        <rect x={-142} y={-100} width={300} height={196} fill="#F6F0E1" stroke="#D8CCB2" strokeWidth={2} />
+        {[0, 1, 2, 3].map((i) => (
+          <line key={i} x1={-112} y1={-58 + i * 36} x2={86 - i * 30} y2={-58 + i * 36} stroke="#A99B7E" strokeWidth={4} strokeLinecap="round" opacity={0.55} />
+        ))}
+      </g>
+      <g transform="translate(1560 668) rotate(24)">
+        <rect x={-8} y={-120} width={16} height={210} fill={colors.sage} />
+        <rect x={-8} y={-120} width={5} height={210} fill="#5D7763" />
+        <path d="M-8 90 L0 128 L8 90 Z" fill="#E8D3AC" />
+        <path d="M-3 114 L0 128 L3 114 Z" fill={colors.soot} />
+      </g>
     </g>
   );
 };

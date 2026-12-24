@@ -13,8 +13,8 @@ export const MachineArm: React.FC<{
   grip?: number;
   lamp?: number;
 }> = ({reach = 1, grip = 0, lamp = 1}) => {
-  const a1 = -18 - reach * 46; // bahu
-  const a2 = 64 - reach * 88; // siku relatif
+  const a1 = -6 - reach * 22; // bahu
+  const a2 = 38 - reach * 62; // siku relatif
   const l1 = 300;
   const l2 = 270;
   const ex = Math.sin((a1 * Math.PI) / 180) * l1;

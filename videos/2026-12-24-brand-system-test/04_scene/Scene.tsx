@@ -10,11 +10,7 @@ import {BrassGate} from "../../../src/library/brand/ilhamsafari/objects/BrassGat
 import {EmbossPlate} from "../../../src/library/brand/ilhamsafari/objects/EmbossPlate";
 // Timing dibaca dari cues.json generated Stage03; caption dari transcript
 // actual Stage02 (koreksi AI/cues sudah di captions.json). Jangan hardcode.
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error JSON module tanpa resolveJsonModule di tsconfig repo
 import cuesData from "../03_cues/cues.json";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error JSON module tanpa resolveJsonModule di tsconfig repo
 import captionsData from "../02_transcript/captions.json";
 
 type Cue = {id: string; start: number; end: number};
@@ -93,9 +89,9 @@ const sectionClosing = (t: number) => ({
 /* Kamera kontinu: macro → follow garis → cutaway → naik tinta → orbit
    panggung → hold gerbang → pull-back. [t, scale, focusX, focusY, rot] */
 const CAMERA = [
-  [0, 1.3, 540, 440, -0.6],
-  [2, 1.22, 660, 480, 0],
-  [4, 1.12, 830, 545, 0],
+  [0, 1.48, 450, 430, -0.6],
+  [2, 1.3, 640, 480, 0],
+  [4, 1.18, 830, 545, 0],
   [8.44, 1.07, 1010, 560, 0.4],
   [10.6, 1.18, 940, 695, 0],
   [13, 1.1, 900, 615, 0],
@@ -111,7 +107,7 @@ const CAMERA = [
 
 /* Tangan yang sama sepanjang video. [t, x, y, rot, curl, opacity] */
 const HAND = [
-  [0, 400, -30, -8, 0.55, 1],
+  [0, 410, 10, -8, 0.55, 1],
   [1.4, 345, 25, -6, 0.62, 1],
   [2.2, 430, -60, -4, 0.4, 1],
   [3.6, 560, -40, -2, 0.35, 1],
@@ -181,7 +177,7 @@ export const BrandSystemTestScene: React.FC = () => {
   const gate = sectionGate(t);
   const closing = sectionClosing(t);
 
-  const fold = chainScene.foldIn * (1 - closing.foldBack * 0.92);
+  const fold = chainScene.foldIn * (1 - closing.foldBack);
   const inkFade = 1 - chainScene.foldIn * 0.94;
   const machinePulse = 0.92 + Math.sin(t * 2.1) * 0.08;
   const machineGlow = opening.machineGlow * machinePulse;
@@ -193,7 +189,7 @@ export const BrandSystemTestScene: React.FC = () => {
   /* Plat IS satu-satunya: margin opening → meluncur jadi plat closing. */
   const plateX = lerp(285, 960, closing.plateGlide);
   const plateY = lerp(335, 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
-  const plateScale = lerp(0.96, 1.42, closing.plateGlide);
+  const plateScale = lerp(1.08, 1.62, closing.plateGlide);
   const platePress = Math.max(opening.platePress, pe(t, 27.9, 28.4));
 
   const caption = CAPTIONS.find((c) => t * 1000 >= c.startMs && t * 1000 < c.endMs);
@@ -212,7 +208,7 @@ export const BrandSystemTestScene: React.FC = () => {
             d="M420 660 C 700 600, 900 640, 1150 575 S 1480 520, 1620 545"
             fill="none"
             stroke={colors.sage}
-            strokeWidth={9}
+            strokeWidth={15}
             strokeLinecap="round"
             pathLength={100}
             strokeDasharray={100}
@@ -223,7 +219,7 @@ export const BrandSystemTestScene: React.FC = () => {
             d="M420 660 C 700 600, 900 640, 1150 575 S 1480 520, 1620 545"
             fill="none"
             stroke={closing.lineFade > 0.6 ? colors.hairline : colors.sage}
-            strokeWidth={4.5 - closing.lineFade * 2.6}
+            strokeWidth={6.5 - closing.lineFade * 4}
             strokeLinecap="round"
             pathLength={100}
             strokeDasharray={100}
@@ -236,29 +232,29 @@ export const BrandSystemTestScene: React.FC = () => {
             const built = pe(t, 10.1 + i * 0.55, 10.7 + i * 0.55);
             return (
               <g key={i} opacity={system.lineDraw}>
-                <rect x={x - 5} y={y - 44} width={10} height={48} rx={4} fill="#8A6A3C" />
-                <circle cx={x} cy={y - 56} r={17} fill="#A9C6B0" opacity={0.45 * lit} />
-                <circle cx={x} cy={y - 56} r={8} fill={lit > 0.4 ? "#A9C6B0" : "#5E6B5F"} stroke="#8A6A3C" strokeWidth={3} />
+                <rect x={x - 7} y={y - 62} width={14} height={66} rx={5} fill="#8A6A3C" />
+                <circle cx={x} cy={y - 78} r={26} fill="#A9C6B0" opacity={0.45 * lit} />
+                <circle cx={x} cy={y - 78} r={12} fill={lit > 0.4 ? "#A9C6B0" : "#5E6B5F"} stroke="#8A6A3C" strokeWidth={4} />
                 <g transform={`translate(${x + 26} ${y - 6}) scale(${built})`}>
-                  <rect x={-24} y={-38} width={48} height={38} rx={3} fill="#F3ECDB" stroke="#C9B98F" strokeWidth={2.4} />
-                  <rect x={-24} y={-38} width={48} height={11} fill={colors.sage} opacity={0.8} />
+                  <rect x={-32} y={-52} width={64} height={52} rx={3} fill="#F3ECDB" stroke="#C9B98F" strokeWidth={3} />
+                  <rect x={-32} y={-52} width={64} height={15} fill={colors.sage} opacity={0.85} />
                 </g>
               </g>
             );
           })}
 
           {/* lengan mesin di bawah meja, mengikuti garis, tidak mendahului */}
-          <g transform={`translate(${machine.armX} 992) scale(0.64)`} opacity={opening.panelOpen}>
+          <g transform={`translate(${machine.armX} 1006) scale(0.8)`} opacity={opening.panelOpen}>
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
-
-          {/* benang tinta + transcript di atas lembar yang akan melipat */}
-          <InkThread progress={chain.inkUp} write={chain.inkWrite} fade={Math.max(0, inkFade)} />
 
           {/* panggung mini lipat dari kertas bertinta yang sama */}
           <g transform="translate(1010 738)">
             <FoldStage fold={fold} glow={chainScene.stageGlow} />
           </g>
+
+          {/* benang tinta + transcript di atas lembar yang akan melipat */}
+          <InkThread progress={chain.inkUp} write={chain.inkWrite} fade={Math.max(0, inkFade)} />
 
           {/* gerbang kuningan di mulut panggung */}
           <g transform="translate(1512 748) scale(0.92)" opacity={pe(t, 19.8, 21.2)}>

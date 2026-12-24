@@ -26,7 +26,7 @@ export const InkThread: React.FC<{
   const threadLen = 1150;
   const waveAmp = 26;
   const bars = Array.from({length: 26}, (_, i) => {
-    const h = 14 + Math.abs(Math.sin(i * 1.7)) * 74 * (0.35 + progress * 0.65);
+    const h = 18 + Math.abs(Math.sin(i * 1.7)) * 104 * (0.35 + progress * 0.65);
     return {x: 470 + i * 17, h};
   });
   const totalChars = LINES.join("").length;
@@ -62,7 +62,7 @@ export const InkThread: React.FC<{
         d="M690 880 C 640 760, 780 700, 720 600 C 672 520, 590 500, 612 470 C 626 448, 668 438, 700 440"
         fill="none"
         stroke="url(#ink-thread)"
-        strokeWidth={7}
+        strokeWidth={10}
         strokeLinecap="round"
         strokeDasharray={threadLen}
         strokeDashoffset={threadLen * (1 - progress)}
@@ -96,7 +96,7 @@ export const InkThread: React.FC<{
               y={y}
               fontFamily={typography.body}
               fontStyle="italic"
-              fontSize={34}
+              fontSize={37}
               fill={colors.soot}
               opacity={0.92}
             >

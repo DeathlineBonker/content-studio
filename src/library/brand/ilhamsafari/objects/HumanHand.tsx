@@ -77,17 +77,18 @@ export const HumanHand: React.FC<{curl?: number; pencil?: boolean}> = ({
     <ellipse cx={40} cy={86} rx={215} ry={44} fill="#7A6A4E" opacity={0.22} transform="rotate(-14 40 86)" />
 
     {/* lengan + manset sage keluar frame kanan-atas */}
-    <path d="M196 -196 L430 -430 L560 -300 L322 -62 Z" fill="url(#hand-sleeve)" />
-    <path d="M196 -196 L430 -430 L478 -382 L246 -150 Z" fill="#5D7763" opacity={0.65} />
-    <path d="M188 -204 L330 -66 L286 -24 L146 -164 Z" fill="#F1EAD9" />
-    <path d="M188 -204 L330 -66 L312 -48 L170 -186 Z" fill="#DCD0B6" />
+    <path d="M214 -182 L470 -438 L592 -316 L336 -60 Z" fill="url(#hand-sleeve)" />
+    <path d="M214 -182 L470 -438 L522 -386 L266 -130 Z" fill="#5D7763" opacity={0.6} />
+    <path d="M196 -196 L342 -52 L296 -8 L150 -152 Z" fill="#F1EAD9" />
+    <path d="M196 -196 L342 -52 L322 -32 L176 -176 Z" fill="#DCD0B6" />
+    <path d="M228 -164 L356 -36" stroke="#B7A888" strokeWidth={5} opacity={0.7} />
 
     {/* pergelangan */}
     <path d="M150 -168 Q214 -108 196 -34 Q186 26 128 44 L36 8 Q-6 -70 44 -128 Q92 -178 150 -168 Z" fill="url(#hand-palm)" />
 
     {/* telapak / punggung tangan */}
     <path
-      d="M-96 -38 Q-118 34 -64 84 Q-6 132 74 116 Q150 100 178 30 Q196 -34 150 -92 Q104 -146 26 -142 Q-66 -136 -96 -38 Z"
+      d="M-104 -20 Q-116 52 -66 92 Q-8 134 76 120 Q152 106 180 38 Q194 -22 158 -76 Q116 -128 30 -130 Q-78 -128 -104 -20 Z"
       fill="url(#hand-palm)"
     />
     {/* shading sisi + buku jari */}

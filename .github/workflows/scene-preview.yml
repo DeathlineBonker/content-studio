@@ -25,7 +25,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Install FFmpeg + label font
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+        run: command -v ffmpeg >/dev/null && test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || (sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core)
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate and midpoint stills (studio command, Stage03 gate inside)
         run: |
@@ -65,11 +65,16 @@ jobs:
           for i, (f, label) in enumerate(items):
               out = f"/tmp/labeled-{i:02d}.png"
               vf = (f"scale=640:360,drawtext=fontfile={font}:text='{label}':"
-                    "x=14:y=h-42:fontsize=25:fontcolor=white:"
+                    "x=14:y=14:fontsize=25:fontcolor=white:"
                     "box=1:boxcolor=black@0.62:boxborderw=8")
               subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f, "-vf", vf,
                               "-frames:v", "1", out], check=True)
               labeled.append(out)
+          while len(labeled) % 3:
+              filler = f"/tmp/filler-{len(labeled)}.png"
+              subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+                              "-i", "color=c=0xE9E1D0:s=640x360", "-frames:v", "1", filler], check=True)
+              labeled.append(filler)
           cols = 3
           layout = "|".join(f"{(i % cols) * 640}_{(i // cols) * 360}" for i in range(len(labeled)))
           cmd = ["ffmpeg", "-y", "-v", "error"]
