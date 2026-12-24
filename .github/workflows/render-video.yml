@@ -41,6 +41,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Gate Stage04 pass
+        run: |
+          echo "$SLUG" | grep -Eq '^[a-z0-9][a-z0-9-]*$'
+          node scripts/validate.mjs "videos/$SLUG"
+          python3 -c "import json,sys;m=json.load(open(f'videos/$SLUG/content.json'));sys.exit(0 if m['stages']['04_scene']['personCheck']=='pass' else 'Stage04 not passed')"
       - name: Install FFmpeg
         run: |
           sudo apt-get update

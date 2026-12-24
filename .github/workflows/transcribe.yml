@@ -27,12 +27,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - run: echo "${{ inputs.slug }}" | grep -Eq '^[a-z0-9][a-z0-9-]*$'
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install faster-whisper
-        run: pip install faster-whisper==1.1.1 av==12.3.0 requests
+        run: pip install faster-whisper==1.1.1 av==12.3.0 requests==2.32.3
       - name: Transcribe voice
         run: python scripts/transcribe.py "${{ inputs.slug }}" "${{ inputs.language }}" "${{ inputs.model }}"
       - name: Commit transcript to stage folder

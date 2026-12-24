@@ -1,43 +1,45 @@
+
 name: Scene Preview
 "on":
   workflow_dispatch:
-    inputs:
-      slug:
-        required: true
-        type: string
-      composition:
-        required: true
-        type: string
-permissions:
-  contents: write
+    inputs: {slug: {required: true, type: string}, composition: {required: true, type: string}}
+permissions: {contents: write}
+concurrency: {group: scene-preview-${{ inputs.slug }}, cancel-in-progress: false}
 jobs:
   preview:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
+        with: {node-version: 24, cache: npm}
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Render stills contact sheet
+      - name: Guard slug and validate
         run: |
-          pip install pillow
+          echo "${{ inputs.slug }}" | grep -Eq '^[a-z0-9][a-z0-9-]*$'
+          node scripts/validate.mjs "videos/${{ inputs.slug }}"
+      - name: Labeled panel contact sheet
+        run: |
+          pip install pillow==11.0.0
           mkdir -p /tmp/stills
-          for frame in 15 75 180 330 420 540 630 735 840; do npx remotion still src/index.ts "${{ inputs.composition }}" "/tmp/stills/$frame.png" --frame=$frame; done
+          python3 - <<'PY' > /tmp/panels.txt
+          import json
+          cues=json.load(open("videos/${{ inputs.slug }}/03_cues/cues.json"))
+          for c in cues: print(c["id"], int((c["start"]+c["end"])/2*30))
+          PY
+          while read id frame; do npx remotion still src/index.ts "${{ inputs.composition }}" "/tmp/stills/$id.png" --frame=$frame; done < /tmp/panels.txt
           python3 - <<'PY'
-          from PIL import Image
-          import glob
-          files=sorted(glob.glob('/tmp/stills/*.png'),key=lambda x:int(x.split('/')[-1].split('.')[0]))
-          imgs=[Image.open(f).resize((640,360)) for f in files]
-          sheet=Image.new('RGB',(1920,1080),'white')
-          for i,im in enumerate(imgs):sheet.paste(im,((i%3)*640,(i//3)*360))
-          sheet.save('videos/${{ inputs.slug }}/04_scene/contact-sheet.png')
+          from PIL import Image,ImageDraw
+          import json
+          cues=json.load(open("videos/${{ inputs.slug }}/03_cues/cues.json"))
+          cols=3; rows=(len(cues)+cols-1)//cols; W,H=640,400
+          sheet=Image.new('RGB',(cols*W,rows*H),(251,249,245)); d=ImageDraw.Draw(sheet)
+          for i,c in enumerate(cues):
+              im=Image.open(f"/tmp/stills/{c['id']}.png").resize((W,360)); x=(i%cols)*W; y=(i//cols)*H
+              sheet.paste(im,(x,y)); d.rectangle([x,y+360,x+W,y+H],fill=(24,24,22)); d.text((x+16,y+372),f"{c['id']} {c['start']:.2f}-{c['end']:.2f}s {c['quote'][:48]}",fill=(234,230,223))
+          sheet.save("videos/${{ inputs.slug }}/04_scene/contact-sheet.png")
           PY
       - name: Commit contact sheet
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "videos/${{ inputs.slug }}/04_scene/contact-sheet.png"
-          git diff --cached --quiet || git commit -m "stage 04: contact sheet ${{ inputs.slug }}"
-          git push
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "videos/${{ inputs.slug }}/04_scene/contact-sheet.png"; git diff --cached --quiet || git commit -m "stage 04: labeled contact sheet ${{ inputs.slug }}"; git push
