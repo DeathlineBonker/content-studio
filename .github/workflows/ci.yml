@@ -30,11 +30,13 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npx eslint src videos/2026-12-24-brand-system-test/04_scene
-      - name: Validate template and sample
+      - name: Studio command surface and gates
         run: |
+          node scripts/studio.mjs status 2026-12-24-brand-system-test
+          node scripts/studio.mjs cues 2026-12-24-brand-system-test --check
+          ! node scripts/studio.mjs cues 2026-12-24-brand-system-test --find "phrase palsu tidak ada"
           node scripts/validate.mjs _templates/video
-          node scripts/cues.mjs videos/2026-12-24-brand-system-test --check
-          ! node scripts/cues.mjs videos/2026-12-24-brand-system-test --find "phrase palsu tidak ada"
           node scripts/validate.mjs videos/2026-12-24-brand-system-test
+          ! grep -RniE 'BELUM DIISI|placeholder' _shared/
       - name: Composition registry smoke test
         run: npx remotion compositions

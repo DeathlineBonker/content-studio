@@ -1,4 +1,3 @@
-
 name: Scene Preview
 "on":
   workflow_dispatch:
@@ -19,38 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - run: echo "${{ inputs.slug }}" | grep -Eq '^[a-z0-9][a-z0-9-]*$'
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Guard slug and validate
+      - name: Validate and stills (studio command, Stage03 gate inside)
         run: |
-          echo "${{ inputs.slug }}" | grep -Eq '^[a-z0-9][a-z0-9-]*$'
           node scripts/validate.mjs "videos/${{ inputs.slug }}"
-      - name: Labeled panel contact sheet
-        run: |
-          pip install "pillow>=11,<13"
-          mkdir -p /tmp/stills
-          python3 - <<'PY' > /tmp/panels.txt
-          import json
-          data=json.load(open("videos/${{ inputs.slug }}/03_cues/cues.json")); cues=data["panels"] if isinstance(data,dict) else data
-          for c in cues: print(c["panelId"], c["time"]["previewFrame"])
-          PY
-          while read id frame; do npx remotion still src/index.ts "${{ inputs.composition }}" "/tmp/stills/$id.png" --frame=$frame; done < /tmp/panels.txt
-          python3 - <<'PY'
-          from PIL import Image,ImageDraw
-          import json
-          data=json.load(open("videos/${{ inputs.slug }}/03_cues/cues.json")); cues=data["panels"] if isinstance(data,dict) else data
-          cols=3; rows=(len(cues)+cols-1)//cols; W,H=640,400
-          sheet=Image.new('RGB',(cols*W,rows*H),(251,249,245)); d=ImageDraw.Draw(sheet)
-          for i,c in enumerate(cues):
-              im=Image.open(f"/tmp/stills/{c['panelId']}.png").resize((W,360)); x=(i%cols)*W; y=(i//cols)*H
-              sheet.paste(im,(x,y)); d.rectangle([x,y+360,x+W,y+H],fill=(24,24,22)); d.text((x+16,y+372),f"{c['panelId']} {c['start']:.2f}-{c['end']:.2f}s thumb:{c['thumbnail']} {c['quote'][:32]}",fill=(234,230,223))
-          sheet.save("videos/${{ inputs.slug }}/04_scene/contact-sheet.png")
-          PY
+          node scripts/studio.mjs stills "${{ inputs.slug }}" "${{ inputs.composition }}"
       - name: Commit contact sheet
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "videos/${{ inputs.slug }}/04_scene/contact-sheet.png"; git diff --cached --quiet || git commit -m "stage 04: labeled contact sheet ${{ inputs.slug }}"; git push
+          git add "videos/${{ inputs.slug }}/04_scene/contact-sheet.png"; git diff --cached --quiet || git commit -m "stage 04: contact sheet ${{ inputs.slug }}"; git push

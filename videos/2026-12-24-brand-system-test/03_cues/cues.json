@@ -3,97 +3,55 @@
     "id": "opening",
     "quote": "Warm paper calm",
     "start": 0,
-    "end": 2,
-    "visual": "Macro permukaan kertas hangat memenuhi frame, plat emboss IS dan hairline sage tergambar perlahan."
-  },
-  {
-    "id": "opening.machine",
-    "quote": "Machine underneath",
-    "start": 2,
     "end": 4,
-    "sfx": "low thud",
-    "visual": "Kertas terangkat seperti panel, ruang mesin gelap di bawahnya menyala dan gate lights bangun satu per satu."
+    "sfx": "paper slide",
+    "visual": "Di meja kertas arsip yang sama sepanjang video, file nyata `tokens/colors.ts` terbuka di plat linen; spot sage menyapu baris paper `#FBF9F5` pada kata \"paper\" sementara OrchestratorCharacter meletakkan monogram IS di margin."
   },
   {
     "id": "system",
-    "quote": "This is how we build content now",
+    "quote": "This is how we",
     "start": 4,
-    "end": 6.7,
-    "sfx": "paper slide",
-    "visual": "Folder factory terbuka di atas meja kertas, lima pintu gate berderet dengan kedalaman dan bayangan tonal."
-  },
-  {
-    "id": "system.operator",
-    "quote": "human direction first",
-    "start": 6.7,
     "end": 8.44,
-    "visual": "Figur operator menunjuk rail arah sage yang menyala menuju pintu-pintu gate."
-  },
-  {
-    "id": "system.ai",
-    "quote": "AI execution second",
-    "start": 8.44,
-    "end": 10.1,
-    "sfx": "mechanical click",
-    "visual": "Lengan mesin di bawah meja mulai bekerja mengikuti rail arah, bukan mendahuluinya."
+    "sfx": "soft tap",
+    "visual": "Kamera mundur di meja yang sama memperlihatkan tree folder nyata `videos/2026-12-24-brand-system-test/`; pointer OrchestratorCharacter menunjuk `01_voice` lalu bergerak ke arah stage berikutnya pada kata \"human direction first\"."
   },
   {
     "id": "system.check",
-    "quote": "every stage checked",
-    "start": 10.1,
+    "quote": "AI execution second",
+    "start": 8.44,
     "end": 13,
-    "visual": "Scanner hairline menyapu tiap pintu, lampu gate berubah sage hanya setelah pemeriksaan lewat."
+    "sfx": "mechanical click",
+    "visual": "Di meja yang sama, `content.json` asli terbuka dan typing menyorot field `personCheck` satu per satu; ReviewerCharacter menahan pointer di tiap field pada kata \"every stage checked\" sebelum pointer boleh lanjut."
   },
   {
     "id": "chain",
     "quote": "Voice becomes transcript",
     "start": 13,
-    "end": 15.519999999999998,
-    "visual": "Gelombang suara di plat mesin mengetik dirinya menjadi baris-baris transcript di kertas."
-  },
-  {
-    "id": "chain.cues",
-    "quote": "Transcript becomes cues",
-    "start": 15.519999999999998,
     "end": 17.54,
     "sfx": "tick",
-    "visual": "Baris transcript terlipat menjadi kartu-kartu beat kecil yang menempel pada kata-katanya."
+    "visual": "File nyata `01_voice/voice.mp3` tampil dengan waveform dari audio actual; baris asli `02_transcript/transcript.md` ter-typing di bawahnya mengikuti kata, lalu spot berhenti pada baris \"Transcript becomes cues\"."
   },
   {
     "id": "chain.scene",
     "quote": "Cues become a scene",
     "start": 17.54,
-    "end": 19.7,
-    "visual": "Kartu beat terbuka berurutan menjadi ruang scene berlapis dengan objek brand yang hidup."
+    "end": 22.2,
+    "visual": "Heading asli `03_cues/cues.md` tampil apa adanya di plat kertas; pointer BuilderCharacter menunjuk folder nyata `04_scene` di tree yang sama, yang tetap tertutup selama cue ini dibaca."
   },
   {
     "id": "gate",
-    "quote": "Only after the scene passes",
-    "start": 19.7,
-    "end": 22.2,
-    "sfx": "gate latch",
-    "visual": "Pintu render tetap terkunci sampai lampu pemeriksaan scene menyala sage."
-  },
-  {
-    "id": "gate.render",
     "quote": "do we render",
     "start": 22.2,
-    "end": 23.91,
-    "visual": "Kunci pintu render terbuka dan cahaya mesin mengalir keluar sebagai frame pertama."
+    "end": 25.24,
+    "sfx": "gate latch",
+    "visual": "File nyata `.github/workflows/render-video.yml` terbuka pada baris gate Stage 04 pass; pointer berhenti di baris itu dan tidak menekan apa pun, karena render memang belum boleh jalan."
   },
   {
     "id": "closing",
-    "quote": "Not generic templates",
-    "start": 23.91,
-    "end": 25.24,
-    "visual": "Template generik biru terlipat masuk ke laci arsip dan tertutup rapat."
-  },
-  {
-    "id": "closing.system",
-    "quote": "A system with taste, memory, and gates",
+    "quote": "A system with taste memory",
     "start": 25.24,
     "end": 29.28,
     "sfx": "soft stamp",
-    "visual": "Plat IS menutup di atas kertas hangat, mesin di bawahnya berdenyut tenang dan gate lights padam berurutan."
+    "visual": "Tabel pipeline asli `CONTEXT.md` terhampar di meja kertas yang sama; spot sage menyapu baris stage satu per satu pada kata \"memory, and gates\" lalu monogram IS menutup di margin."
   }
 ]

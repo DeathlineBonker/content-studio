@@ -1,24 +1,33 @@
-# Visual System
+# Visual system
 
-## Rasio aspek
-- 16:9 (1920x1080) untuk desktop/YouTube.
-- 9:16 (1080x1920) untuk phone (Reels/Shorts) bila diperlukan.
+Identitas: archival warm paper, soot ink, dried sage, editorial
+serif, hairline, monogram IS. Komponen nyata: `_shared/kit.md`.
+Token nyata: `src/library/brand/ilhamsafari/tokens/`.
 
-## Safe area
-- Teks dan elemen penting minimal 5% margin dari tepi frame.
-- Caption: 8–10% dari bawah.
+## Frame
+- 16:9 (1920x1080) untuk YouTube/desktop; 9:16 (1080x1920) untuk
+  Shorts/Reels bila brief memintanya.
+- Elemen penting minimal 5% margin dari tepi; caption 8–10% dari bawah.
+- Satu ruang kontinu per video; perubahan beat adalah aksi di ruang
+  itu, bukan ganti dunia tiap kalimat.
 
-## Tipografi
-- Font: pakai font berlisensi yang tercatat di `_shared/fonts` +
-  `_shared/licenses.md`. Sebelum itu ada, pakai system font stack yang
-  dicatat di scene.
-- Kontras tinggi terhadap background. Jangan teks kecil di atas noise.
+## Warna & tipografi
+- Paper `#FBF9F5`, linen `#F4F0E8`, soot `#1C1A18`, sage `#3F5244`,
+  hairline `#E3DDD3`, dark `#181816`. Tanpa pure white/black,
+  tanpa gradient ungu/indigo, tanpa template biru SaaS.
+- Cormorant Garamond untuk display, Times New Roman untuk body,
+  JetBrains Mono untuk telemetry/label file. Headline tidak
+  mengulang caption kata per kata.
 
 ## Motion
-- Deterministik frame-based (Remotion), seekable di Studio.
-- Satu aksi per beat; hindari gerakan yang bersaing.
-- Easing konsisten; enter/exit jelas.
+- Deterministik frame-based (Remotion), seekable.
+- Token motion: spring damping 15, ease `[0.16, 1, 0.3, 1]`,
+  enter 18 / hold 24 / exit 14 frame, stagger 4, camera drift halus.
+- Satu aksi utama per beat; pointer/typing/spot mengikuti kata.
+- Benda nyata tampil pada resolusi terbaca; teks file asli tidak
+  diperkecil sampai jadi dekorasi.
 
 ## Caption
-- Mudah dibaca, maksimal ~2 baris per beat.
-- Teks terpotong = gate gagal. Selalu cek contact sheet.
+- Maksimal sekitar 2 baris, sinkron kata dari Stage 02, koreksi
+  person diterapkan. Teks terpotong atau overlap = perbaiki di
+  Stage 04 sebelum person menonton.

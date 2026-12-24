@@ -4,14 +4,14 @@
   "type": "voice-motion",
   "language": "id",
   "aspectRatios": ["16:9"],
-  "currentStage": "00_source",
+  "currentStage": "01_voice",
   "stages": {
-    "00_source": {"state": "not-started", "personCheck": "pending"},
-    "01_voice": {"state": "blocked", "personCheck": "pending"},
+    "00_source": {"state": "optional", "personCheck": "pending"},
+    "01_voice": {"state": "in-progress", "personCheck": "pending"},
     "02_transcript": {"state": "blocked", "personCheck": "pending"},
     "03_cues": {"state": "blocked", "personCheck": "pending"},
     "04_scene": {"state": "blocked", "personCheck": "pending"},
-    "05_render": {"state": "blocked", "personCheck": "pending"}
+    "05_render": {"state": "forbidden", "personCheck": "pending"}
   },
   "sourceMedia": [],
   "brandStyle": "ilhamsafari",

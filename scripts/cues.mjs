@@ -25,7 +25,8 @@ export function generate(root){
  const md=readFileSync(join(root,'03_cues/cues.md'),'utf8');
  const words=JSON.parse(readFileSync(join(root,'02_transcript/words.json'),'utf8')).words;
  const beats=parseCues(md).map(b=>({...b,...findQuote(words,b.quote)}));
- return beats.map((b,i)=>({id:b.id,quote:b.quote,start:b.start,end:beats[i+1]?beats[i+1].start:b.end,...(b.sfx?{sfx:b.sfx}:{}),visual:b.visual}));
+ const voiceEnd=words.length?words[words.length-1].endInSeconds:0;
+ return beats.map((b,i)=>({id:b.id,quote:b.quote,start:b.start,end:beats[i+1]?beats[i+1].start:Math.max(b.end,voiceEnd),...(b.sfx?{sfx:b.sfx}:{}),visual:b.visual}));
 }
 if(import.meta.url===`file://${process.argv[1]}`){
  const root=process.argv[2];if(!root){console.error('usage: cues.mjs <video-root> [--check|--find "phrase"]');process.exit(2)}

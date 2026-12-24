@@ -1,9 +1,12 @@
 # Scene
 
-`Scene.tsx` dibuat **setelah** cues lulus gate (stage 03) dan scene ditonton
-dengan voice (stage 04 person check).
+Dibuat hanya setelah Stage 03 pass tercatat. Contract:
+`stages/04_scene/CONTEXT.md`.
 
-- Daftarkan composition di `src/Root.tsx` dengan ID stabil dan jelas.
-- Gunakan API Remotion resmi sesuai `.agents/skills/`.
-- Salin aset yang dipakai ke `public/videos/<slug>/`.
-- Render still pada tiap section → contact sheet di `05_render/sheets/`.
+- One function per section cue, dari kit `_shared/kit.md`.
+- Real screens dari file nyata (`_shared/desk.md`), bukan gambar karangan.
+- Daftarkan composition di `src/Root.tsx` dengan ID stabil.
+- `node scripts/studio.mjs stills <slug> <composition>` (GitHub Actions)
+  menghasilkan still tiap beat + `contact-sheet.png`.
+- AI memperbaiki overlap/cut-off/caption dulu; person menonton scene
+  dengan voice. Timing notes kembali ke `03_cues/cues.md`.

@@ -24,7 +24,7 @@
     "03_cues": {
       "state": "waiting-person-check",
       "personCheck": "pending",
-      "revision": "Jake simple cues.md; generated cues.json"
+      "revision": "brief+cues rewritten: real files, one metaphor, 7 beats"
     },
     "04_scene": {
       "state": "blocked",
@@ -32,7 +32,7 @@
       "revision": "rebuild only after Stage03 pass"
     },
     "05_render": {
-      "state": "blocked",
+      "state": "forbidden",
       "personCheck": "pending"
     }
   },

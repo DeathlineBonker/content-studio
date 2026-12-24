@@ -1,3 +1,4 @@
 # Content-specific rules
 
-Only rules unique to this content item belong here. General stage rules live in `stages/NN_*/CONTEXT.md`.
+Hanya aturan unik video ini. Aturan stage umum hanya di
+`stages/NN_*/CONTEXT.md`; router di root `AGENTS.md`.

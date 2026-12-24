@@ -14,20 +14,19 @@ jobs:
     steps:
       - run: echo "${{ inputs.slug }}" | grep -Eq '^[a-z0-9][a-z0-9-]*$'
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install edge-tts==7.2.3
-      - name: Generate voice from performance text
-        run: |
-          SLUG="${{ inputs.slug }}"
-          edge-tts --voice en-US-ChristopherNeural --rate=-5% --pitch=-2Hz --file "videos/$SLUG/01_voice/performance.txt" --write-media "videos/$SLUG/01_voice/voice.mp3"
-          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "videos/$SLUG/01_voice/voice.mp3" > "videos/$SLUG/01_voice/voice-probe.txt"
-          sha256sum "videos/$SLUG/01_voice/voice.mp3" > "videos/$SLUG/01_voice/voice.sha256"
+      - name: Speak (studio command)
+        run: node scripts/studio.mjs speak "${{ inputs.slug }}"
       - name: Commit voice actual
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "videos/${{ inputs.slug }}/01_voice/voice.mp3" "videos/${{ inputs.slug }}/01_voice/voice-probe.txt" "videos/${{ inputs.slug }}/01_voice/voice.sha256"
-          git diff --cached --quiet || git commit -m "test: generate stage 01 voice in GitHub"
+          git diff --cached --quiet || git commit -m "stage 01: voice ${{ inputs.slug }}"
           git push
