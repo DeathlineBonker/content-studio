@@ -1,5 +1,5 @@
 name: Transcribe
-on:
+"on":
   workflow_dispatch:
     inputs:
       slug: {description: Video slug under videos/, required: true, type: string}
