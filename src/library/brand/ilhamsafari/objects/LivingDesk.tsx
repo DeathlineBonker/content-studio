@@ -176,7 +176,7 @@ export const LivingDesk: React.FC<{
         ))}
       </g>
       {/* tumpukan buku arsip + pita sage: meja yang dipakai */}
-      <g transform="translate(272 222) rotate(-3)">
+      <g transform="translate(335 238) rotate(-3)">
         <rect x={-150} y={-26} width={300} height={52} rx={6} fill="#3F5244" />
         <rect x={-150} y={-26} width={300} height={12} fill="#5D7763" />
         <rect x={-138} y={26} width={276} height={44} rx={6} fill="#8A6A3C" />

@@ -80,8 +80,8 @@ const sectionGate = (t: number) => ({
 });
 
 const sectionClosing = (t: number) => ({
-  foldBack: pe(t, 25.7, 27.9),
-  plateGlide: pe(t, 26.1, 28.1),
+  foldBack: pe(t, 25.6, 27.2),
+  plateGlide: pe(t, 25.8, 27.4),
   lineFade: pe(t, 26.4, 28.6),
   handLeave: pe(t, 26.6, 28.7),
 });
@@ -109,8 +109,8 @@ const CAMERA = [
 const HAND = [
   [0, 380, 235, -8, 0.42, 1],
   [1.4, 335, 255, -6, 0.5, 1],
-  [2.2, 430, 60, -4, 0.3, 1],
-  [3.6, 520, 120, -2, 0.28, 1],
+  [2.2, 430, 195, -4, 0.3, 1],
+  [3.6, 540, 235, -2, 0.28, 1],
   [4.4, 470, 545, -7, 0.38, 1],
   [7.7, 1640, 440, -5, 0.38, 1],
   [8.6, 820, 330, -3, 0.42, 1],
@@ -154,12 +154,12 @@ const GenericSheet: React.FC<{inn: number; away: number}> = ({inn, away}) => {
       </defs>
       <ellipse cx={10} cy={215} rx={215} ry={26} fill="#7A6A4E" opacity={0.28} />
       <rect x={-205} y={-200} width={410} height={400} rx={18} fill="url(#generic-gloss)" stroke="#B8B2A4" strokeWidth={2} />
-      <rect x={-205} y={-200} width={410} height={86} rx={18} fill="#7E8894" />
+      <rect x={-205} y={-200} width={410} height={86} rx={18} fill="#8A8D90" />
       <circle cx={-150} cy={-157} r={24} fill="#FFFFFF" opacity={0.9} />
       {[-70, -18, 34, 86].map((yy, i) => (
         <rect key={yy} x={-160} y={yy} width={320 - i * 52} height={20} rx={10} fill="#B9BDC2" opacity={0.85} />
       ))}
-      <rect x={-160} y={140} width={150} height={42} rx={21} fill="#7E8894" />
+      <rect x={-160} y={140} width={150} height={42} rx={21} fill="#8A8D90" />
       <path d="M-205 -200 L60 -200 L-120 200 L-205 200 Z" fill="#FFFFFF" opacity={0.35} />
     </g>
   );
@@ -178,7 +178,7 @@ export const BrandSystemTestScene: React.FC = () => {
   const closing = sectionClosing(t);
 
   const fold = chainScene.foldIn * (1 - closing.foldBack);
-  const inkFade = (1 - chainScene.foldIn * 0.94) * (1 - closing.foldBack * 0.92);
+  const inkFade = Math.max(0, 1 - chainScene.foldIn * 1.45) * (1 - closing.foldBack * 0.92);
   const machinePulse = 0.92 + Math.sin(t * 2.1) * 0.08;
   const machineGlow = opening.machineGlow * machinePulse;
 
@@ -246,7 +246,7 @@ export const BrandSystemTestScene: React.FC = () => {
             const lit = machine.notchLit[i];
             const built = pe(t, 10.1 + i * 0.55, 10.7 + i * 0.55);
             return (
-              <g key={i} opacity={system.lineDraw}>
+              <g key={i} opacity={system.lineDraw * (1 - pe(t, 13, 14.5) * 0.78) * (1 - closing.foldBack * 0.7)}>
                 <rect x={x - 7} y={y - 62} width={14} height={66} rx={5} fill="#8A6A3C" />
                 <circle cx={x} cy={y - 78} r={26} fill="#A9C6B0" opacity={0.45 * lit} />
                 <circle cx={x} cy={y - 78} r={12} fill={lit > 0.4 ? "#A9C6B0" : "#5E6B5F"} stroke="#8A6A3C" strokeWidth={4} />
@@ -260,14 +260,14 @@ export const BrandSystemTestScene: React.FC = () => {
 
           {/* lengan mesin di bawah meja, mengikuti garis, tidak mendahului */}
           <g
-            transform={`translate(${machine.armX} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + closing.foldBack * 130}) scale(0.8)`}
-            opacity={pe(t, 8.44, 9.1) * (1 - closing.foldBack * 0.9)}
+            transform={`translate(${machine.armX} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 13, 14.2) * (1 - pe(t, 17.6, 18.8)) * 120 + closing.foldBack * 150}) scale(0.8)`}
+            opacity={pe(t, 8.44, 9.1) * (1 - pe(t, 13, 14.2) * (1 - pe(t, 17.6, 18.8)) * 0.85) * Math.max(0, 1 - closing.foldBack * 1.7)}
           >
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
 
           {/* gerbang kuningan di mulut panggung */}
-          <g transform="translate(1512 748) scale(1.02)" opacity={pe(t, 19.8, 21.2) * (1 - closing.foldBack)}>
+          <g transform="translate(1512 748) scale(1.02)" opacity={pe(t, 19.8, 21.2) * Math.max(0, 1 - closing.foldBack * 1.7)}>
             <BrassGate open={gate.gateOpen} lamp={gate.gateLamp} />
           </g>
 

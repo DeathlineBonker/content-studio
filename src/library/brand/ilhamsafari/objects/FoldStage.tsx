@@ -57,6 +57,9 @@ export const FoldStage: React.FC<{fold?: number; glow?: number}> = ({
         <path d="M400 -330 L400 -238 L308 -330 Z" fill="#E3D7BC" stroke="#C9B98F" strokeWidth={2} />
         <circle cx={252} cy={-96} r={34} fill="none" stroke="#C4A97E" strokeWidth={6} opacity={0.3} />
         <rect x={-372} y={-318} width={64} height={20} rx={4} fill="#C9A35F" opacity={0.85} transform="rotate(-4 -340 -308)" />
+        <text x={118} y={-118} fontFamily="Cormorant Garamond, Times New Roman, serif" fontSize={190} fill="#3F5244" opacity={0.09}>IS</text>
+        <circle cx={286} cy={-52} r={42} fill="none" stroke="#3F5244" strokeWidth={5} opacity={0.35} />
+        <circle cx={286} cy={-52} r={30} fill="none" stroke="#3F5244" strokeWidth={2.4} opacity={0.3} />
       </g>
 
       {/* backdrop lengkung gelap: ruang mesin di dalam panggung */}
