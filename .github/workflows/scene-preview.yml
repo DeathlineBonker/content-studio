@@ -31,7 +31,7 @@ jobs:
           node scripts/validate.mjs "videos/${{ inputs.slug }}"
       - name: Labeled panel contact sheet
         run: |
-          pip install pillow==11.0.0
+          pip install "pillow>=11,<13"
           mkdir -p /tmp/stills
           python3 - <<'PY' > /tmp/panels.txt
           import json
