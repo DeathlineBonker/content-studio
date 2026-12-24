@@ -64,7 +64,7 @@ const sectionMachine = (t: number) => ({
 
 const sectionChain = (t: number) => ({
   inkUp: pe(t, 13.1, 14.3),
-  inkWrite: pe(t, 13.4, 15.2),
+  inkWrite: pe(t, 13.2, 19.4),
 });
 
 const sectionChainScene = (t: number) => ({
@@ -80,7 +80,7 @@ const sectionGate = (t: number) => ({
 });
 
 const sectionClosing = (t: number) => ({
-  foldBack: pe(t, 25.6, 28.4),
+  foldBack: pe(t, 25.6, 27.6),
   plateGlide: pe(t, 26.0, 28.2),
   lineFade: pe(t, 25.8, 27.2),
   handLeave: pe(t, 26.6, 28.7),
@@ -121,11 +121,12 @@ const HAND = [
   [17.2, 1450, 320, -5, 0.2, 1],
   [18.2, 720, 220, 2, 0.18, 1],
   [21.6, 1310, 205, 5, 0.18, 1],
-  [22.6, 1570, 270, 8, 0.45, 1],
-  [24.4, 1760, 500, 14, 0.65, 1],
+  [22.6, 1500, 300, 4, 0.45, 1],
+  [23.7, 1580, 380, 6, 0.55, 1],
+  [24.4, 1720, 520, 10, 0.65, 1],
   [25.3, 1560, 210, 4, 0.35, 1],
   [26.6, 1300, 170, 0, 0.3, 1],
-  [27.4, 1620, -90, 8, 0.26, 0],
+  [27.0, 1620, -90, 8, 0.26, 0],
   [29.28, 1700, -180, 10, 0.24, 0],
 ];
 
@@ -269,7 +270,7 @@ export const BrandSystemTestScene: React.FC = () => {
           </g>
 
           {/* gerbang kuningan di mulut panggung */}
-          <g transform={`translate(1310 ${748 + (1 - pe(t, 22.2, 23.4)) * 920 + closing.foldBack * 260}) scale(1.02)`}>
+          <g transform={`translate(1310 ${748 + (1 - pe(t, 21.6, 23.0)) * 920 + closing.foldBack * 460}) scale(1.02)`}>
             <BrassGate open={gate.gateOpen} lamp={gate.gateLamp} />
           </g>
 

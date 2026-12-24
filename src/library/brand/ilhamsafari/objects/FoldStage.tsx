@@ -50,7 +50,7 @@ export const FoldStage: React.FC<{fold?: number; glow?: number}> = ({
         <rect x={-392} y={-322} width={800} height={360} fill="#E7DEC9" opacity={0.7} />
         <rect x={-400} y={-330} width={800} height={360} fill="#F7F1E0" stroke="#CBB98F" strokeWidth={2} />
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <line key={i} x1={-340} y1={-262 + i * 52} x2={-340 + 520 - i * 46} y2={-262 + i * 52} stroke="#8B8272" strokeWidth={5} strokeLinecap="round" opacity={0.75} />
+          <line key={i} x1={-340} y1={-244 + i * 52} x2={-340 + 520 - i * 46} y2={-244 + i * 52} stroke="#8B8272" strokeWidth={4} strokeLinecap="round" opacity={0.35} />
         ))}
         <line x1={-356} y1={-330} x2={-356} y2={30} stroke="#C9B98F" strokeWidth={3} />
         <line x1={-400} y1={-288} x2={400} y2={-288} stroke="#3F5244" strokeWidth={4} opacity={0.55} />
