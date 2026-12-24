@@ -1,0 +1,1 @@
+import React from "react";import {AbsoluteFill} from "remotion";import {colors} from "../tokens";export const PaperSurface:React.FC<{dark?:boolean;children?:React.ReactNode}>=({dark,children})=><AbsoluteFill style={{background:dark?colors.dark:colors.paper,color:dark?colors.warmLinen:colors.soot}}>{children}</AbsoluteFill>;

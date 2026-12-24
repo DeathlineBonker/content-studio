@@ -1,0 +1,1 @@
+import React from "react";import {colors,typography} from "../tokens";export const Wordmark:React.FC<{dark?:boolean;size?:number}>=({dark,size=72})=><div style={{fontFamily:typography.display,fontSize:size,letterSpacing:size*0.18,color:dark?colors.warmLinen:colors.soot}}>ILHAMSAFARI</div>;

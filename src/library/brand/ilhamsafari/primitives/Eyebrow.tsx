@@ -1,0 +1,1 @@
+import React from "react";import {colors,typography} from "../tokens";export const Eyebrow:React.FC<{children:React.ReactNode}>=({children})=><div style={{color:colors.sage,fontFamily:typography.mono,fontSize:26,letterSpacing:4,textTransform:"uppercase"}}>{children}</div>;

@@ -1,0 +1,1 @@
+import React from "react";import {colors,typography} from "../tokens";export const SageBadge:React.FC<{children:React.ReactNode}>=({children})=><span style={{background:colors.sage,color:colors.paper,borderRadius:9999,padding:"8px 16px",fontFamily:typography.mono,fontSize:24,letterSpacing:2,textTransform:"uppercase"}}>{children}</span>;

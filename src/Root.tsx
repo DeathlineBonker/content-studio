@@ -3,6 +3,7 @@ import {LibraryCorePreview} from "./library/previews/CorePreview";
 import {LibraryProductionPreview} from "./library/previews/ProductionPreview";
 import {LibraryTemplatePreview} from "./library/previews/TemplatePreview";
 import { MyComposition } from "./Composition";
+import {BrandFoundationPreview} from "./library/brand/ilhamsafari/previews/BrandFoundationPreview";
 import { SampleEnglish } from "./SampleEnglish";
 import {
   PilotIcmScene,
@@ -18,6 +19,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <MyComposition />
+      <Composition id="BrandFoundationPreview" component={BrandFoundationPreview} durationInFrames={90} fps={30} width={1920} height={1080} />
       <Composition id="LibraryTemplatePreview" component={LibraryTemplatePreview} durationInFrames={540} fps={30} width={1920} height={1080} />
       <Composition id="LibraryProductionPreview" component={LibraryProductionPreview} durationInFrames={360} fps={30} width={1920} height={1080} />
       <Composition id="LibraryCorePreview" component={LibraryCorePreview} durationInFrames={300} fps={30} width={1920} height={1080} />
