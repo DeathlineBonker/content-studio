@@ -61,8 +61,8 @@ export const InkThread: React.FC<{
       <path
         d="M690 880 C 640 760, 780 700, 720 600 C 672 520, 590 500, 612 470 C 626 448, 668 438, 700 440"
         fill="none"
-        stroke="url(#ink-thread)"
-        strokeWidth={10}
+        stroke="#7C9282" opacity={0.4}
+        strokeWidth={22}
         strokeLinecap="round"
         strokeDasharray={threadLen}
         strokeDashoffset={threadLen * (1 - progress)}
@@ -71,14 +71,14 @@ export const InkThread: React.FC<{
         d="M690 880 C 640 760, 780 700, 720 600 C 672 520, 590 500, 612 470 C 626 448, 668 438, 700 440"
         fill="none"
         stroke={colors.soot}
-        strokeWidth={2.4}
+        strokeWidth={11}
         strokeLinecap="round"
         strokeDasharray={threadLen}
         strokeDashoffset={threadLen * (1 - progress)}
         opacity={0.65}
       />
       {/* tetes tinta di ujung benang */}
-      <circle cx={700} cy={440} r={9 * progress} fill={colors.soot} />
+      <circle cx={700} cy={440} r={14 * progress} fill={colors.soot} />
       <circle cx={697} cy={436} r={3 * progress} fill="#6E675C" />
 
       {/* baris transcript tertulis di kertas, kata demi kata */}
@@ -96,7 +96,7 @@ export const InkThread: React.FC<{
               y={y}
               fontFamily={typography.body}
               fontStyle="italic"
-              fontSize={37}
+              fontSize={43}
               fill={colors.soot}
               opacity={0.92}
             >

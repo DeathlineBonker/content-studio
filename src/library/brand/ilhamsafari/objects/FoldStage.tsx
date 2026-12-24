@@ -43,15 +43,20 @@ export const FoldStage: React.FC<{fold?: number; glow?: number}> = ({
 
       {/* bayangan panggung di meja */}
       <ellipse cx={10} cy={26} rx={430} ry={46} fill="#7A6A4E" opacity={0.26} />
-      <ellipse cx={4} cy={18} rx={380} ry={34} fill="#5E5138" opacity={0.22} />
+      <ellipse cx={4} cy={18} rx={380} ry={34} fill="#5E5138" opacity={0.5} />
 
       {/* lembar rata (keadaan sebelum melipat) */}
       <g opacity={1 - f} transform="rotate(-1.1 0 -150)">
         <rect x={-392} y={-322} width={800} height={360} fill="#E7DEC9" opacity={0.7} />
         <rect x={-400} y={-330} width={800} height={360} fill="#F7F1E0" stroke="#CBB98F" strokeWidth={2} />
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <line key={i} x1={-340} y1={-262 + i * 52} x2={-340 + 520 - i * 46} y2={-262 + i * 52} stroke="#B4A888" strokeWidth={3} strokeLinecap="round" opacity={0.22} />
+          <line key={i} x1={-340} y1={-262 + i * 52} x2={-340 + 520 - i * 46} y2={-262 + i * 52} stroke="#B4A888" strokeWidth={4} strokeLinecap="round" opacity={0.5} />
         ))}
+        <line x1={-356} y1={-330} x2={-356} y2={30} stroke="#C9B98F" strokeWidth={3} />
+        <line x1={-400} y1={-288} x2={400} y2={-288} stroke="#3F5244" strokeWidth={4} opacity={0.55} />
+        <path d="M400 -330 L400 -238 L308 -330 Z" fill="#E3D7BC" stroke="#C9B98F" strokeWidth={2} />
+        <circle cx={252} cy={-96} r={34} fill="none" stroke="#C4A97E" strokeWidth={6} opacity={0.3} />
+        <rect x={-372} y={-318} width={64} height={20} rx={4} fill="#C9A35F" opacity={0.85} transform="rotate(-4 -340 -308)" />
       </g>
 
       {/* backdrop lengkung gelap: ruang mesin di dalam panggung */}

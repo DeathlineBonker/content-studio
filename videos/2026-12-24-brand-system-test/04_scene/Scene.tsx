@@ -89,43 +89,43 @@ const sectionClosing = (t: number) => ({
 /* Kamera kontinu: macro → follow garis → cutaway → naik tinta → orbit
    panggung → hold gerbang → pull-back. [t, scale, focusX, focusY, rot] */
 const CAMERA = [
-  [0, 1.56, 425, 455, -0.6],
-  [2, 1.3, 640, 480, 0],
-  [4, 1.18, 830, 545, 0],
-  [8.44, 1.07, 1010, 560, 0.4],
-  [10.6, 1.18, 940, 695, 0],
-  [13, 1.1, 900, 615, 0],
-  [15.2, 1.13, 905, 540, -0.4],
-  [17.54, 1.08, 985, 520, 0],
-  [19.6, 1.17, 1010, 505, -1.4],
-  [22.2, 1.14, 1070, 505, 1.2],
-  [23.6, 1.2, 1250, 525, 0.6],
-  [25.24, 1.15, 1180, 515, 0],
-  [27.2, 1.0, 960, 525, 0],
-  [29.28, 0.94, 960, 545, 0],
+  [0, 1.18, 660, 545, -0.4],
+  [2, 1.12, 760, 550, 0],
+  [4, 1.08, 900, 560, 0],
+  [8.44, 1.06, 960, 575, 0.2],
+  [10.6, 1.12, 960, 640, 0],
+  [13, 1.09, 940, 590, 0],
+  [15.2, 1.1, 950, 555, -0.3],
+  [17.54, 1.08, 985, 540, 0],
+  [19.6, 1.12, 1010, 525, -0.8],
+  [22.2, 1.1, 1060, 530, 0.6],
+  [23.6, 1.12, 1120, 540, 0.3],
+  [25.24, 1.08, 1060, 535, 0],
+  [27.2, 1.0, 960, 540, 0],
+  [29.28, 0.97, 960, 550, 0],
 ];
 
 /* Tangan yang sama sepanjang video. [t, x, y, rot, curl, opacity] */
 const HAND = [
-  [0, 410, 10, -8, 0.55, 1],
-  [1.4, 345, 25, -6, 0.62, 1],
-  [2.2, 430, -60, -4, 0.4, 1],
-  [3.6, 560, -40, -2, 0.35, 1],
-  [4.4, 585, 315, -7, 0.48, 1],
-  [7.7, 1345, 235, -5, 0.48, 1],
-  [8.6, 900, 190, -3, 0.55, 1],
-  [9.8, 790, 295, -4, 0.72, 1],
-  [12.5, 1255, 265, -3, 0.72, 1],
-  [13.4, 575, 250, -6, 0.26, 1],
-  [17.2, 635, 330, -5, 0.24, 1],
-  [18.2, 720, 225, 2, 0.2, 1],
-  [21.6, 1340, 200, 5, 0.2, 1],
-  [22.6, 1635, 175, 8, 0.5, 1],
-  [24.4, 1795, 430, 14, 0.82, 1],
-  [25.3, 1520, 110, 4, 0.4, 1],
-  [26.6, 1230, 55, 0, 0.35, 1],
-  [28.7, 1780, -300, 10, 0.3, 0],
-  [29.28, 1780, -300, 10, 0.3, 0],
+  [0, 380, 235, -8, 0.42, 1],
+  [1.4, 335, 255, -6, 0.5, 1],
+  [2.2, 430, 60, -4, 0.3, 1],
+  [3.6, 520, 120, -2, 0.28, 1],
+  [4.4, 470, 545, -7, 0.38, 1],
+  [7.7, 1640, 440, -5, 0.38, 1],
+  [8.6, 820, 330, -3, 0.42, 1],
+  [9.8, 690, 380, -4, 0.52, 1],
+  [12.5, 1500, 330, -3, 0.52, 1],
+  [13.4, 1420, 260, -6, 0.2, 1],
+  [17.2, 1460, 320, -5, 0.18, 1],
+  [18.2, 700, 210, 2, 0.16, 1],
+  [21.6, 1320, 195, 5, 0.16, 1],
+  [22.6, 1680, 250, 8, 0.4, 1],
+  [24.4, 1830, 500, 14, 0.6, 1],
+  [25.3, 1560, 180, 4, 0.32, 1],
+  [26.6, 1280, 110, 0, 0.28, 1],
+  [28.7, 1720, -260, 10, 0.24, 0],
+  [29.28, 1720, -260, 10, 0.24, 0],
 ];
 
 const NOTCHES: [number, number][] = [
@@ -138,28 +138,28 @@ const NOTCHES: [number, number][] = [
 
 /** Lembaran template generik mengkilap — antagonis beat gate, dilipat pergi. */
 const GenericSheet: React.FC<{inn: number; away: number}> = ({inn, away}) => {
-  const x = lerp(2160, 1565, inn) + away * 620;
-  const y = lerp(300, 395, inn) + away * 330;
+  const x = lerp(2160, 1645, inn) + away * 560;
+  const y = lerp(320, 420, inn) + away * 360;
   const rot = lerp(9, -3, inn) + away * 38;
   const squash = 1 - away * 0.55;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${squash} 1)`} opacity={inn}>
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${squash * 0.66} 0.66)`} opacity={inn * 0.96}>
       <defs>
         <linearGradient id="generic-gloss" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#F4F7FC" />
-          <stop offset="0.45" stopColor="#DCE6F5" />
+          <stop offset="0" stopColor="#EFEEE9" />
+          <stop offset="0.45" stopColor="#E2E0D8" />
           <stop offset="0.55" stopColor="#FFFFFF" />
-          <stop offset="1" stopColor="#C9D6EE" />
+          <stop offset="1" stopColor="#CFCBC0" />
         </linearGradient>
       </defs>
       <ellipse cx={10} cy={215} rx={215} ry={26} fill="#7A6A4E" opacity={0.28} />
-      <rect x={-205} y={-200} width={410} height={400} rx={18} fill="url(#generic-gloss)" stroke="#B9C8E4" strokeWidth={2} />
-      <rect x={-205} y={-200} width={410} height={86} rx={18} fill="#5B7FC4" />
+      <rect x={-205} y={-200} width={410} height={400} rx={18} fill="url(#generic-gloss)" stroke="#B8B2A4" strokeWidth={2} />
+      <rect x={-205} y={-200} width={410} height={86} rx={18} fill="#7E8894" />
       <circle cx={-150} cy={-157} r={24} fill="#FFFFFF" opacity={0.9} />
       {[-70, -18, 34, 86].map((yy, i) => (
-        <rect key={yy} x={-160} y={yy} width={320 - i * 52} height={20} rx={10} fill="#A9BEE0" opacity={0.85} />
+        <rect key={yy} x={-160} y={yy} width={320 - i * 52} height={20} rx={10} fill="#B9BDC2" opacity={0.85} />
       ))}
-      <rect x={-160} y={140} width={150} height={42} rx={21} fill="#5B7FC4" />
+      <rect x={-160} y={140} width={150} height={42} rx={21} fill="#7E8894" />
       <path d="M-205 -200 L60 -200 L-120 200 L-205 200 Z" fill="#FFFFFF" opacity={0.35} />
     </g>
   );
@@ -187,14 +187,18 @@ export const BrandSystemTestScene: React.FC = () => {
   const pencil = t >= cue("system").start && t < cue("system.machine").start;
 
   /* Plat IS satu-satunya: margin opening → meluncur jadi plat closing. */
-  const plateX = lerp(285, 960, closing.plateGlide);
-  const plateY = lerp(335, 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
-  const plateScale = lerp(1.16, 1.62, closing.plateGlide);
+  const plateToStage = pe(t, 21.4, 23.2);
+  const plateX = lerp(lerp(285, 1010, plateToStage), 960, closing.plateGlide);
+  const plateY = lerp(lerp(452, 655, plateToStage), 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
+  const plateScale = lerp(lerp(1.05, 0.62, plateToStage), 1.55, closing.plateGlide);
   const platePress = Math.max(opening.platePress, pe(t, 27.9, 28.4));
 
-  const caption = CAPTIONS.find((c) => t * 1000 >= c.startMs && t * 1000 < c.endMs);
+  const nowMs = t * 1000;
+  const caption =
+    CAPTIONS.find((c) => nowMs >= c.startMs && nowMs < c.endMs) ??
+    [...CAPTIONS].reverse().find((c) => nowMs >= c.endMs && nowMs < c.endMs + 1400);
   const capOpacity = caption
-    ? Math.min(p(t * 1000, caption.startMs, caption.startMs + 240), p(t * 1000, caption.endMs, caption.endMs - 240))
+    ? Math.max(0.92, Math.min(p(nowMs, caption.startMs, caption.startMs + 90), 1))
     : 0;
 
   return (
@@ -204,7 +208,10 @@ export const BrandSystemTestScene: React.FC = () => {
           <LivingDesk panelOpen={opening.panelOpen} machineGlow={machineGlow} />
 
           {/* panggung mini lipat dari kertas bertinta yang sama */}
-          <g transform="translate(1010 738)">
+          <g
+            transform={`translate(${lerp(1010, 960, closing.foldBack)} ${lerp(738, 640, closing.foldBack)}) scale(${lerp(1, 0.3, closing.foldBack)})`}
+            opacity={1 - closing.foldBack * 0.85}
+          >
             <FoldStage fold={fold} glow={chainScene.stageGlow} />
           </g>
 
@@ -252,12 +259,15 @@ export const BrandSystemTestScene: React.FC = () => {
           })}
 
           {/* lengan mesin di bawah meja, mengikuti garis, tidak mendahului */}
-          <g transform={`translate(${machine.armX} 1006) scale(0.8)`} opacity={opening.panelOpen}>
+          <g
+            transform={`translate(${machine.armX} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + closing.foldBack * 130}) scale(0.8)`}
+            opacity={pe(t, 8.44, 9.1) * (1 - closing.foldBack * 0.9)}
+          >
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
 
           {/* gerbang kuningan di mulut panggung */}
-          <g transform="translate(1512 748) scale(0.92)" opacity={pe(t, 19.8, 21.2)}>
+          <g transform="translate(1512 748) scale(1.02)" opacity={pe(t, 19.8, 21.2) * (1 - closing.foldBack)}>
             <BrassGate open={gate.gateOpen} lamp={gate.gateLamp} />
           </g>
 
@@ -269,7 +279,7 @@ export const BrandSystemTestScene: React.FC = () => {
           </g>
 
           {/* tangan manusia yang sama, hidup lintas beat */}
-          <g transform={`translate(${handX} ${handY}) rotate(${handRot}) scale(0.92)`} opacity={handOpacity}>
+          <g transform={`translate(${handX} ${handY}) rotate(${handRot}) scale(0.64)`} opacity={handOpacity}>
             <HumanHand curl={handCurl} pencil={pencil} />
           </g>
         </g>
@@ -282,7 +292,7 @@ export const BrandSystemTestScene: React.FC = () => {
             position: "absolute",
             left: 0,
             right: 0,
-            bottom: 54,
+            bottom: 40,
             display: "flex",
             justifyContent: "center",
             opacity: capOpacity,
@@ -292,9 +302,9 @@ export const BrandSystemTestScene: React.FC = () => {
           <div
             style={{
               fontFamily: typography.body,
-              fontSize: 45,
+              fontSize: 52,
               color: colors.soot,
-              background: "rgba(251,249,245,0.88)",
+              background: "rgba(251,249,245,0.96)",
               borderTop: `3px solid ${colors.sage}`,
               padding: "14px 38px 18px",
               boxShadow: "0 14px 34px rgba(60,48,30,0.22)",

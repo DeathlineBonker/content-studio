@@ -30,7 +30,7 @@
     "04_scene": {
       "state": "waiting-person-check",
       "personCheck": "pending",
-      "revision": "v2 scene kontinu meja kertas hidup, contract stage04-scene-contract-v2"
+      "revision": "v3 repair loops: continuity/caption/template/arm-timing fixes, verifier A1-A7 gate"
     },
     "05_render": {
       "state": "forbidden",

@@ -19,3 +19,5 @@
   transisi antar beat, contact sheet berlabel beat/waktu.
 - Builder TIDAK mengklaim pass. Verifier terpisah + person check James
   menentukan. Stage05 render forbidden, tidak disentuh/didispatch.
+
+- Repair loop lanjutan atas instruksi James 2026-12-24 21:14 +08 (jangan hentikan loop Stage04, refine sampai verifier A1–A7 pass): skala tangan konsisten, arm bangun hanya di beat system.machine, template generik dikecilkan/desaturasi, caption hold antar-gap, panggung melipat ke plat IS yang sama, benang tinta dipertebal, opening dipadatkan. Stage05 tetap forbidden.

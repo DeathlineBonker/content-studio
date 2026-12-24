@@ -175,6 +175,15 @@ export const LivingDesk: React.FC<{
           <line key={i} x1={-112} y1={-58 + i * 36} x2={86 - i * 30} y2={-58 + i * 36} stroke="#A99B7E" strokeWidth={4} strokeLinecap="round" opacity={0.55} />
         ))}
       </g>
+      {/* tumpukan buku arsip + pita sage: meja yang dipakai */}
+      <g transform="translate(272 222) rotate(-3)">
+        <rect x={-150} y={-26} width={300} height={52} rx={6} fill="#3F5244" />
+        <rect x={-150} y={-26} width={300} height={12} fill="#5D7763" />
+        <rect x={-138} y={26} width={276} height={44} rx={6} fill="#8A6A3C" />
+        <rect x={-138} y={26} width={276} height={10} fill="#C9A35F" />
+        <rect x={-126} y={70} width={252} height={40} rx={6} fill="#E7DEC9" stroke="#C9B98F" strokeWidth={2} />
+        <path d="M60 -26 Q96 60 74 150" fill="none" stroke="#7C9282" strokeWidth={13} strokeLinecap="round" opacity={0.85} />
+      </g>
       <g transform="translate(1560 668) rotate(24)">
         <rect x={-8} y={-120} width={16} height={210} fill={colors.sage} />
         <rect x={-8} y={-120} width={5} height={210} fill="#5D7763" />
