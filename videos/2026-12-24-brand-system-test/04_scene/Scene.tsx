@@ -1,5 +1,5 @@
 
-import React from "react";
+import type {FC,ReactNode} from "react";
 import {AbsoluteFill,interpolate,useCurrentFrame} from "remotion";
 import {colors} from "../../../src/library/brand/ilhamsafari/tokens/colors";
 import {Waveform,TranscriptLines,CueCard,GateRow,OperatorArrow,SceneFrame,GenericReject,FinalPlate,CaptionChunk} from "../../../src/library/brand/ilhamsafari/objects/BrandObjects";
@@ -7,8 +7,8 @@ export const BRAND_SYSTEM_FRAMES=911;
 const serif="Cormorant Garamond, Georgia, serif"; const mono="JetBrains Mono, monospace";
 const caps:[number,number,string][]=[[0,1.32,"Warm paper calm"],[2,3.32,"Machine underneath"],[4,7,"This is how we build content now"],[7,9.5,"human direction first"],[9.5,10.8,"AI execution second"],[10.8,12.18,"every stage checked before it moves"],[13,14.66,"Voice becomes transcript"],[15.52,17.54,"Transcript becomes cues"],[17.54,19.7,"Cues become a scene"],[19.7,22.96,"Only after the scene passes do we render"],[24,25.24,"Not generic templates"],[25.24,29.28,"A system with taste, memory, and gates"]];
 const p=(t:number,a:number,b:number)=>interpolate(t,[a,b],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
-export const BrandSystemTestScene:React.FC=()=>{const frame=useCurrentFrame();const t=frame/30;const cap=caps.find(c=>t>=c[0]&&t<c[1])?.[2]||"";
- let body:React.ReactNode=null;
+export const BrandSystemTestScene:FC=()=>{const frame=useCurrentFrame();const t=frame/30;const cap=caps.find(c=>t>=c[0]&&t<c[1])?.[2]||"";
+ let body:ReactNode=null;
  if(t<2){const q=p(t,0,1.32);body=<div style={{textAlign:"center"}}>{/*01A*/}<div style={{display:"inline-grid",placeItems:"center",width:260,height:260,border:`2px solid ${colors.soot}`,fontFamily:serif,fontSize:126,opacity:q,transform:`scale(${.9+q*.1})`}}>IS</div><div style={{height:2,background:colors.sage,width:900*q,margin:"54px auto"}}/><div style={{fontFamily:mono,letterSpacing:6,color:colors.graphite}}>ARCHIVAL WARM PAPER</div></div>}
  else if(t<4){const q=p(t,2,3.32);body=<div style={{width:1400}}>{/*01B*/}<div style={{fontFamily:serif,fontSize:64,marginBottom:30}}>Warm paper calm.</div><div style={{background:colors.dark,color:colors.mutedSage,borderRadius:12,padding:44,transform:`translateY(${(1-q)*260}px)`,fontFamily:mono,fontSize:30}}>MACHINE UNDERNEATH<br/>▮▮▮▯▮ telemetry · gates · render queue</div></div>}
  else if(t<7){const q=p(t,4,7);body=<div>{/*02A*/}<div style={{fontFamily:mono,fontSize:28,marginBottom:26}}>videos/2026-12-24-brand-system-test/</div><GateRow active={Math.floor(q*5)}/><div style={{fontFamily:serif,fontSize:54,marginTop:44}}>One content. Five gates.</div></div>}
