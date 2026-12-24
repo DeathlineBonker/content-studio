@@ -35,9 +35,10 @@
       "revision": "v3 repair loops: continuity/caption/template/arm-timing fixes, verifier A1-A7 gate"
     },
     "05_render": {
-      "state": "waiting-render",
+      "state": "rendered-awaiting-final-person-check",
       "personCheck": "pending",
-      "note": "Stage05 render contract; James replied contract + \"eksekusi\" 2026-12-24 22:07 +08"
+      "note": "Render Video run 51601581604 success 2026-12-24; artifact publish-2026-12-24-brand-system-test id 17774528448; artifact download via MCP failed, MP4 QC unknown; final person check James pending, no pass claimed",
+      "run": "https://github.com/DeathlineBonker/content-studio/actions/runs/51601581604"
     }
   },
   "sourceMedia": [],
