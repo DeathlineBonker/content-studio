@@ -6,7 +6,7 @@
   "aspectRatios": [
     "16:9"
   ],
-  "currentStage": "04_scene",
+  "currentStage": "05_render",
   "stages": {
     "00_source": {
       "state": "person-check-pass",
@@ -28,13 +28,16 @@
       "revision": "creative revision: living paper desk, 7 beats"
     },
     "04_scene": {
-      "state": "waiting-person-check",
-      "personCheck": "pending",
+      "state": "person-check-pass",
+      "personCheck": "pass",
+      "personCheckNote": "James: \"lanjut stage 5 sekarang\" 2026-12-24 22:03 +08 after seeing contact sheet; opens Stage05, does not erase verifier caveat",
+      "verifierCaveat": "internal verifier Fail continuity/caption remains recorded; final quality decided at final person check on rendered MP4",
       "revision": "v3 repair loops: continuity/caption/template/arm-timing fixes, verifier A1-A7 gate"
     },
     "05_render": {
-      "state": "forbidden",
-      "personCheck": "pending"
+      "state": "waiting-render",
+      "personCheck": "pending",
+      "note": "Stage05 render contract; James replied contract + \"eksekusi\" 2026-12-24 22:07 +08"
     }
   },
   "sourceMedia": [],
