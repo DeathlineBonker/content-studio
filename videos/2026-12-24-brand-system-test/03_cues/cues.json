@@ -534,7 +534,7 @@
       "start": 9.5,
       "end": 12.18,
       "quote": "AI execution second, every stage checked before it moves",
-      "caption": "AI execution second, every stage checked before it moves",
+      "caption": "every stage checked before it moves",
       "time": {
         "startS": 9.5,
         "endS": 12.18,
@@ -549,7 +549,7 @@
       },
       "dialogue": {
         "spokenText": "AI execution second, every stage checked before it moves",
-        "captionText": "AI execution second, every stage checked before it moves",
+        "captionText": "every stage checked before it moves",
         "onScreenText": "AI ENGINE \u00b7 INSPECTION"
       },
       "purpose": "AI moves only through checks",
