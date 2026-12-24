@@ -1,0 +1,1 @@
+import React from "react";import {Eyebrow} from "../primitives";import {DisplayTitle} from "./DisplayTitle";export const ChapterTitle:React.FC<{eyebrow:string;title:string}>=({eyebrow,title})=><div><Eyebrow>{eyebrow}</Eyebrow><DisplayTitle>{title}</DisplayTitle></div>;

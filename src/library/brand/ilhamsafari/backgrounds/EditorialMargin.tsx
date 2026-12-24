@@ -1,0 +1,1 @@
+import React from "react";import {colors,typography} from "../tokens";export const EditorialMargin:React.FC<{label:string;children?:React.ReactNode}>=({label,children})=><div style={{display:"flex",gap:48}}><div style={{width:180,color:colors.sage,fontFamily:typography.mono,letterSpacing:3,textTransform:"uppercase"}}>{label}</div><div style={{flex:1}}>{children}</div></div>;

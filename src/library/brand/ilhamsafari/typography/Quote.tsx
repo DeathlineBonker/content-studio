@@ -1,0 +1,1 @@
+import React from "react";import {colors,typography} from "../tokens";export const Quote:React.FC<{children:React.ReactNode}>=({children})=><blockquote style={{fontFamily:typography.display,fontSize:72,lineHeight:1.15,color:colors.soot,borderLeft:`4px solid ${colors.sage}`,paddingLeft:36,margin:0}}>{children}</blockquote>;

@@ -1,0 +1,1 @@
+import React from "react";import {colors} from "../tokens";export const LinenPlate:React.FC<{children?:React.ReactNode}>=({children})=><div style={{background:colors.linen,border:`1px solid ${colors.hairline}`,borderRadius:8,padding:48}}>{children}</div>;

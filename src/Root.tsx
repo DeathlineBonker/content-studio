@@ -4,6 +4,9 @@ import {LibraryProductionPreview} from "./library/previews/ProductionPreview";
 import {LibraryTemplatePreview} from "./library/previews/TemplatePreview";
 import { MyComposition } from "./Composition";
 import {BrandFoundationPreview} from "./library/brand/ilhamsafari/previews/BrandFoundationPreview";
+import {BrandCaptionsPreview} from "./library/brand/ilhamsafari/previews/BrandCaptionsPreview";
+import {BrandTypographyPreview} from "./library/brand/ilhamsafari/previews/BrandTypographyPreview";
+import {BrandBackgroundsPreview} from "./library/brand/ilhamsafari/previews/BrandBackgroundsPreview";
 import { SampleEnglish } from "./SampleEnglish";
 import {
   PilotIcmScene,
@@ -19,6 +22,9 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <MyComposition />
+      <Composition id="BrandBackgroundsPreview" component={BrandBackgroundsPreview} durationInFrames={90} fps={30} width={1920} height={1080} />
+      <Composition id="BrandTypographyPreview" component={BrandTypographyPreview} durationInFrames={90} fps={30} width={1920} height={1080} />
+      <Composition id="BrandCaptionsPreview" component={BrandCaptionsPreview} durationInFrames={90} fps={30} width={1920} height={1080} />
       <Composition id="BrandFoundationPreview" component={BrandFoundationPreview} durationInFrames={90} fps={30} width={1920} height={1080} />
       <Composition id="LibraryTemplatePreview" component={LibraryTemplatePreview} durationInFrames={540} fps={30} width={1920} height={1080} />
       <Composition id="LibraryProductionPreview" component={LibraryProductionPreview} durationInFrames={360} fps={30} width={1920} height={1080} />

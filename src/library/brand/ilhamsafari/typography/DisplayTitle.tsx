@@ -1,0 +1,1 @@
+import React from "react";import {colors,typography} from "../tokens";export const DisplayTitle:React.FC<{children:React.ReactNode;dark?:boolean}>=({children,dark})=><div style={{fontFamily:typography.display,fontSize:112,lineHeight:1.02,color:dark?colors.warmLinen:colors.soot}}>{children}</div>;
