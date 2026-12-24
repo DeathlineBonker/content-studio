@@ -46,7 +46,7 @@ const cue = (id: string): Cue => CUES.find((c) => c.id === id) ?? CUES[0];
 const sectionOpening = (t: number) => ({
   plateIn: pe(t, 0.25, 1.5),
   platePress: pe(t, 1.2, 1.9),
-  panelOpen: pe(t, 1.6, 3.4),
+  panelOpen: pe(t, 1.2, 2.8),
   machineGlow: pe(t, 2.2, 4.0),
 });
 
@@ -80,8 +80,8 @@ const sectionGate = (t: number) => ({
 });
 
 const sectionClosing = (t: number) => ({
-  foldBack: pe(t, 25.6, 27.2),
-  plateGlide: pe(t, 25.8, 27.4),
+  foldBack: pe(t, 25.6, 28.4),
+  plateGlide: pe(t, 26.0, 28.2),
   lineFade: pe(t, 25.8, 27.2),
   handLeave: pe(t, 26.6, 28.7),
 });
@@ -89,19 +89,19 @@ const sectionClosing = (t: number) => ({
 /* Kamera kontinu: macro → follow garis → cutaway → naik tinta → orbit
    panggung → hold gerbang → pull-back. [t, scale, focusX, focusY, rot] */
 const CAMERA = [
-  [0, 1.3, 580, 510, -0.6],
-  [2, 1.2, 700, 540, 0],
-  [4, 1.1, 860, 560, 0],
-  [8.44, 1.05, 980, 575, 0.3],
-  [10.6, 1.16, 950, 660, 0],
-  [13, 1.1, 930, 590, 0],
-  [15.2, 1.14, 920, 545, -0.5],
-  [17.54, 1.08, 985, 540, 0],
-  [19.6, 1.15, 1010, 525, -1.8],
-  [22.2, 1.12, 1060, 530, 1.4],
-  [23.6, 1.14, 1130, 540, 0.5],
-  [25.24, 1.06, 1040, 535, 0],
-  [27.2, 0.98, 960, 540, 0],
+  [0, 1.45, 540, 490, -0.8],
+  [2, 1.32, 660, 530, 0],
+  [4, 1.18, 840, 560, 0],
+  [8.44, 1.1, 960, 580, 0.4],
+  [10.6, 1.3, 920, 675, 0],
+  [13, 1.16, 920, 600, 0],
+  [15.2, 1.24, 900, 545, -0.6],
+  [17.54, 1.14, 970, 540, 0],
+  [19.6, 1.3, 1010, 515, -2.4],
+  [22.2, 1.24, 1070, 525, 1.8],
+  [23.6, 1.3, 1160, 535, 0.6],
+  [25.24, 1.12, 1040, 535, 0],
+  [27.2, 0.99, 960, 540, 0],
   [29.28, 0.94, 960, 550, 0],
 ];
 
@@ -113,16 +113,16 @@ const HAND = [
   [3.6, 540, 300, -2, 0.28, 1],
   [4.4, 470, 545, -7, 0.42, 1],
   [7.7, 1620, 445, -5, 0.42, 1],
-  [8.2, 1480, 90, -3, 0.3, 1],
-  [8.9, 720, 110, -3, 0.35, 1],
+  [8.2, 1480, 225, -3, 0.3, 1],
+  [8.9, 760, 245, -3, 0.35, 1],
   [9.8, 690, 380, -4, 0.55, 1],
   [12.5, 1490, 335, -3, 0.55, 1],
   [13.4, 1430, 270, -6, 0.22, 1],
   [17.2, 1450, 320, -5, 0.2, 1],
   [18.2, 720, 220, 2, 0.18, 1],
   [21.6, 1310, 205, 5, 0.18, 1],
-  [22.6, 1660, 260, 8, 0.45, 1],
-  [24.4, 1840, 500, 14, 0.65, 1],
+  [22.6, 1570, 270, 8, 0.45, 1],
+  [24.4, 1760, 500, 14, 0.65, 1],
   [25.3, 1560, 210, 4, 0.35, 1],
   [26.6, 1300, 170, 0, 0.3, 1],
   [28.2, 1520, 60, 6, 0.26, 1],
@@ -155,12 +155,8 @@ const GenericSheet: React.FC<{inn: number; away: number}> = ({inn, away}) => {
       </defs>
       <ellipse cx={10} cy={215} rx={215} ry={26} fill="#7A6A4E" opacity={0.28} />
       <rect x={-205} y={-200} width={410} height={400} rx={18} fill="url(#generic-gloss)" stroke="#B8B2A4" strokeWidth={2} />
-      <rect x={-205} y={-200} width={410} height={86} rx={18} fill="#8A8D90" />
-      <circle cx={-150} cy={-157} r={24} fill="#FFFFFF" opacity={0.9} />
-      {[-70, -18, 34, 86].map((yy, i) => (
-        <rect key={yy} x={-160} y={yy} width={320 - i * 52} height={20} rx={10} fill="#B9BDC2" opacity={0.85} />
-      ))}
-      <rect x={-160} y={140} width={150} height={42} rx={21} fill="#8A8D90" />
+      <path d="M-205 -200 L205 -200 L205 200 L-205 200 Z" fill="none" stroke="#B8B2A4" strokeWidth={2} />
+      <path d="M-205 -200 L0 0 L205 -200 M0 0 L0 200" fill="none" stroke="#C4BFAE" strokeWidth={3} opacity={0.8} />
       <path d="M-205 -200 L60 -200 L-120 200 L-205 200 Z" fill="#FFFFFF" opacity={0.35} />
     </g>
   );
@@ -190,8 +186,8 @@ export const BrandSystemTestScene: React.FC = () => {
   /* Plat IS satu-satunya: margin opening → meluncur jadi plat closing. */
   const plateToStage = pe(t, 17.7, 19.2);
   const plateX = lerp(lerp(285, 1010, plateToStage), 960, closing.plateGlide);
-  const plateY = lerp(lerp(452, 722, plateToStage), 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
-  const plateScale = lerp(lerp(1.05, 0.62, plateToStage), 1.55, closing.plateGlide);
+  const plateY = lerp(lerp(452, 698, plateToStage), 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
+  const plateScale = lerp(lerp(1.05, 0.55, plateToStage), 1.55, closing.plateGlide);
   const platePress = Math.max(opening.platePress, pe(t, 27.9, 28.4));
 
   const nowMs = t * 1000;
@@ -208,17 +204,17 @@ export const BrandSystemTestScene: React.FC = () => {
         <g transform={`translate(960 540) scale(${camScale}) rotate(${camRot}) translate(${-camX} ${-camY})`}>
           <LivingDesk panelOpen={opening.panelOpen} machineGlow={machineGlow} />
 
-          {/* plat IS yang sama, opening dan closing */}
-          <g transform={`translate(${plateX} ${plateY}) scale(${plateScale})`} opacity={opening.plateIn}>
-            <EmbossPlate size={196} press={platePress} />
-          </g>
-
           {/* panggung mini lipat dari kertas bertinta yang sama */}
           <g
             transform={`translate(${lerp(1010, 960, closing.foldBack)} ${lerp(738, 640, closing.foldBack)}) scale(${lerp(1, 0.3, closing.foldBack)})`}
             opacity={1 - closing.foldBack * 0.85}
           >
             <FoldStage fold={fold} glow={chainScene.stageGlow} />
+          </g>
+
+          {/* plat IS yang sama, opening dan closing */}
+          <g transform={`translate(${plateX} ${plateY}) scale(${plateScale})`} opacity={opening.plateIn}>
+            <EmbossPlate size={196} press={platePress} />
           </g>
 
           {/* benang tinta + transcript di atas lembar yang akan melipat */}
@@ -234,7 +230,7 @@ export const BrandSystemTestScene: React.FC = () => {
             pathLength={100}
             strokeDasharray={100}
             strokeDashoffset={100 * (1 - system.lineDraw)}
-            opacity={0.28 + system.railGlow * 0.4 - closing.lineFade * 0.45}
+            opacity={(0.28 + system.railGlow * 0.4 - closing.lineFade * 0.45) * (1 - pe(t, 13, 14) * 0.6)}
           />
           <path
             d="M420 660 C 700 600, 900 640, 1150 575 S 1480 520, 1620 545"
@@ -266,8 +262,8 @@ export const BrandSystemTestScene: React.FC = () => {
 
           {/* lengan mesin di bawah meja, mengikuti garis, tidak mendahului */}
           <g
-            transform={`translate(${machine.armX} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 13, 14.2) * 125 + closing.foldBack * 150}) scale(0.8)`}
-            opacity={pe(t, 8.44, 9.1) * (1 - pe(t, 13, 13.9)) * Math.max(0, 1 - closing.foldBack * 1.7)}
+            transform={`translate(${machine.armX} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 12.6, 13.6) * 125 + closing.foldBack * 150}) scale(0.8)`}
+            opacity={pe(t, 8.44, 9.1) * (1 - pe(t, 12.6, 13.4)) * Math.max(0, 1 - closing.foldBack * 1.7)}
           >
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
