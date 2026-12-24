@@ -24,12 +24,12 @@
     "03_cues": {
       "state": "waiting-person-check",
       "personCheck": "pending",
-      "revision": "storyboard system: thumbnails/styleframes/cue X-sheet/animatic"
+      "revision": "Jake simple cues.md; generated cues.json"
     },
     "04_scene": {
       "state": "blocked",
       "personCheck": "revise",
-      "revision": "rebuild only after Stage03 storyboard pass"
+      "revision": "rebuild only after Stage03 pass"
     },
     "05_render": {
       "state": "blocked",

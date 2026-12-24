@@ -1,3 +1,3 @@
-# Pointer — single source of truth
+# Pointer
 
-Stage 03 rules live in `.agents/skills/icm-03-cues/SKILL.md` (+ references/schema.md). This file is only a pointer; do not duplicate rules here. Repo rules: AGENTS.md.
+Stage03 rules: `.agents/skills/icm-03-cues/SKILL.md`. Jangan duplikasi di sini. Repo rules: AGENTS.md.

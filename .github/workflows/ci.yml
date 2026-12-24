@@ -33,7 +33,8 @@ jobs:
       - name: Validate template and sample
         run: |
           node scripts/validate.mjs _templates/video
-          node .agents/skills/icm-03-cues/scripts/validate-cues.mjs videos/2026-12-24-brand-system-test
+          node scripts/cues.mjs videos/2026-12-24-brand-system-test --check
+          ! node scripts/cues.mjs videos/2026-12-24-brand-system-test --find "phrase palsu tidak ada"
           node scripts/validate.mjs videos/2026-12-24-brand-system-test
       - name: Composition registry smoke test
         run: npx remotion compositions

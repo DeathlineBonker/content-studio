@@ -1,6 +1,5 @@
 # Stage 03 check
 
-- Panels: 
-- Validator: 
-- Person check pending
-- Stage 04 blocked until pass; Stage 05 forbidden
+- Source: cues.md; cues.json generated via node scripts/cues.mjs videos/<slug>
+- Person check: pending
+- Stage04 blocked; Stage05 forbidden

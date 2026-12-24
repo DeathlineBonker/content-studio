@@ -1,8 +1,7 @@
-# Stage 03 check — storyboard system
+# Stage 03 check
 
-- Input: Stage02 transcript/captions passed with corrections AI/cues
-- Output: storyboard.md, cues.md, cues.json schema v2, panels 01A 01B 02A 02B 02C 03A 03B 03C 04A 05A 05B, storyboard-sheet.png, styleframes opening/proof/final, animatic.gif, animatic.md
-- QC: validator schema/frames/quote/components/thumbnail 16:9/styleframes/gaps/caption!=on-screen text
-- Self-QC: sheet inspected; focal readable per panel; defects fixed before commit (gates, scanner, viewport overflow, stamp overlap)
-- Person check pending James pass/revise storyboard
-- Stage 04 blocked until Stage03 pass; Stage 05 render forbidden
+- Source: cues.md (plain-text, format Jake terverifikasi; Remotion/GitHub Actions/parser = adaptasi kita; premium Skool = unknown)
+- Generated: cues.json via `node scripts/cues.mjs videos/2026-12-24-brand-system-test` — jangan edit manual
+- Input: Stage02 transcript passed, koreksi AI/cues
+- Person check: pending — James membaca cues.md, pass/revise eksplisit
+- Stage04 blocked; Stage05 render forbidden

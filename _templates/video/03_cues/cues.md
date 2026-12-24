@@ -1,3 +1,4 @@
-# Cue / X-sheet board view
+# Cues: <title>
 
-Generated from cues.json schema v2. See .agents/skills/icm-03-cues/references/schema.md.
+## opening "quote transcript 3-6 kata"
+Satu kalimat visual action.
