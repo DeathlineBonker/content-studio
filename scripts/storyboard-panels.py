@@ -34,12 +34,12 @@ def machine(d,b):
  shadow_img=None;rr(d,b,16,fill=DARK+(255,),outline=(60,58,52,255),width=2)
  x0,y0,x1,y1=b
  for i in range(7): d.line([(x0+28,y0+30+i*18),(x0+150,y0+30+i*18)],fill=(70,68,60,255),width=7)
- for i in range(12):
+ for i in range(max(3,min(12,int((x1-x0-220)//34)))):
   x=x0+190+i*34;d.ellipse([x,y0+28,x+14,y0+42],fill=(SAGE2 if i%3 else (190,170,110))+(255,))
- d.text((x0+28,y1-48),'TELEMETRY · GATES · RENDER QUEUE',font=F(MONO,19),fill=SAGE2+(255,))
+ d.text((x0+28,y1-48),'TELEMETRY · GATES',font=F(MONO,19),fill=SAGE2+(255,))
  # circuit traces
  for i in range(5):
-  y=y0+62+i*22;d.line([(x0+190,y),(x1-50,y),(x1-50,y+12)],fill=SAGE+(180,),width=3);d.ellipse([x1-58,y+6,x1-46,y+18],fill=SAGE2+(255,))
+  y=y0+62+i*22;d.line([(x0+190,y),(x1-24,y),(x1-24,y+12)],fill=SAGE+(180,),width=3);d.ellipse([x1-32,y+6,x1-20,y+18],fill=SAGE2+(255,))
 def gates(d,x,y,w=660,h=118,active=3,labels=True):
  gw=w/5
  for i in range(5):
@@ -88,7 +88,7 @@ def panel(pid,cap):
   gates(d,140,205,700,150,active=3)
   waveform(d,170,405,220,54,24);sheet(d,[470,372,640,438],2);rr(d,[690,372,820,438],8,fill=DARK+(255,));d.text((755,405),'RENDER',font=F(MONO,18),fill=CREAM+(255,),anchor='mm')
  elif pid=='02B':
-  shadow(im,[520,110,880,420],12);d=ImageDraw.Draw(im,'RGBA');rr(d,[520,110,880,420],12,fill=LINEN+(255,),outline=HAIR+(255,),width=2);gates(d,540,180,330,120,active=1,labels=False)
+  shadow(im,[490,100,900,430],12);d=ImageDraw.Draw(im,'RGBA');rr(d,[490,100,900,430],12,fill=LINEN+(255,),outline=HAIR+(255,),width=2);gates(d,515,175,365,135,active=1,labels=True)
   operator(d,250,300,1.05);d=ImageDraw.Draw(im,'RGBA')
   d.line([(455,338),(700,250)],fill=SAGE+(255,),width=10);d.polygon([(700,250),(662,238),(676,276)],fill=SAGE+(255,))
   sheet(d,[90,392,360,462],2,'BRIEF')
