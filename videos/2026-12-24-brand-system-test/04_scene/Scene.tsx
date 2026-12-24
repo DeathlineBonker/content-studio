@@ -1,5 +1,6 @@
 import React from "react";
-import {AbsoluteFill, useCurrentFrame} from "remotion";
+import {AbsoluteFill, staticFile, useCurrentFrame} from "remotion";
+import {Audio} from "@remotion/media";
 import {colors, typography} from "../../../src/library/brand/ilhamsafari/tokens";
 import {LivingDesk} from "../../../src/library/brand/ilhamsafari/objects/LivingDesk";
 import {InkThread} from "../../../src/library/brand/ilhamsafari/objects/InkThread";
@@ -196,6 +197,8 @@ export const BrandSystemTestScene: React.FC = () => {
 
   return (
     <AbsoluteFill style={{background: "#E9E1D0", overflow: "hidden"}}>
+      {/* Stage01 voice; studio.mjs copies it to public/videos/<slug>/voice.mp3 */}
+      <Audio src={staticFile("videos/2026-12-24-brand-system-test/voice.mp3")} />
       <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
         <g transform={`translate(960 540) scale(${camScale}) rotate(${camRot}) translate(${-camX} ${-camY})`}>
           <LivingDesk panelOpen={opening.panelOpen} machineGlow={machineGlow} />
@@ -328,3 +331,4 @@ export const BrandSystemTestScene: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
