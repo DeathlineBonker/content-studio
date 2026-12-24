@@ -1,0 +1,42 @@
+name: Scene Preview
+"on":
+  workflow_dispatch:
+    inputs:
+      slug:
+        required: true
+        type: string
+      composition:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Render stills contact sheet
+        run: |
+          mkdir -p /tmp/stills
+          for frame in 15 75 180 330 420 540 630 735 840; do npx remotion still src/index.ts "${{ inputs.composition }}" "/tmp/stills/$frame.png" --frame=$frame; done
+          python3 - <<'PY'
+          from PIL import Image
+          import glob
+          files=sorted(glob.glob('/tmp/stills/*.png'),key=lambda x:int(x.split('/')[-1].split('.')[0]))
+          imgs=[Image.open(f).resize((640,360)) for f in files]
+          sheet=Image.new('RGB',(1920,1080),'white')
+          for i,im in enumerate(imgs):sheet.paste(im,((i%3)*640,(i//3)*360))
+          sheet.save('videos/${{ inputs.slug }}/04_scene/contact-sheet.png')
+          PY
+      - name: Commit contact sheet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "videos/${{ inputs.slug }}/04_scene/contact-sheet.png"
+          git diff --cached --quiet || git commit -m "stage 04: contact sheet ${{ inputs.slug }}"
+          git push
