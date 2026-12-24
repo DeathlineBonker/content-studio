@@ -12,8 +12,7 @@ import {colors, typography} from "../tokens";
 const LINES = [
   "Voice becomes transcript.",
   "Transcript becomes cues.",
-  "human direction first —",
-  "every stage checked.",
+  "Cues become a scene.",
 ];
 
 export const InkThread: React.FC<{

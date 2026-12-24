@@ -57,14 +57,14 @@ const sectionSystem = (t: number) => ({
 
 const sectionMachine = (t: number) => ({
   armReach: pe(t, 8.6, 9.8),
-  armX: lerp(660, 1160, pe(t, 9.8, 12.5)),
+  armX: lerp(660, 1420, pe(t, 9.8, 12.5)),
   armGrip: Math.abs(Math.sin(Math.max(0, t - 9.8) * 2.4)) * p(t, 9.8, 10.4) * (1 - p(t, 12.4, 13)),
   notchLit: [0, 1, 2, 3, 4].map((i) => pe(t, 9.9 + i * 0.55, 10.4 + i * 0.55)),
 });
 
 const sectionChain = (t: number) => ({
   inkUp: pe(t, 13.1, 14.3),
-  inkWrite: pe(t, 13.5, 16.8),
+  inkWrite: pe(t, 13.4, 15.2),
 });
 
 const sectionChainScene = (t: number) => ({
@@ -126,7 +126,6 @@ const HAND = [
   [25.3, 1560, 210, 4, 0.35, 1],
   [26.6, 1300, 170, 0, 0.3, 1],
   [27.4, 1620, -90, 8, 0.26, 0],
-  [28.2, 1520, 60, 6, 0.26, 1],
   [29.28, 1700, -180, 10, 0.24, 0],
 ];
 
@@ -150,7 +149,7 @@ const GenericSheet: React.FC<{inn: number; away: number}> = ({inn, away}) => {
         <linearGradient id="generic-gloss" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#EFEEE9" />
           <stop offset="0.45" stopColor="#E2E0D8" />
-          <stop offset="0.55" stopColor="#FFFFFF" />
+          <stop offset="0.55" stopColor="#FBF9F5" />
           <stop offset="1" stopColor="#CFCBC0" />
         </linearGradient>
       </defs>
@@ -158,7 +157,7 @@ const GenericSheet: React.FC<{inn: number; away: number}> = ({inn, away}) => {
       <rect x={-205} y={-200} width={410} height={400} rx={18} fill="url(#generic-gloss)" stroke="#B8B2A4" strokeWidth={2} />
       <path d="M-205 -200 L205 -200 L205 200 L-205 200 Z" fill="none" stroke="#B8B2A4" strokeWidth={2} />
       <path d="M-205 -200 L0 0 L205 -200 M0 0 L0 200" fill="none" stroke="#C4BFAE" strokeWidth={3} opacity={0.8} />
-      <path d="M-205 -200 L60 -200 L-120 200 L-205 200 Z" fill="#FFFFFF" opacity={0.35} />
+      <path d="M-205 -200 L60 -200 L-120 200 L-205 200 Z" fill="#FBF9F5" opacity={0.35} />
     </g>
   );
 };
@@ -236,7 +235,7 @@ export const BrandSystemTestScene: React.FC = () => {
           <path
             d="M420 660 C 700 600, 900 640, 1150 575 S 1480 520, 1620 545"
             fill="none"
-            stroke={closing.lineFade > 0.6 ? colors.hairline : colors.sage}
+            stroke={colors.sage} opacity={1 - closing.lineFade * 0.75}
             strokeWidth={6.5 - closing.lineFade * 4}
             strokeLinecap="round"
             pathLength={100}
@@ -263,14 +262,14 @@ export const BrandSystemTestScene: React.FC = () => {
 
           {/* lengan mesin di bawah meja, mengikuti garis, tidak mendahului */}
           <g
-            transform={`translate(${lerp(machine.armX, 720, pe(t, 12.6, 13.8))} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 12.6, 13.8) * 105 + closing.foldBack * 60}) scale(${lerp(0.8, 0.5, pe(t, 12.6, 13.8))})`}
+            transform={`translate(${lerp(machine.armX, 720, pe(t, 12.6, 13.8))} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 12.6, 14.2) * 230 + closing.foldBack * 60}) scale(${lerp(0.8, 0.5, pe(t, 12.6, 13.8))})`}
             opacity={pe(t, 8.44, 8.7)}
           >
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
 
           {/* gerbang kuningan di mulut panggung */}
-          <g transform={`translate(1445 ${748 + (1 - pe(t, 19.8, 21.4)) * 920 + closing.foldBack * 260}) scale(1.02)`}>
+          <g transform={`translate(1310 ${748 + (1 - pe(t, 22.2, 23.4)) * 920 + closing.foldBack * 260}) scale(1.02)`}>
             <BrassGate open={gate.gateOpen} lamp={gate.gateLamp} />
           </g>
 
@@ -278,7 +277,7 @@ export const BrandSystemTestScene: React.FC = () => {
 
           {/* tangan manusia yang sama, hidup lintas beat */}
           <g transform={`translate(${handX} ${handY}) rotate(${handRot}) scale(0.6)`} opacity={handOpacity}>
-            <HumanHand curl={handCurl} pencil={pencil} pose={t < 4 ? 'hold' : t < 8.44 ? 'point' : t < 13 ? 'hold' : t < 17.54 ? 'open' : t < 22.2 ? 'open' : t < 25.24 ? 'push' : 'open'} />
+            <HumanHand curl={handCurl} pencil={pencil} pose={t < 4.6 ? 'hold' : t < 8.8 ? 'point' : t < 13.6 ? 'hold' : t < 22.6 ? 'open' : t < 25.6 ? 'push' : 'open'} />
           </g>
         </g>
       </svg>

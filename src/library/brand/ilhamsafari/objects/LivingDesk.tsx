@@ -194,12 +194,6 @@ export const LivingDesk: React.FC<{
         <rect x={-126} y={70} width={252} height={40} rx={6} fill="#E7DEC9" stroke="#C9B98F" strokeWidth={2} />
         <path d="M60 -26 Q96 60 74 150" fill="none" stroke="#7C9282" strokeWidth={13} strokeLinecap="round" opacity={0.85} />
       </g>
-      <g transform="translate(1560 668) rotate(24)">
-        <rect x={-8} y={-120} width={16} height={210} fill={colors.sage} />
-        <rect x={-8} y={-120} width={5} height={210} fill="#5D7763" />
-        <path d="M-8 90 L0 128 L8 90 Z" fill="#E8D3AC" />
-        <path d="M-3 114 L0 128 L3 114 Z" fill={colors.soot} />
-      </g>
     </g>
   );
 };
