@@ -270,7 +270,7 @@ export const BrandSystemTestScene: React.FC = () => {
           </g>
 
           {/* gerbang kuningan di mulut panggung */}
-          <g transform={`translate(1445 ${748 + (1 - pe(t, 19.8, 21.4)) * 400 + closing.foldBack * 260}) scale(1.02)`}>
+          <g transform={`translate(1445 ${748 + (1 - pe(t, 19.8, 21.4)) * 920 + closing.foldBack * 260}) scale(1.02)`}>
             <BrassGate open={gate.gateOpen} lamp={gate.gateLamp} />
           </g>
 
