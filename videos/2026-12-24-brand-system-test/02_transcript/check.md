@@ -1,5 +1,4 @@
-# Stage 02 check
-
-- Source: 01_voice/voice.mp3 actual
-- Engine: faster-whisper GitHub Actions
-- Person check: pending James
+# Stage02 check
+- faster-whisper GitHub Actions
+- James pass with corrections AI/cues applied to captions.json
+- Caption chunked <=84 chars

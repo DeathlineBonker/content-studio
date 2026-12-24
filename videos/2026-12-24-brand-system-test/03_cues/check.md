@@ -1,6 +1,3 @@
-# Stage 03 check
-
-- Skill: .agents/skills/icm-03-cues/SKILL.md
-- Panels: 01A-05B
-- Person check: pending James
-- Stage 04 forbidden sebelum pass
+# Stage03 check
+- 11 panels 01A-05B
+- James pass 2026-12-24

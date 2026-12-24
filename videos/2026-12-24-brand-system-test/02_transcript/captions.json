@@ -1,6 +1,6 @@
 [
   {
-    "text": "Warm Paper Calm",
+    "text": "Warm paper calm",
     "startMs": 0,
     "endMs": 1320
   },
@@ -10,8 +10,23 @@
     "endMs": 3320
   },
   {
-    "text": "This is how we build content now, human direction first, eye execution second, every stage checked before it moves",
+    "text": "This is how we build content now",
     "startMs": 4000,
+    "endMs": 7000
+  },
+  {
+    "text": "human direction first",
+    "startMs": 7000,
+    "endMs": 9500
+  },
+  {
+    "text": "AI execution second",
+    "startMs": 9500,
+    "endMs": 10800
+  },
+  {
+    "text": "every stage checked before it moves",
+    "startMs": 10800,
     "endMs": 12180
   },
   {
@@ -20,12 +35,12 @@
     "endMs": 14660
   },
   {
-    "text": "Transcript becomes queues",
+    "text": "Transcript becomes cues",
     "startMs": 15520,
     "endMs": 17540
   },
   {
-    "text": "Queues become a scene",
+    "text": "Cues become a scene",
     "startMs": 17540,
     "endMs": 19700
   },

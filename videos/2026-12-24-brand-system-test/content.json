@@ -6,27 +6,29 @@
   "aspectRatios": [
     "16:9"
   ],
-  "currentStage": "01_voice",
+  "currentStage": "04_scene",
   "stages": {
     "00_source": {
       "state": "person-check-pass",
       "personCheck": "pass"
     },
     "01_voice": {
-      "state": "waiting-person-check",
-      "personCheck": "pending"
+      "state": "person-check-pass",
+      "personCheck": "pass"
     },
     "02_transcript": {
-      "state": "blocked",
-      "personCheck": "pending"
+      "state": "person-check-pass",
+      "personCheck": "pass",
+      "corrections": "AI not eye; cues not queues"
     },
     "03_cues": {
-      "state": "blocked",
-      "personCheck": "pending"
+      "state": "person-check-pass",
+      "personCheck": "pass"
     },
     "04_scene": {
-      "state": "blocked",
-      "personCheck": "pending"
+      "state": "waiting-person-check",
+      "personCheck": "pending",
+      "revision": "v2 fidelity repair"
     },
     "05_render": {
       "state": "blocked",
