@@ -1,0 +1,47 @@
+[
+  {
+    "text": "Warm Paper Calm",
+    "startMs": 0,
+    "endMs": 1320
+  },
+  {
+    "text": "Machine underneath",
+    "startMs": 2000,
+    "endMs": 3320
+  },
+  {
+    "text": "This is how we build content now, human direction first, eye execution second, every stage checked before it moves",
+    "startMs": 4000,
+    "endMs": 12180
+  },
+  {
+    "text": "Voice becomes transcript",
+    "startMs": 13000,
+    "endMs": 14660
+  },
+  {
+    "text": "Transcript becomes queues",
+    "startMs": 15520,
+    "endMs": 17540
+  },
+  {
+    "text": "Queues become a scene",
+    "startMs": 17540,
+    "endMs": 19700
+  },
+  {
+    "text": "Only after the scene passes do we render",
+    "startMs": 19700,
+    "endMs": 22960
+  },
+  {
+    "text": "Not generic templates",
+    "startMs": 24000,
+    "endMs": 25240
+  },
+  {
+    "text": "A system with taste, memory, and gates",
+    "startMs": 25240,
+    "endMs": 29280
+  }
+]
