@@ -1,15 +1,23 @@
 
 import React from "react";
-import {AbsoluteFill,interpolate,useCurrentFrame,useVideoConfig} from "remotion";
+import {AbsoluteFill,interpolate,useCurrentFrame} from "remotion";
+import {colors} from "../../../src/library/brand/ilhamsafari/tokens/colors";
+import {Waveform,TranscriptLines,CueCard,GateRow,OperatorArrow,SceneFrame,GenericReject,FinalPlate,CaptionChunk} from "../../../src/library/brand/ilhamsafari/objects/BrandObjects";
 export const BRAND_SYSTEM_FRAMES=911;
-const caps=[[0,1.32,"Warm paper calm."],[2,3.32,"Machine underneath."],[4,12.18,"This is how we build content now, human direction first, AI execution second, every stage checked before it moves."],[13,14.66,"Voice becomes transcript."],[15.52,17.54,"Transcript becomes cues."],[17.54,19.7,"Cues become a scene."],[19.7,22.96,"Only after the scene passes do we render."],[24,25.24,"Not generic templates."],[25.24,29.28,"A system with taste, memory, and gates."]] as const;
-const stages=["00","01","02","03","04","05"];
-export const BrandSystemTestScene:React.FC=()=>{const f=useCurrentFrame();const {fps}=useVideoConfig();const t=f/fps;const cap=caps.find(c=>t>=c[0]&&t<c[1])?.[2]??"";const plate=interpolate(t,[1.6,2.4],[520,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});const gate=Math.min(5,Math.max(0,Math.floor((t-4)/1.4)));const morph=interpolate(t,[13,19.7],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});const reject=interpolate(t,[24,25.2],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
-return <AbsoluteFill style={{background:"#FBF9F5",color:"#1C1A18",fontFamily:"Georgia,serif",padding:90}}>
-<div style={{display:"flex",justifyContent:"space-between",letterSpacing:8,fontSize:28}}><span>IS</span><span>ILHAMSAFARI</span></div>
-<div style={{height:2,background:"#E3DDD3",margin:"48px 0"}}/>
-<div style={{fontSize:92,lineHeight:1.05,maxWidth:1200}}>{t<4?"Warm paper calm.":t<13?"Human direction. AI execution.":t<20?"Voice → transcript → cues → scene":t<24?"Scene passes. Then render.":"Taste. Memory. Gates."}</div>
-<div style={{display:"flex",gap:18,marginTop:70}}>{stages.map((s,i)=><div key={s} style={{width:150,height:110,border:"1px solid #E3DDD3",background:i<=gate?"#3F5244":"#F4F0E8",color:i<=gate?"#FBF9F5":"#5E5953",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"monospace",fontSize:34}}>{s}{i<=gate?" ✓":""}</div>)}</div>
-<div style={{position:"absolute",left:90,right:90,bottom:190,height:150,background:"#181816",color:"#7C9282",transform:`translateY(${plate}px)`,padding:34,fontFamily:"monospace",fontSize:28}}>machine underneath · waveform {Math.round(morph*100)}% → scene {reject>0?"· generic rejected":""}</div>
-<div style={{position:"absolute",left:90,right:90,bottom:60,textAlign:"center",fontSize:42,color:"#5E5953"}}>{cap}</div>
-</AbsoluteFill>};
+const serif="Cormorant Garamond, Georgia, serif"; const mono="JetBrains Mono, monospace";
+const caps:[number,number,string][]=[[0,1.32,"Warm paper calm"],[2,3.32,"Machine underneath"],[4,7,"This is how we build content now"],[7,9.5,"human direction first"],[9.5,10.8,"AI execution second"],[10.8,12.18,"every stage checked before it moves"],[13,14.66,"Voice becomes transcript"],[15.52,17.54,"Transcript becomes cues"],[17.54,19.7,"Cues become a scene"],[19.7,22.96,"Only after the scene passes do we render"],[24,25.24,"Not generic templates"],[25.24,29.28,"A system with taste, memory, and gates"]];
+const p=(t:number,a:number,b:number)=>interpolate(t,[a,b],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+export const BrandSystemTestScene:React.FC=()=>{const frame=useCurrentFrame();const t=frame/30;const cap=caps.find(c=>t>=c[0]&&t<c[1])?.[2]||"";
+ let body:React.ReactNode=null;
+ if(t<2){const q=p(t,0,1.32);body=<div style={{textAlign:"center"}}>{/*01A*/}<div style={{display:"inline-grid",placeItems:"center",width:260,height:260,border:`2px solid ${colors.soot}`,fontFamily:serif,fontSize:126,opacity:q,transform:`scale(${.9+q*.1})`}}>IS</div><div style={{height:2,background:colors.sage,width:900*q,margin:"54px auto"}}/><div style={{fontFamily:mono,letterSpacing:6,color:colors.graphite}}>ARCHIVAL WARM PAPER</div></div>}
+ else if(t<4){const q=p(t,2,3.32);body=<div style={{width:1400}}>{/*01B*/}<div style={{fontFamily:serif,fontSize:64,marginBottom:30}}>Warm paper calm.</div><div style={{background:colors.dark,color:colors.mutedSage,borderRadius:12,padding:44,transform:`translateY(${(1-q)*260}px)`,fontFamily:mono,fontSize:30}}>MACHINE UNDERNEATH<br/>▮▮▮▯▮ telemetry · gates · render queue</div></div>}
+ else if(t<7){const q=p(t,4,7);body=<div>{/*02A*/}<div style={{fontFamily:mono,fontSize:28,marginBottom:26}}>videos/2026-12-24-brand-system-test/</div><GateRow active={Math.floor(q*5)}/><div style={{fontFamily:serif,fontSize:54,marginTop:44}}>One content. Five gates.</div></div>}
+ else if(t<9.5){const q=p(t,7,9.5);body=<div style={{textAlign:"center"}}>{/*02B*/}<div style={{fontFamily:serif,fontSize:64}}>Human direction first</div><OperatorArrow progress={q}/><div style={{fontFamily:mono,color:colors.sage}}>OPERATOR SETS THE VECTOR</div></div>}
+ else if(t<13){const q=p(t,9.5,12.18);body=<div>{/*02C*/}<div style={{background:colors.dark,color:colors.warmLinen,padding:34,borderRadius:12,fontFamily:mono,marginBottom:30}}>AI EXECUTION · BEHIND THE GATES</div><GateRow active={Math.min(4,Math.floor(q*5))}/></div>}
+ else if(t<15.52){const q=p(t,13,14.66);body=<div style={{display:"flex",gap:70,alignItems:"center"}}>{/*03A*/}<Waveform progress={q}/><div style={{opacity:q}}><TranscriptLines progress={q}/></div></div>}
+ else if(t<17.54){const q=p(t,15.52,17.54);body=<div style={{position:"relative",width:1300,height:620}}>{/*03B*/}<TranscriptLines progress={1}/><CueCard label="CUE 03B · lift" x={420} y={300-q*190} scale={.9+q*.2}/><CueCard label="quote anchored" x={760} y={430-q*230}/></div>}
+ else if(t<19.7){const q=p(t,17.54,19.7);body=<SceneFrame progress={q}>{/*03C*/}<CueCard label="CUE → OBJECT" x={120+q*260} y={180}/><div style={{position:"absolute",right:120,bottom:90,width:180,height:180,borderRadius:"50%",background:colors.sage,transform:`translateX(${-q*220}px) scale(${.7+q*.5})`}}/></SceneFrame>}
+ else if(t<24){const q=p(t,19.7,22.96);body=<div style={{textAlign:"center"}}>{/*04A*/}<GateRow active={q>.55?4:3}/><div style={{display:"inline-block",marginTop:64,border:`5px solid ${colors.sage}`,color:colors.sage,padding:"18px 44px",fontFamily:mono,fontSize:44,transform:`rotate(-6deg) scale(${.6+q*.5})`,opacity:q}}>PASS → RENDER UNLOCKED</div></div>}
+ else if(t<25.24){const q=p(t,24,25.24);body=<div style={{position:"relative"}}>{/*05A*/}<GenericReject progress={q}/></div>}
+ else {const q=p(t,25.24,29.28);body=<FinalPlate progress={q}/>{/*05B*/}}
+ return <AbsoluteFill style={{background:colors.paper,alignItems:"center",justifyContent:"center",padding:90}}><div style={{position:"absolute",top:44,left:70,right:70,display:"flex",justifyContent:"space-between",fontFamily:mono,color:colors.graphite}}><span>IS · ILHAMSAFARI</span><span>{t.toFixed(1)}s</span></div>{body}{cap?<CaptionChunk text={cap}/>:null}</AbsoluteFill>};
