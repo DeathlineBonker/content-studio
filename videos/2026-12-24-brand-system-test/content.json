@@ -6,7 +6,7 @@
   "aspectRatios": [
     "16:9"
   ],
-  "currentStage": "04_scene",
+  "currentStage": "03_cues",
   "stages": {
     "00_source": {
       "state": "person-check-pass",
@@ -22,13 +22,14 @@
       "corrections": "AI not eye; cues not queues"
     },
     "03_cues": {
-      "state": "person-check-pass",
-      "personCheck": "pass"
-    },
-    "04_scene": {
       "state": "waiting-person-check",
       "personCheck": "pending",
-      "revision": "v2 fidelity repair"
+      "revision": "real illustration storyboard standard"
+    },
+    "04_scene": {
+      "state": "blocked-revise",
+      "personCheck": "revise",
+      "revision": "v2 rejected quality; rebuild only after Stage03 pass"
     },
     "05_render": {
       "state": "blocked",
