@@ -21,3 +21,5 @@
   menentukan. Stage05 render forbidden, tidak disentuh/didispatch.
 
 - Repair loop lanjutan atas instruksi James 2026-12-24 21:14 +08 (jangan hentikan loop Stage04, refine sampai verifier A1–A7 pass): skala tangan konsisten, arm bangun hanya di beat system.machine, template generik dikecilkan/desaturasi, caption hold antar-gap, panggung melipat ke plat IS yang sama, benang tinta dipertebal, opening dipadatkan. Stage05 tetap forbidden.
+
+- Pivot asset-first atas koreksi James 2026-12-24 21:59 +08: objek kompleks dibuat sebagai asset ilustrasi reusable dulu (`_shared/assets/ilhamsafari/`, gallery `_shared/gallery/asset-sheet.png`), diverifikasi, baru scene merakit/menganimasikan. Code-drawn clipart tangan/arm/gate/stage/plate diganti asset.

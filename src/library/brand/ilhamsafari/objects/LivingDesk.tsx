@@ -169,30 +169,12 @@ export const LivingDesk: React.FC<{
           <line key={i} x1={-240 + i * 24} y1={-16} x2={-240 + i * 24} y2={i % 5 === 0 ? 6 : -4} stroke="#7A5C30" strokeWidth={2.4} />
         ))}
       </g>
-      <g transform="translate(1618 372)">
-        <ellipse cx={4} cy={52} rx={52} ry={13} fill="#7A6A4E" opacity={0.3} />
-        <path d="M-38 48 L-30 -28 Q0 -44 30 -28 L38 48 Q0 60 -38 48 Z" fill="#23221E" />
-        <path d="M-30 -28 Q-34 14 -28 44 L-14 48 Q-20 6 -16 -32 Z" fill="#4B473C" opacity={0.8} />
-        <rect x={-20} y={-58} width={40} height={24} rx={5} fill="#8A6A3C" />
-        <rect x={-20} y={-58} width={40} height={8} rx={4} fill="#C9A35F" />
-        <circle cx={0} cy={12} r={15} fill="#F3ECDB" opacity={0.92} />
-        <circle cx={0} cy={12} r={7} fill={colors.sage} />
-      </g>
       <g transform="translate(300 668) rotate(3)">
         <rect x={-150} y={-92} width={300} height={196} fill="#E7DEC9" />
         <rect x={-142} y={-100} width={300} height={196} fill="#F6F0E1" stroke="#D8CCB2" strokeWidth={2} />
         {[0, 1, 2, 3].map((i) => (
           <line key={i} x1={-112} y1={-58 + i * 36} x2={86 - i * 30} y2={-58 + i * 36} stroke="#A99B7E" strokeWidth={4} strokeLinecap="round" opacity={0.55} />
         ))}
-      </g>
-      {/* tumpukan buku arsip + pita sage: meja yang dipakai */}
-      <ellipse cx={335} cy={362} rx={175} ry={22} fill="#7A6A4E" opacity={0.28} /><g transform="translate(335 238) rotate(-3)">
-        <rect x={-150} y={-26} width={300} height={52} rx={6} fill="#3F5244" />
-        <rect x={-150} y={-26} width={300} height={12} fill="#5D7763" />
-        <rect x={-138} y={26} width={276} height={44} rx={6} fill="#8A6A3C" />
-        <rect x={-138} y={26} width={276} height={10} fill="#C9A35F" />
-        <rect x={-126} y={70} width={252} height={40} rx={6} fill="#E7DEC9" stroke="#C9B98F" strokeWidth={2} />
-        <path d="M60 -26 Q96 60 74 150" fill="none" stroke="#7C9282" strokeWidth={13} strokeLinecap="round" opacity={0.85} />
       </g>
     </g>
   );

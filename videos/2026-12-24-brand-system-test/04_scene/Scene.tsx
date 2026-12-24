@@ -2,12 +2,18 @@ import React from "react";
 import {AbsoluteFill, useCurrentFrame} from "remotion";
 import {colors, typography} from "../../../src/library/brand/ilhamsafari/tokens";
 import {LivingDesk} from "../../../src/library/brand/ilhamsafari/objects/LivingDesk";
-import {HumanHand} from "../../../src/library/brand/ilhamsafari/objects/HumanHand";
-import {MachineArm} from "../../../src/library/brand/ilhamsafari/objects/MachineArm";
 import {InkThread} from "../../../src/library/brand/ilhamsafari/objects/InkThread";
-import {FoldStage} from "../../../src/library/brand/ilhamsafari/objects/FoldStage";
-import {BrassGate} from "../../../src/library/brand/ilhamsafari/objects/BrassGate";
-import {EmbossPlate} from "../../../src/library/brand/ilhamsafari/objects/EmbossPlate";
+// Asset-first: complex objects are reusable illustrated assets verified in
+// _shared/gallery/asset-sheet.png; scene code only assembles/animates them.
+import handPencil from "../../../_shared/assets/ilhamsafari/hand-pencil.png";
+import handOpen from "../../../_shared/assets/ilhamsafari/hand-open.png";
+import machineArm from "../../../_shared/assets/ilhamsafari/machine-arm.png";
+import brassGate from "../../../_shared/assets/ilhamsafari/brass-gate.png";
+import paperStage from "../../../_shared/assets/ilhamsafari/paper-stage.png";
+import isPlate from "../../../_shared/assets/ilhamsafari/is-plate.png";
+import booksAsset from "../../../_shared/assets/ilhamsafari/books.png";
+import inkBottle from "../../../_shared/assets/ilhamsafari/ink-bottle.png";
+import genericSheet from "../../../_shared/assets/ilhamsafari/generic-sheet.png";
 // Timing dibaca dari cues.json generated Stage03; caption dari transcript
 // actual Stage02 (koreksi AI/cues sudah di captions.json). Jangan hardcode.
 import cuesData from "../03_cues/cues.json";
@@ -139,27 +145,15 @@ const NOTCHES: [number, number][] = [
   [1462, 541],
 ];
 
-/** Lembaran template generik mengkilap — antagonis beat gate, dilipat pergi. */
+/** Lembaran template generik — asset, dilipat pergi tangan. */
 const GenericSheet: React.FC<{inn: number; away: number}> = ({inn, away}) => {
   const x = lerp(2160, 1645, inn) + away * 560;
   const y = lerp(320, 420, inn) + away * 360;
   const rot = lerp(9, -3, inn) + away * 38;
   const squash = 1 - away * 0.55;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${squash * 0.58} 0.58)`} opacity={inn * 0.96}>
-      <defs>
-        <linearGradient id="generic-gloss" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#EFEEE9" />
-          <stop offset="0.45" stopColor="#E2E0D8" />
-          <stop offset="0.55" stopColor="#FBF9F5" />
-          <stop offset="1" stopColor="#CFCBC0" />
-        </linearGradient>
-      </defs>
-      <ellipse cx={10} cy={215} rx={215} ry={26} fill="#7A6A4E" opacity={0.28} />
-      <rect x={-205} y={-200} width={410} height={400} rx={18} fill="url(#generic-gloss)" stroke="#B8B2A4" strokeWidth={2} />
-      <path d="M-205 -200 L205 -200 L205 200 L-205 200 Z" fill="none" stroke="#B8B2A4" strokeWidth={2} />
-      <path d="M-205 -200 L0 0 L205 -200 M0 0 L0 200" fill="none" stroke="#C4BFAE" strokeWidth={3} opacity={0.8} />
-      <path d="M-205 -200 L60 -200 L-120 200 L-205 200 Z" fill="#FBF9F5" opacity={0.35} />
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${squash} 1)`} opacity={inn * 0.98}>
+      <image href={genericSheet} x={-190} y={-150} width={380} height={300} />
     </g>
   );
 };
@@ -205,18 +199,23 @@ export const BrandSystemTestScene: React.FC = () => {
       <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
         <g transform={`translate(960 540) scale(${camScale}) rotate(${camRot}) translate(${-camX} ${-camY})`}>
           <LivingDesk panelOpen={opening.panelOpen} machineGlow={machineGlow} />
+          <image href={booksAsset} x={95} y={150} width={430} height={320} />
+          <image href={inkBottle} x={1565} y={285} width={140} height={190} />
 
           {/* panggung mini lipat dari kertas bertinta yang sama */}
+          <g opacity={1 - fold} transform={`translate(1010 560) rotate(-1) scale(1 ${1 - fold * 0.5})`}>
+            <image href={genericSheet} x={-410} y={-190} width={820} height={380} />
+          </g>
           <g
             transform={`translate(${lerp(1010, 960, closing.foldBack)} ${lerp(738, 640, closing.foldBack)}) scale(${lerp(1, 0.3, closing.foldBack)})`}
-            opacity={1 - closing.foldBack * 0.85}
+            opacity={fold * (1 - closing.foldBack * 0.85)}
           >
-            <FoldStage fold={fold} glow={chainScene.stageGlow} />
+            <image href={paperStage} x={-430} y={-560} width={860} height={560} />
           </g>
 
           {/* plat IS yang sama, opening dan closing */}
           <g transform={`translate(${plateX} ${plateY}) scale(${plateScale})`} opacity={opening.plateIn}>
-            <EmbossPlate size={196} press={platePress} />
+            <image href={isPlate} x={-110} y={-110} width={220} height={220} />
           </g>
 
           {/* benang tinta + transcript di atas lembar yang akan melipat */}
@@ -267,19 +266,31 @@ export const BrandSystemTestScene: React.FC = () => {
             transform={`translate(${lerp(machine.armX, 720, pe(t, 12.6, 13.8))} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 12.6, 14.2) * 400 + closing.foldBack * 60}) scale(${lerp(0.8, 0.5, pe(t, 12.6, 13.8))})`}
             opacity={pe(t, 8.44, 8.7)}
           >
-            <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
+<image href={machineArm} x={-230} y={-500} width={460} height={500} transform={`rotate(${-4 + machine.armGrip * 5} 0 0)`} />
           </g>
 
           {/* gerbang kuningan di mulut panggung */}
           <g transform={`translate(1310 ${748 + (1 - pe(t, 21.6, 23.0)) * 920 + closing.foldBack * 920}) scale(1.02)`}>
-            <BrassGate open={gate.gateOpen} lamp={gate.gateLamp} />
+<defs>
+              <clipPath id="gate-left"><rect x={-200} y={-520} width={200} height={520} /></clipPath>
+              <clipPath id="gate-right"><rect x={0} y={-520} width={200} height={520} /></clipPath>
+            </defs>
+            <g transform={`translate(${-gate.gateOpen * 95} 0)`} clipPath="url(#gate-left)">
+              <image href={brassGate} x={-200} y={-520} width={400} height={520} />
+            </g>
+            <g transform={`translate(${gate.gateOpen * 95} 0)`} clipPath="url(#gate-right)">
+              <image href={brassGate} x={-200} y={-520} width={400} height={520} />
+            </g>
+            <circle cx={0} cy={-492} r={70} fill="#A9C6B0" opacity={gate.gateLamp * 0.35} />
+            <path d="M0 -420 L430 -300 L430 -40 L0 0 Z" fill="#FFE9BE" opacity={gate.gateOpen * 0.28} />
           </g>
 
           <GenericSheet inn={gate.templateIn} away={gate.templateAway} />
 
           {/* tangan manusia yang sama, hidup lintas beat */}
-          <g transform={`translate(${handX} ${handY}) rotate(${handRot}) scale(0.6)`} opacity={handOpacity}>
-            <HumanHand curl={handCurl} pencil={pencil} pose={t < 4.6 ? 'hold' : t < 8.8 ? 'point' : t < 13.6 ? 'hold' : t < 22.6 ? 'open' : t < 25.6 ? 'push' : 'open'} />
+          <g transform={`translate(${handX} ${handY}) rotate(${handRot}) scale(0.78)`} opacity={handOpacity}>
+<image href={handOpen} x={-300} y={-330} width={600} height={490} opacity={pencil ? 0 : 1} />
+            <image href={handPencil} x={-270} y={-360} width={540} height={535} opacity={pencil ? 1 : 0} />
           </g>
         </g>
       </svg>

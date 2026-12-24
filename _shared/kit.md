@@ -69,3 +69,7 @@ dan wajib di-reskin ke kit ini sebelum tampil di video final.
   atas: belum ada. Tangan di kit adalah stylized editorial, bukan likeness.
 - Music dan SFX asset: belum ada file-nya (lihat `_shared/sound.md`).
 - Screenshot layar nyata tersimpan: belum ada (lihat `_shared/desk.md`).
+
+## Illustrated assets (asset-first)
+
+Complex objects live in `_shared/assets/ilhamsafari/` (hand-pencil, hand-open, machine-arm, brass-gate, paper-stage, is-plate, books, ink-bottle, generic-sheet), verified in `_shared/gallery/asset-sheet.png`. Scene code assembles/animates assets; it does not draw complex objects as clipart. Inventory: `_shared/assets/ilhamsafari/README.md`.
