@@ -1,6 +1,6 @@
 
 import React from "react";
-import {interpolate,useCurrentFrame} from "remotion";
+import {useCurrentFrame} from "remotion";
 import {colors} from "../tokens/colors";
 const serif="Cormorant Garamond, Georgia, serif"; const mono="JetBrains Mono, monospace";
 export const Waveform:React.FC<{progress:number}> =({progress})=>{const f=useCurrentFrame();return <div style={{display:"flex",gap:6,alignItems:"center",height:180}}>{Array.from({length:36}).map((_,i)=>{const h=30+Math.abs(Math.sin(i*1.7+f/6))*120;const on=i/36<progress;return <div key={i} style={{width:10,height:on?h*(1-progress*0.55):h,background:on?colors.sage:colors.graphite,borderRadius:5}}/>})}</div>};
