@@ -1,0 +1,7 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-ChristopherNeural",
+  "rate": "-5%",
+  "pitch": "-2Hz",
+  "notes": "Calm editorial delivery. Short pauses at periods. Slight emphasis on human direction, AI execution, taste, memory, gates."
+}
