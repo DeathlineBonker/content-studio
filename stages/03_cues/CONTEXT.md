@@ -1,40 +1,28 @@
-# Stage 03_cues
+# Stage 03_cues — Cues
 
-## Reads
-- `01_voice/brief.md`.
-- `02_transcript/transcript.md`.
-- `_shared/visual-system.md`, `_shared/sound.md`.
-- Daftar aset yang tersedia (`_shared/`, `_shared/licenses.md`).
+Factory contract. This file is the single source of truth for how this stage
+works for every content item. Do not copy this file into a content slug folder.
 
-Don't read: raw `words.json` untuk menulis storyboard, kecuali memeriksa
-timing exact yang sudah ditandai.
+## Inputs
+- transcript/captions from Stage 02
+- Content manifest: `videos/<slug>/content.json`
+- Content-specific rules: `videos/<slug>/AGENTS.md` if present
 
-## Makes
-- `videos/<slug>/03_cues/cues.md` (sumber untuk manusia).
-- `videos/<slug>/03_cues/cues.json` (data timing terstruktur untuk scene).
+## Do not load
+- Other stage contracts unless needed for handoff verification.
+- Development planning documents; they do not belong in production repo.
 
-## Aturan
-- Satu cue per perubahan visual.
-- Top-level cue = section; sub-cue = beat di dalam section.
-- Setiap cue mengutip 3–6 kata exact dari transcript sebagai anchor.
-- Beat baru kira-kira setiap 3–8 detik, kecuali ada alasan visual yang jelas.
-- Tulis apa yang terlihat, gerakan, teks layar, aset/ikon/logo, transisi,
-  music, dan SFX.
-- Music/SFX ditulis eksplisit, mis. `music: calm-tech 0.12` dan
-  `[sfx: soft-click]` pada kata pemicu.
-- Benda nyata yang disebut script (file, command, page, app, produk) ditampilkan
-  nyata bila asetnya tersedia dan lisensinya jelas.
+## Process
+1. Read this contract and content manifest.
+2. Confirm previous stage person-check state.
+3. Produce exact outputs in `videos/<slug>/03_cues/`.
+4. Run stage check and write `videos/<slug>/03_cues/check.md`.
+5. Stop for James person check. Do not start next stage.
 
-## Validasi (wajib)
-- Validasi setiap anchor phrase benar-benar ada di transcript. Phrase yang
-  tidak ditemukan **menghentikan stage**; jangan menebak timing.
-- `cues.json`: array cue; tiap item minimal `id`, `anchor`, `startMs`,
-  `endMs`, `visual`, `text`, `sfx`.
+## Outputs
+- storyboard cues pinned to exact transcript phrases
+- `check.md` with facts, assumptions, unknowns, and gate decision needed.
 
-## Person checks
-- Baca storyboard sebelum scene dibuat.
-- Setiap beat layak dilihat dan cerita dalam urutan benar.
-
-## Stop conditions
-- Anchor tidak ditemukan di transcript → berhenti, perbaiki anchor.
-- Transcript belum ada/gagal → kembali ke stage 02.
+## Gate
+Forbidden next action: starting the next stage before James records pass.
+Stage 05 render is forbidden until Stage 04 person-check pass.

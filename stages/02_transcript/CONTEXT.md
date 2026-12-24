@@ -1,43 +1,28 @@
-# Stage 02_transcript
+# Stage 02_transcript — Transcript
 
-## Reads
-- `01_voice/script.md`.
-- File voice final (`01_voice/voice.wav` / `voice.mp3`).
+Factory contract. This file is the single source of truth for how this stage
+works for every content item. Do not copy this file into a content slug folder.
 
-## Makes
-- `videos/<slug>/02_transcript/words.json` (raw Whisper, bila CLI versi terpasang
-  mendukung flag raw — periksa `npx remotion whisper transcribe --help` dulu;
-  jangan mengarang flag).
-- `videos/<slug>/02_transcript/captions.json`
-- `videos/<slug>/02_transcript/transcript.md`
+## Inputs
+- voice actual from Stage 01
+- Content manifest: `videos/<slug>/content.json`
+- Content-specific rules: `videos/<slug>/AGENTS.md` if present
 
-## Command dasar
+## Do not load
+- Other stage contracts unless needed for handoff verification.
+- Development planning documents; they do not belong in production repo.
 
-GitHub Actions (CPU, jalur resmi untuk VO baru): jalankan workflow
-`Transcribe` dengan `slug`, `language=id`, `model=small`. Artifact berisi
-`captions.json`, `words.json`, dan `transcript.md` untuk person check.
+## Process
+1. Read this contract and content manifest.
+2. Confirm previous stage person-check state.
+3. Produce exact outputs in `videos/<slug>/02_transcript/`.
+4. Run stage check and write `videos/<slug>/02_transcript/check.md`.
+5. Stop for James person check. Do not start next stage.
 
-Lokal GPU:
-```powershell
-npx remotion whisper transcribe videos/<slug>/01_voice/voice.wav --model small --language id --output videos/<slug>/02_transcript/captions.json
-```
-- Voice Indonesia → `--language id`. Voice Inggris → `--language en` dan model
-  yang sesuai; jangan download model baru tanpa alasan yang dicatat.
+## Outputs
+- words/captions/transcript from actual audio via GitHub Whisper compute
+- `check.md` with facts, assumptions, unknowns, and gate decision needed.
 
-## Aturan
-- `transcript.md` = versi manusiawi bertimestamp untuk dibaca dan dikoreksi
-  namanya.
-- Jangan mengubah timing di `words.json` secara manual.
-- Bandingkan transcript dengan script; tandai nama, angka, istilah, dan kata
-  yang hilang/berbeda.
-
-## Person checks
-- Nama/ejaan benar.
-- Tidak ada catatan "listen" tersisa.
-- Timing masuk akal.
-
-## Stop conditions
-- WebGPU/GPU lokal tidak tersedia → gunakan workflow Actions Whisper.cpp CPU
-  yang sudah disetujui. Bila keduanya gagal, laporkan error exact dan jangan
-  mengganti diam-diam ke layanan transcription berbayar.
-- Voice berubah → jalankan ulang stage ini.
+## Gate
+Forbidden next action: starting the next stage before James records pass.
+Stage 05 render is forbidden until Stage 04 person-check pass.

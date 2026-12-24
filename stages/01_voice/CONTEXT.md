@@ -1,40 +1,28 @@
-# Stage 01_voice
+# Stage 01_voice — Voice
 
-## Reads
-- Permintaan James.
-- `_shared/brand.md`, `_shared/voice.md`.
-- `00_source/teardown.md` bila ada.
+Factory contract. This file is the single source of truth for how this stage
+works for every content item. Do not copy this file into a content slug folder.
 
-## Makes
-- `videos/<slug>/01_voice/brief.md`
-- `videos/<slug>/01_voice/script.md`
-- `videos/<slug>/01_voice/voice.wav` atau `voice.mp3`
-- Folder `takes/` bila ada beberapa take.
+## Inputs
+- script/brief and voice actual
+- Content manifest: `videos/<slug>/content.json`
+- Content-specific rules: `videos/<slug>/AGENTS.md` if present
 
-## Brief wajib menjawab
-- Audiens.
-- Satu ide.
-- Bentuk/durasi.
-- Platform/rasio aspek.
-- Metaphor/visual approach.
-- Voice (siapa yang bicara, bahasa).
-- CTA.
-- Must-show.
-- Must-not-claim.
+## Do not load
+- Other stage contracts unless needed for handoff verification.
+- Development planning documents; they do not belong in production repo.
 
-## Aturan
-- Tanya James sebelum menulis script bila audiens, ide, atau klaim penting
-  belum jelas.
-- Script ditulis seperti bicara, bukan esai.
-- Voice boleh rekaman James atau file yang James berikan. Layanan TTS eksternal
-  tidak dipakai tanpa contract baru. (Pilot setup memakai Windows Speech lokal
-  karena bukan video publik dan bukan klaim brand.)
+## Process
+1. Read this contract and content manifest.
+2. Confirm previous stage person-check state.
+3. Produce exact outputs in `videos/<slug>/01_voice/`.
+4. Run stage check and write `videos/<slug>/01_voice/check.md`.
+5. Stop for James person check. Do not start next stage.
 
-## Person checks
-- Dengarkan whole take dari awal sampai akhir.
-- Gate belum lulus bila: ada salah ucap, noise mengganggu, pace tidak wajar,
-  atau script berubah setelah voice dibuat.
+## Outputs
+- voice file + metadata
+- `check.md` with facts, assumptions, unknowns, and gate decision needed.
 
-## Stop conditions
-- Script berubah setelah voice dibuat → ulang stage ini.
-- Voice dari sumber eksternal tanpa izin → jangan lanjut.
+## Gate
+Forbidden next action: starting the next stage before James records pass.
+Stage 05 render is forbidden until Stage 04 person-check pass.

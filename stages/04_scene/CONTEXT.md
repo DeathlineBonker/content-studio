@@ -1,38 +1,28 @@
-# Stage 04_scene
+# Stage 04_scene — Scene
 
-## Reads
-- `03_cues/cues.md`, `03_cues/cues.json`.
-- `02_transcript/captions.json`.
-- `_shared/visual-system.md`.
-- Aset terpilih (dari `_shared/`, disalin ke `public/`).
-- Remotion Agent Skills (`.agents/skills/`) — wajib sebelum menulis composition.
+Factory contract. This file is the single source of truth for how this stage
+works for every content item. Do not copy this file into a content slug folder.
 
-## Makes
-- `videos/<slug>/04_scene/Scene.tsx`
-- Salinan aset yang dipakai di `public/videos/<slug>/` (dengan `Copy-Item`).
-- Stills + contact sheet di `videos/<slug>/05_render/sheets/`.
+## Inputs
+- cues/captions from Stage 03
+- Content manifest: `videos/<slug>/content.json`
+- Content-specific rules: `videos/<slug>/AGENTS.md` if present
 
-## Aturan
-- Daftarkan composition di `src/Root.tsx` dengan ID stabil dan jelas.
-- Gunakan API Remotion resmi sesuai skill: frame-based animation, `Sequence`,
-  `AbsoluteFill`, `Img`, `Audio` dari `@remotion/media`, transitions, captions,
-  `staticFile()`. Jangan pakai CSS animation yang tidak seekable/deterministik.
-- Timing scene berasal dari cues/transcript, bukan tebakan durasi.
-- Voice, music, SFX = track terpisah; music tidak menutupi voice.
-- Font lokal dari `_shared/fonts` → salin ke `public/_shared/fonts`, muat dengan
-  cara resmi Remotion/FontFace + `delayRender` sesuai skill. Jangan andalkan
-  font sistem yang tidak tercatat.
-- Logo/gambar: `Img` Remotion. Ikon UI: `lucide-react`.
-- Render still pada awal/tengah setiap section; buat contact sheet dengan
-  FFmpeg tile. Periksa overlap, teks terpotong, kontras, safe area, logo,
-  ikon, font, caption.
+## Do not load
+- Other stage contracts unless needed for handoff verification.
+- Development planning documents; they do not belong in production repo.
 
-## Person checks
-- Tonton scene di Remotion Studio bersama voice dari awal sampai akhir.
-- Timing notes kembali ke `cues.md`, bukan dihack diam-diam di scene.
-- Gate belum lulus bila: teks terpotong, elemen overlap, aset hilang, font
-  fallback tidak tercatat, atau beat tidak sinkron dengan kata.
+## Process
+1. Read this contract and content manifest.
+2. Confirm previous stage person-check state.
+3. Produce exact outputs in `videos/<slug>/04_scene/`.
+4. Run stage check and write `videos/<slug>/04_scene/check.md`.
+5. Stop for James person check. Do not start next stage.
 
-## Stop conditions
-- Aset tidak berlisensi jelas → jangan dipakai, kembalikan ke stage 03/asset.
-- Scene mengarang API Remotion → perbaiki mengikuti skill, bukan menebak.
+## Outputs
+- continuous animated scene, stills/contact sheet, caption-sync QC
+- `check.md` with facts, assumptions, unknowns, and gate decision needed.
+
+## Gate
+Forbidden next action: starting the next stage before James records pass.
+Stage 05 render is forbidden until Stage 04 person-check pass.

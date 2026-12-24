@@ -1,39 +1,28 @@
-# Stage 05_render
+# Stage 05_render — Render
 
-## Reads
-- Scene yang sudah lulus gate stage 04.
-- Voice/music/SFX final, cues, brief.
+Factory contract. This file is the single source of truth for how this stage
+works for every content item. Do not copy this file into a content slug folder.
 
-## Makes (di `videos/<slug>/05_render/`)
-- MP4 utama.
-- MP4 phone 540p.
-- Thumbnail PNG.
-- Chapters (di `DESCRIPTION.md`).
-- `DESCRIPTION.md`.
+## Inputs
+- Stage 04 person-check pass
+- Content manifest: `videos/<slug>/content.json`
+- Content-specific rules: `videos/<slug>/AGENTS.md` if present
 
-## Aturan
-- Render utama: Remotion CLI lokal atau workflow Actions `Render Video`.
-- Phone copy: FFmpeg dari MP4 utama.
-- Actions wajib install FFmpeg/ffprobe eksplisit dan upload artifact walau
-  step akhir gagal.
-- Thumbnail: Remotion still atau frame terpilih yang diverifikasi.
-- `DESCRIPTION.md` memuat: title options, description, chapters bertimestamp,
-  sumber/lisensi aset, dan catatan klaim yang tidak boleh ditambah.
+## Do not load
+- Other stage contracts unless needed for handoff verification.
+- Development planning documents; they do not belong in production repo.
 
-## Contoh phone copy (FFmpeg)
-```powershell
-ffmpeg -y -i videos/<slug>/05_render/<slug>.mp4 -vf scale=-2:540 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart videos/<slug>/05_render/<slug>-540p.mp4
-```
+## Process
+1. Read this contract and content manifest.
+2. Confirm previous stage person-check state.
+3. Produce exact outputs in `videos/<slug>/05_render/`.
+4. Run stage check and write `videos/<slug>/05_render/check.md`.
+5. Stop for James person check. Do not start next stage.
 
-## Verifikasi final
-- `ffprobe -hide_banner -show_format -show_streams <mp4>` pada MP4 utama dan
-  phone copy: codec, resolusi, fps, durasi, audio stream, ukuran file.
+## Outputs
+- GitHub Actions render publish package
+- `check.md` with facts, assumptions, unknowns, and gate decision needed.
 
-## Person checks
-- Tonton final.
-- Pilih title dan thumbnail sendiri.
-
-## Stop conditions / batas
-- Upload/publish bukan bagian stage ini tanpa contract baru.
-- Render gagal → simpan log dan artifact diagnosis, berhenti pada batch itu,
-  lalu laporkan error exact sebelum perubahan berikutnya.
+## Gate
+Forbidden next action: starting the next stage before James records pass.
+Stage 05 render is forbidden until Stage 04 person-check pass.

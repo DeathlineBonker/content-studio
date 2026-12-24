@@ -1,27 +1,28 @@
-# Stage 00_source — hanya remake/series
+# Stage 00_source — Source
 
-Video original boleh melewati stage ini.
+Factory contract. This file is the single source of truth for how this stage
+works for every content item. Do not copy this file into a content slug folder.
 
-## Reads
-- Sumber yang diberikan James (video, artikel, transcript, dll).
-- `_shared/brand.md`.
+## Inputs
+- brief, reference, teardown, angle
+- Content manifest: `videos/<slug>/content.json`
+- Content-specific rules: `videos/<slug>/AGENTS.md` if present
 
-## Makes
-- `videos/<slug>/00_source/teardown.md`
+## Do not load
+- Other stage contracts unless needed for handoff verification.
+- Development planning documents; they do not belong in production repo.
 
-## Isi teardown
-- Sumber (apakah ini, dari mana).
-- Angle/posisi yang dipilih.
-- Struktur yang terbukti dari sumber (hook, alur, payoff).
-- Hal yang **tidak boleh diklaim** (fakta, angka, hasil, testimonial yang tidak
-  dimiliki).
-- Aset yang boleh dipakai dari sumber + status lisensinya (catat di
-  `_shared/licenses.md` bila aset dipakai).
+## Process
+1. Read this contract and content manifest.
+2. Confirm previous stage person-check state.
+3. Produce exact outputs in `videos/<slug>/00_source/`.
+4. Run stage check and write `videos/<slug>/00_source/check.md`.
+5. Stop for James person check. Do not start next stage.
 
-## Person checks
-- Angle benar dan sesuai niat James.
-- Sumber tidak disalahartikan.
+## Outputs
+- approved angle/brief
+- `check.md` with facts, assumptions, unknowns, and gate decision needed.
 
-## Stop conditions
-- Sumber tidak ada/akses tidak jelas → berhenti, minta James.
-- Aset sumber lisensinya tidak jelas → jangan dipakai, laporkan.
+## Gate
+Forbidden next action: starting the next stage before James records pass.
+Stage 05 render is forbidden until Stage 04 person-check pass.
