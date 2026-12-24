@@ -114,3 +114,30 @@ export const InkThread: React.FC<{
     </g>
   );
 };
+
+/**
+ * DirectionLine — garis arah sage yang digambar tangan melintasi kertas,
+ * menjadi rel cahaya untuk mesin. draw: tergambar 0→1 (ujung mengikuti
+ * pensil), glow: rel menyala, fade: memudar jadi hairline di closing.
+ * Koordinat dunia scene, sama dengan jalur pensil tangan.
+ */
+export const DIRECTION_PATH =
+  "M420 660 C 700 600, 900 640, 1150 575 S 1480 520, 1620 545";
+export const DirectionLine: React.FC<{
+  draw?: number; glow?: number; fade?: number;
+}> = ({draw = 1, glow = 0, fade = 0}) => (
+  <g opacity={1 - fade * 0.72}>
+    <path d={DIRECTION_PATH} fill="none" stroke="#A9C6B0"
+      strokeWidth={17 - fade * 10} strokeLinecap="round" pathLength={100}
+      strokeDasharray={100} strokeDashoffset={100 * (1 - draw)}
+      opacity={0.16 + glow * 0.4} />
+    <path d={DIRECTION_PATH} fill="none" stroke={colors.sage}
+      strokeWidth={7 - fade * 4.2} strokeLinecap="round" pathLength={100}
+      strokeDasharray={100} strokeDashoffset={100 * (1 - draw)} />
+    {/* bekas pensil tipis di bawah garis sage */}
+    <path d={DIRECTION_PATH} fill="none" stroke="#8B8272"
+      strokeWidth={2.4} strokeLinecap="round" pathLength={100}
+      strokeDasharray={100} strokeDashoffset={100 * (1 - draw)}
+      opacity={0.4 * (1 - fade)} transform="translate(0 7)" />
+  </g>
+);

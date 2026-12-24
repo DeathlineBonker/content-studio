@@ -1,38 +1,37 @@
-# Stage 04 check — Scene v2: Warm Paper Calm, Machine Underneath
+# Stage 04 check — Scene full-code redo: Warm Paper Calm, Machine Underneath
 
-- Contract: stage04-scene-contract-v2 (James "eksekusi", Stage03 pass tercatat)
-- Scene: satu fungsi kontinu `Scene.tsx` membaca `03_cues/cues.json` (7 beat,
-  0–29,28 dtk) + `02_transcript/captions.json` (koreksi AI/cues). Beat =
-  section fungsi per cue id; meja/tangan/garis/mesin/tinta/panggung/gerbang/
-  plat yang sama hidup lintas beat; plat IS hanya satu. Kamera bergerak
-  kontinu, bukan cut slide. Tidak ada headline; caption bukan headline.
-- Komponen brand baru: LivingDesk, HumanHand, MachineArm, InkThread,
-  FoldStage, BrassGate, EmbossPlate — terdaftar `_shared/kit.md`, gallery
-  still `_shared/gallery/kit-*.png` dari GitHub Actions.
-- Konflik dicatat: brief lama `01_voice/brief.md` (must-show file nyata/tur
-  file) SUPERSEDED oleh cues kreatif yang dipass James; scene mengikuti cues.
-  Brief tidak diedit di batch ini.
-- Jujur belum ada: file font/logo binary di repo (stack Cormorant Garamond /
-  Times New Roman / JetBrains Mono + fallback, tidak diklaim ter-load);
-  music none; SFX cue = intent timing, asset belum ada, tidak dikarang.
-- Preview: GitHub Actions scene-preview — still midpoint 7 beat + still
-  transisi antar beat, contact sheet berlabel beat/waktu.
-- Builder TIDAK mengklaim pass. Verifier terpisah + person check James
-  menentukan. Stage05 render forbidden, tidak disentuh/didispatch.
-
-- Repair loop lanjutan atas instruksi James 2026-12-24 21:14 +08 (jangan hentikan loop Stage04, refine sampai verifier A1–A7 pass): skala tangan konsisten, arm bangun hanya di beat system.machine, template generik dikecilkan/desaturasi, caption hold antar-gap, panggung melipat ke plat IS yang sama, benang tinta dipertebal, opening dipadatkan. Stage05 tetap forbidden.
-
-- Pivot asset-first atas koreksi James 2026-12-24 21:59 +08: objek kompleks dibuat sebagai asset ilustrasi reusable dulu (`_shared/assets/ilhamsafari/`, gallery `_shared/gallery/asset-sheet.png`), diverifikasi, baru scene merakit/menganimasikan. Code-drawn clipart tangan/arm/gate/stage/plate diganti asset.
-
-## Person check Stage04 — pass untuk membuka Stage05
-
-- James: "lanjut stage 5 sekarang" 2026-12-24 22:03 +08, setelah melihat
-  contact sheet Stage04.
-- Dicatat sebagai person-check pass Stage04 untuk membuka Stage05 render.
-- Caveat tetap: verifier internal sebelumnya memberi Fail untuk kontinuitas
-  objek dan caption. Pass ini tidak menghapus caveat itu; hasil render apa
-  adanya dinilai James di final person check.
-- Label pojok kiri atas contact sheet adalah label QC preview, bukan elemen
-  scene; QC render wajib membuktikan label itu tidak muncul di MP4.
-- Stage05 render contract dieksekusi atas reply contract + kata persis
-  "eksekusi" dari James 2026-12-24 22:07 +08.
+- Contract: stage04-full-code-redo-contract (James reply contract +
+  "eksekusi semua stage tersisa satu per satu" 2026-12-24 22:24 +08;
+  Stage04 dulu, Stage05 dilarang sampai James pass Stage04 redo).
+- Asal redo: scene sebelumnya memakai 9 PNG ilustrasi generated
+  (asset-first); pose raster terkunci = komponen tidak akurat.
+  James menolak arah itu 2026-12-24 22:21 +08. Pass Stage04 lama +
+  render run 51601581604 superseded, bukan bukti, tidak dipublish.
+- Scene: satu fungsi kontinu `Scene.tsx` membaca `03_cues/cues.json`
+  (7 beat, 0–29,28 dtk) + `02_transcript/captions.json` (koreksi
+  AI/cues). Objek yang sama hidup lintas beat: meja, tangan (skala
+  tetap), garis sage, mesin, tinta, kertas/panggung, gerbang, SATU
+  plat IS. Kamera kontinu, bukan cut slide. Tidak ada headline.
+- Komponen kit kode (10): LivingDesk, HumanHand, MachineArm,
+  InkThread (+DirectionLine), FoldStage, BrassGate (+GateNotch),
+  EmbossPlate, DeskBooks (baru), InkBottle (baru), GenericSheet
+  (baru). Terdaftar `_shared/kit.md` + `objects/index.ts`.
+- Nol ilustrasi binary: 9 PNG + `_shared/gallery/asset-sheet.png`
+  dihapus; grep scene+komponen nol import gambar / `<image>` /
+  `data:image`. PNG hanya output QC Actions (contact sheet, stills,
+  gallery/component sheet).
+- Component sheet state 0/0,5/1 via Actions
+  (`_shared/gallery/component-sheet.png`) membuktikan parameter
+  mengubah geometri. Preview scene via Actions: still midpoint
+  7 beat + transisi, contact sheet berlabel (label QC hanya di
+  contact sheet, tidak di scene).
+- Budget preview batch ini: maks 4 Actions preview; checkpoint
+  contact/component sheet ditunjukkan ke James tiap iterasi sebelum
+  iterasi berikutnya. Defect sama gagal 2x = stop akui limit.
+- Jujur belum ada: file font/logo binary di repo (stack Cormorant
+  Garamond / Times New Roman / JetBrains Mono + fallback, tidak
+  diklaim ter-load); music none; SFX cue = intent timing, asset
+  belum ada, tidak dikarang.
+- Builder TIDAK mengklaim pass. Verifier terpisah + person check
+  James menentukan. Stage05 render forbidden, tidak disentuh/
+  didispatch.

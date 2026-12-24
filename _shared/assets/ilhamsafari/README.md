@@ -1,22 +1,23 @@
-# Asset inventory — ilhamsafari editorial kit (asset-first)
+# Asset rule — ilhamsafari editorial kit (full-code)
 
-Complex visual objects are made as reusable illustrated assets FIRST,
-verified in `_shared/gallery/asset-sheet.png`, then assembled by scene
-code. Scene code only positions/animates assets; it does not draw
-complex objects as clipart.
+Aturan mengikat sejak instruksi James 2026-12-24 22:21 +08
+("buat ulang semuanya dari awal, full pakai code"):
 
-| Asset | Use | Source |
-|---|---|---|
-| hand-pencil.png | human direction, drawing line | generated asset sheet 2026-12-24, cropped + alpha |
-| hand-open.png | checking / presenting / pushing | same sheet |
-| machine-arm.png | AI execution machine | same sheet |
-| brass-gate.png | render gate | same sheet |
-| paper-stage.png | miniature stage | same sheet |
-| is-plate.png | single IS plate opening/closing | same sheet |
-| books.png | desk prop | same sheet |
-| ink-bottle.png | desk prop | same sheet |
-| generic-sheet.png | generic template antagonist | same sheet |
-
-Style lock: warm archival paper, dried sage, soot, brass, editorial
-book illustration, tonal shadow. New complex objects: add asset +
-gallery verification before scene assembly.
+- Semua objek visual scene adalah komponen kode SVG/React parametrik
+  di `src/library/brand/ilhamsafari/objects/`. Parameter state/pose
+  (curl, reach/grip, open, fold, press, panel, write, books open,
+  bottle dip, sheet foldAway) mengubah geometri objek.
+- Nol ilustrasi binary: tidak ada PNG/JPG/WebP/GIF ilustrasi, tidak ada
+  `<image>` / `<img>` / `data:image` di scene dan komponen. Sembilan
+  PNG generated asset-first (hand, arm, gate, stage, plate, books,
+  ink-bottle, generic-sheet) sudah dihapus; pose raster terkunci
+  adalah akar komponen tidak akurat.
+- Binary visual hanya boleh: logo resmi, foto nyata, screen nyata —
+  masing-masing dengan provenance + lisensi/hak pakai tercatat di
+  `_shared/licenses.md` sebelum dipakai. Saat ini tidak ada satu pun.
+  Plat IS adalah komponen kode `EmbossPlate`, bukan gambar.
+- PNG yang boleh ada hanya output QC generated GitHub Actions
+  (contact sheet, stills, gallery/component sheet). File QC tidak
+  pernah diimpor scene.
+- Tekstur/depth dari kode: gradient tonal, serat kertas deterministik,
+  shadow berlapis, bevel, grain prosedural.

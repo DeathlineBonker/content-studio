@@ -93,3 +93,41 @@ export const BrassGate: React.FC<{open?: number; lamp?: number}> = ({
     </g>
   );
 };
+
+/**
+ * GateNotch — takik gerbang kecil di sepanjang garis arah: tiang
+ * kuningan, lampu pemeriksaan sage, dan blok kertas yang dibangun
+ * mesin setelah lampu menyala. lit: lampu 0→1, built: blok tumbuh 0→1.
+ * Render sebagai <g> berpusat di titik garis (0,0).
+ */
+export const GateNotch: React.FC<{lit?: number; built?: number}> = ({
+  lit = 0,
+  built = 0,
+}) => (
+  <g>
+    <defs>
+      <linearGradient id="notch-brass" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#8A6A3C" />
+        <stop offset="0.5" stopColor="#EAD096" />
+        <stop offset="1" stopColor="#93703F" />
+      </linearGradient>
+    </defs>
+    <ellipse cx={4} cy={8} rx={52} ry={10} fill="#7A6A4E" opacity={0.3} />
+    <rect x={-8} y={-66} width={16} height={70} rx={6} fill="url(#notch-brass)" />
+    <rect x={-8} y={-66} width={6} height={70} rx={3} fill="#F4E3B2" opacity={0.65} />
+    <circle cx={0} cy={-84} r={30} fill="#A9C6B0" opacity={0.4 * lit} />
+    <circle cx={0} cy={-84} r={14} fill={lit > 0.4 ? "#A9C6B0" : "#46544A"}
+      stroke="#8A6A3C" strokeWidth={5} />
+    <circle cx={-4} cy={-89} r={4} fill="#EFF7F0" opacity={0.35 + lit * 0.65} />
+    {/* blok kertas yang dibangun mesin di samping takik */}
+    <g transform={`translate(46 -2) scale(${built})`}>
+      <rect x={-36} y={-58} width={72} height={58} fill="#F6F0E1" stroke="#C9B98F" strokeWidth={3} />
+      <rect x={-36} y={-58} width={72} height={16} fill={colors.sage} opacity={0.9} />
+      {[0, 1].map((i) => (
+        <line key={i} x1={-24} y1={-28 + i * 16} x2={20 - i * 10} y2={-28 + i * 16}
+          stroke="#A99B7E" strokeWidth={4} strokeLinecap="round" opacity={0.65} />
+      ))}
+      <path d="M36 -58 L48 -46 L48 12 L36 0 Z" fill="#E3D7BC" />
+    </g>
+  </g>
+);

@@ -56,7 +56,9 @@ jobs:
                   items.append((tf, f"transisi {cue['end']:.1f}s"))
           os.makedirs("_shared/gallery", exist_ok=True)
           kit = ["living-desk", "human-hand", "machine-arm", "ink-thread",
-                 "fold-stage", "brass-gate", "emboss-plate"]
+                 "fold-stage", "brass-gate", "emboss-plate", "desk-books",
+                 "ink-bottle", "generic-sheet"]
+          still("BrandComponentSheet", 0, "_shared/gallery/component-sheet.png")
           for i, name in enumerate(kit):
               still("BrandKitGallery", i * 30 + 15, f"_shared/gallery/kit-{name}.png")
           # label tiap still lalu susun contact sheet

@@ -70,6 +70,9 @@ dan wajib di-reskin ke kit ini sebelum tampil di video final.
 - Music dan SFX asset: belum ada file-nya (lihat `_shared/sound.md`).
 - Screenshot layar nyata tersimpan: belum ada (lihat `_shared/desk.md`).
 
-## Illustrated assets (asset-first)
+## Full-code rule (mengikat)
 
-Complex objects live in `_shared/assets/ilhamsafari/` (hand-pencil, hand-open, machine-arm, brass-gate, paper-stage, is-plate, books, ink-bottle, generic-sheet), verified in `_shared/gallery/asset-sheet.png`. Scene code assembles/animates assets; it does not draw complex objects as clipart. Inventory: `_shared/assets/ilhamsafari/README.md`.
+Nol ilustrasi binary. Semua objek visual adalah komponen kode
+parametrik di atas; binary hanya logo resmi/foto/screen nyata
+berprovenance di `_shared/licenses.md` (saat ini nol). Aturan lengkap:
+`_shared/assets/ilhamsafari/README.md`.
