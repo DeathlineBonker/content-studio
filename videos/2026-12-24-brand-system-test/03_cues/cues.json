@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cue-01",
+    "start": 0,
+    "end": 3.32,
+    "quote": "Warm paper calm. Machine underneath.",
+    "visual": "Paper canvas, monogram IS, hairline machine plate muncul di bawah",
+    "caption": "Warm paper calm. Machine underneath."
+  },
+  {
+    "id": "cue-02",
+    "start": 4,
+    "end": 12.18,
+    "quote": "human direction first, AI execution second, every stage checked",
+    "visual": "Operator mengarahkan lima gate, AI execution di belakang gate",
+    "caption": "Human direction first, AI execution second, every stage checked before it moves."
+  },
+  {
+    "id": "cue-03",
+    "start": 13,
+    "end": 19.7,
+    "quote": "Voice becomes transcript. Transcript becomes cues. Cues become a scene.",
+    "visual": "Voice waveform berubah transcript, cue cards, scene frame",
+    "caption": "Voice becomes transcript. Transcript becomes cues. Cues become a scene."
+  },
+  {
+    "id": "cue-04",
+    "start": 19.7,
+    "end": 22.96,
+    "quote": "Only after the scene passes do we render.",
+    "visual": "Gate Stage 04 pass membuka Stage 05 render",
+    "caption": "Only after the scene passes do we render."
+  },
+  {
+    "id": "cue-05",
+    "start": 24,
+    "end": 29.28,
+    "quote": "Not generic templates. A system with taste, memory, and gates.",
+    "visual": "Generic template ditolak, brand system plate final",
+    "caption": "Not generic templates. A system with taste, memory, and gates."
+  }
+]
