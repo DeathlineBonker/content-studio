@@ -68,8 +68,8 @@ const sectionChain = (t: number) => ({
 });
 
 const sectionChainScene = (t: number) => ({
-  foldIn: pe(t, 17.9, 20.8),
-  stageGlow: pe(t, 19.4, 21.4),
+  foldIn: pe(t, 17.8, 19.6),
+  stageGlow: pe(t, 18.8, 20.2),
 });
 
 const sectionGate = (t: number) => ({
@@ -82,7 +82,7 @@ const sectionGate = (t: number) => ({
 const sectionClosing = (t: number) => ({
   foldBack: pe(t, 25.6, 27.2),
   plateGlide: pe(t, 25.8, 27.4),
-  lineFade: pe(t, 26.4, 28.6),
+  lineFade: pe(t, 25.8, 27.2),
   handLeave: pe(t, 26.6, 28.7),
 });
 
@@ -107,8 +107,8 @@ const CAMERA = [
 
 /* Tangan yang sama sepanjang video. [t, x, y, rot, curl, opacity] */
 const HAND = [
-  [0, 380, 235, -8, 0.42, 1],
-  [1.4, 335, 255, -6, 0.5, 1],
+  [0, 325, 235, -8, 0.42, 1],
+  [1.4, 310, 255, -6, 0.5, 1],
   [2.2, 430, 195, -4, 0.3, 1],
   [3.6, 540, 235, -2, 0.28, 1],
   [4.4, 470, 545, -7, 0.38, 1],
@@ -260,8 +260,8 @@ export const BrandSystemTestScene: React.FC = () => {
 
           {/* lengan mesin di bawah meja, mengikuti garis, tidak mendahului */}
           <g
-            transform={`translate(${machine.armX} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 13, 14.2) * (1 - pe(t, 17.6, 18.8)) * 120 + closing.foldBack * 150}) scale(0.8)`}
-            opacity={pe(t, 8.44, 9.1) * (1 - pe(t, 13, 14.2) * (1 - pe(t, 17.6, 18.8)) * 0.85) * Math.max(0, 1 - closing.foldBack * 1.7)}
+            transform={`translate(${machine.armX} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 13, 14.2) * 125 + closing.foldBack * 150}) scale(0.8)`}
+            opacity={pe(t, 8.44, 9.1) * (1 - pe(t, 13, 14.2) * 0.88) * Math.max(0, 1 - closing.foldBack * 1.7)}
           >
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
