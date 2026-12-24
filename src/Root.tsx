@@ -12,6 +12,7 @@ import {BrandCaptionsPreview} from "./library/brand/ilhamsafari/previews/BrandCa
 import {BrandTypographyPreview} from "./library/brand/ilhamsafari/previews/BrandTypographyPreview";
 import {BrandBackgroundsPreview} from "./library/brand/ilhamsafari/previews/BrandBackgroundsPreview";
 import { SampleEnglish } from "./SampleEnglish";
+import {BRAND_SYSTEM_FRAMES,BrandSystemTestScene} from "../videos/2026-12-24-brand-system-test/04_scene/Scene";
 import {
   PilotIcmScene,
   VOICE_SECONDS,
@@ -37,6 +38,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LibraryTemplatePreview" component={LibraryTemplatePreview} durationInFrames={540} fps={30} width={1920} height={1080} />
       <Composition id="LibraryProductionPreview" component={LibraryProductionPreview} durationInFrames={360} fps={30} width={1920} height={1080} />
       <Composition id="LibraryCorePreview" component={LibraryCorePreview} durationInFrames={300} fps={30} width={1920} height={1080} />
+      <Composition id="BrandSystemTest" component={BrandSystemTestScene} durationInFrames={BRAND_SYSTEM_FRAMES} fps={30} width={1920} height={1080} />
       <Composition
         id="SampleEnglish"
         component={SampleEnglish}
