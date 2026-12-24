@@ -74,9 +74,9 @@ const sectionChainScene = (t: number) => ({
 
 const sectionGate = (t: number) => ({
   templateIn: pe(t, 22.35, 23.3),
-  templateAway: pe(t, 23.15, 24.15),
+  templateAway: pe(t, 23.6, 24.5),
   gateLamp: pe(t, 23.45, 24.05),
-  gateOpen: pe(t, 24.0, 24.9),
+  gateOpen: pe(t, 24.2, 25.0),
 });
 
 const sectionClosing = (t: number) => ({
@@ -144,7 +144,7 @@ const GenericSheet: React.FC<{inn: number; away: number}> = ({inn, away}) => {
   const rot = lerp(9, -3, inn) + away * 38;
   const squash = 1 - away * 0.55;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${squash * 0.52} 0.52)`} opacity={inn * 0.96}>
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${squash * 0.58} 0.58)`} opacity={inn * 0.96}>
       <defs>
         <linearGradient id="generic-gloss" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#EFEEE9" />
@@ -190,7 +190,7 @@ export const BrandSystemTestScene: React.FC = () => {
   /* Plat IS satu-satunya: margin opening → meluncur jadi plat closing. */
   const plateToStage = pe(t, 17.7, 19.2);
   const plateX = lerp(lerp(285, 1010, plateToStage), 960, closing.plateGlide);
-  const plateY = lerp(lerp(452, 690, plateToStage), 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
+  const plateY = lerp(lerp(452, 722, plateToStage), 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
   const plateScale = lerp(lerp(1.05, 0.62, plateToStage), 1.55, closing.plateGlide);
   const platePress = Math.max(opening.platePress, pe(t, 27.9, 28.4));
 
