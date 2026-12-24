@@ -82,6 +82,7 @@ const HAND = [
   [14.2, 1330, 330, -5, 0.34, 1],  // memeriksa ujung tinta (1290,505)
   [16.8, 1260, 350, -5, 0.3, 1],   // ujung di baris tinta terakhir (1220,525)
   [18.6, 700, 210, 2, 0.32, 1],    // memeriksa sayap kiri panggung (660,385)
+  [19.9, 1190, 122, 3, 0.32, 1],   // ujung pensil di lengkung atas panggung (1150,297)
   [20.6, 1400, 210, 5, 0.32, 1],   // sayap kanan panggung (1360,385)
   [22.2, 1470, 215, 4, 0.5, 1],    // menunggu di tepi meja, lembaran generik masuk
   [23.3, 1560, 215, 6, 0.7, 1],    // ujung pensil menahan tepi kiri lembaran (1520,390)
@@ -115,7 +116,7 @@ export const BrandSystemTestScene: React.FC = () => {
   // Beat 2 system: garis arah digambar, menjadi rel cahaya
   const lineDraw = pe(t, sSystem + 0.15, 7.7);
   const railGlow = pe(t, 7.1, sMachine);
-  const lineFade = Math.max(pe(t, sScene + 0.5, 20.6) * (1 - pe(t, 25.6, 27.6)), pe(t, 25.8, 27.4)); // memudar saat kertas melipat, hairline di closing
+  const lineFade = Math.max(pe(t, sScene + 0.3, 19.5) * (1 - pe(t, 25.6, 27.6)), pe(t, 25.8, 27.4)); // memudar saat kertas melipat, hairline di closing
 
   // Beat 3 system.machine: arm bangun hanya di beat ini, menjepit tiap
   // takik SETELAH tangan menahannya + lampu menyala, lalu mundur ke
@@ -149,11 +150,11 @@ export const BrandSystemTestScene: React.FC = () => {
   const foldBack = pe(t, 25.6, 27.6);
   const fold = foldIn * (1 - foldBack);
   const stageGlow = pe(t, 18.8, 20.4) * (1 - foldBack * 0.8);
-  const inkFade = 1 - fold * 0.95; // tinta jadi bekas lantai panggung, muncul lagi saat rata
+  const inkFade = Math.pow(1 - fold, 1.6) * (1 - pe(t, 25.6, 27.2) * 0.94); // hilang saat melipat + closing bersih
 
   // Beat 6 gate: lembaran generik masuk + dilipat pergi; gerbang membuka
   const sheetIn = pe(t, sGate + 0.15, sGate + 1.1);
-  const sheetAway = pe(t, 23.5, 24.4);
+  const sheetAway = pe(t, 23.35, 24.3);
   const sheetX = lerp(2320, 1680, sheetIn) + sheetAway * 560;
   const sheetY = lerp(320, 390, sheetIn) + sheetAway * 300;
   const gateRise = pe(t, 21.7, 23.0) * (1 - pe(t, 25.8, 27.2));

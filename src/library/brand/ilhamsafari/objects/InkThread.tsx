@@ -23,7 +23,6 @@ export const InkThread: React.FC<{
   fade?: number;
 }> = ({progress = 1, write = 1, fade = 1}) => {
   const threadLen = 1150;
-  const waveAmp = 26;
   const bars = Array.from({length: 26}, (_, i) => {
     const h = 18 + Math.abs(Math.sin(i * 1.7)) * 104 * (0.35 + progress * 0.65);
     return {x: 470 + i * 17, h};
