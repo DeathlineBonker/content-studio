@@ -36,3 +36,9 @@ This repo is a local-first ICM + Remotion video studio with GitHub Actions.
 ## Scope
 - GitHub + CI are in scope (public repo, MIT). Cloud render services and
   publish/upload of videos are NOT.
+
+## Agent protocol and clickable reporting — James, 2026-12-24
+- Read and obey root `AGENT-PROTOCOL.md` before substantive work. It is the agent-agnostic enforcement document for this repository.
+- Generate detailed contract planning documents one stage at a time before starting that stage. Do not generate all stage contracts upfront.
+- Every GitHub file, folder, commit, PR, workflow run, or artifact reported to James must include a clickable URL, not only a path or SHA.
+- Generic library components are mechanics only; final content must use the on-brand Ilham Safari design system.
