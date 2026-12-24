@@ -42,7 +42,7 @@ export const BrassGate: React.FC<{open?: number; lamp?: number}> = ({
       <path d="M-20 -250 L360 -190 L360 -70 L-20 -40 Z" fill="url(#gate-light)" opacity={0.7} />
 
       {/* daun gerbang kiri (berayun membuka ke dalam) */}
-      <g transform={`translate(-118 0) scale(${1 - open * 0.72} 1)`}>
+      <g transform={`translate(-118 0) scale(${1 - open * 0.9} 1)`}>
         <rect x={0} y={-318} width={118} height={312} fill="#2B2A24" opacity={0.16} />
         {[-96, -64, -32].map((x) => (
           <rect key={x} x={118 + x - 7} y={-306} width={13} height={300} rx={6} fill="url(#gate-brass)" />
@@ -53,7 +53,7 @@ export const BrassGate: React.FC<{open?: number; lamp?: number}> = ({
         <circle cx={104} cy={-160} r={13} fill="none" stroke="#8A6A3C" strokeWidth={7} />
       </g>
       {/* daun gerbang kanan */}
-      <g transform={`translate(118 0) scale(${1 - open * 0.72} 1)`}>
+      <g transform={`translate(118 0) scale(${1 - open * 0.9} 1)`}>
         <rect x={-118} y={-318} width={118} height={312} fill="#2B2A24" opacity={0.16} />
         {[32, 64, 96].map((x) => (
           <rect key={x} x={-118 + x - 7} y={-306} width={13} height={300} rx={6} fill="url(#gate-brass)" />

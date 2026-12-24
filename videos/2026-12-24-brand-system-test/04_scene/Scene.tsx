@@ -64,11 +64,11 @@ const sectionMachine = (t: number) => ({
 
 const sectionChain = (t: number) => ({
   inkUp: pe(t, 13.1, 14.3),
-  inkWrite: pe(t, 13.7, 17.3),
+  inkWrite: pe(t, 13.5, 16.8),
 });
 
 const sectionChainScene = (t: number) => ({
-  foldIn: pe(t, 17.8, 19.6),
+  foldIn: pe(t, 17.8, 21.0),
   stageGlow: pe(t, 18.8, 20.2),
 });
 
@@ -76,7 +76,7 @@ const sectionGate = (t: number) => ({
   templateIn: pe(t, 22.35, 23.3),
   templateAway: pe(t, 23.6, 24.5),
   gateLamp: pe(t, 23.45, 24.05),
-  gateOpen: pe(t, 24.2, 25.0),
+  gateOpen: pe(t, 23.9, 24.7),
 });
 
 const sectionClosing = (t: number) => ({
@@ -89,20 +89,20 @@ const sectionClosing = (t: number) => ({
 /* Kamera kontinu: macro → follow garis → cutaway → naik tinta → orbit
    panggung → hold gerbang → pull-back. [t, scale, focusX, focusY, rot] */
 const CAMERA = [
-  [0, 1.45, 540, 490, -0.8],
-  [2, 1.32, 660, 530, 0],
-  [4, 1.18, 840, 560, 0],
-  [8.44, 1.1, 960, 580, 0.4],
-  [10.6, 1.3, 920, 675, 0],
-  [13, 1.16, 920, 600, 0],
-  [15.2, 1.24, 900, 545, -0.6],
-  [17.54, 1.14, 970, 540, 0],
-  [19.6, 1.3, 1010, 515, -2.4],
-  [22.2, 1.24, 1070, 525, 1.8],
-  [23.6, 1.3, 1160, 535, 0.6],
-  [25.24, 1.12, 1040, 535, 0],
-  [27.2, 0.99, 960, 540, 0],
-  [29.28, 0.94, 960, 550, 0],
+  [0, 1.68, 500, 480, -0.8],
+  [2, 1.48, 620, 520, 0],
+  [4, 1.24, 820, 560, 0],
+  [8.44, 1.12, 960, 580, 0.4],
+  [10.6, 1.42, 900, 690, 0],
+  [13, 1.2, 920, 600, 0],
+  [15.2, 1.3, 900, 545, -0.6],
+  [17.54, 1.16, 970, 540, 0],
+  [19.6, 1.38, 1010, 515, -2.6],
+  [22.2, 1.28, 1080, 525, 1.8],
+  [23.6, 1.36, 1150, 535, 0.6],
+  [25.24, 1.14, 1040, 535, 0],
+  [27.2, 0.96, 960, 540, 0],
+  [29.28, 0.9, 960, 550, 0],
 ];
 
 /* Tangan yang sama sepanjang video. [t, x, y, rot, curl, opacity] */
@@ -125,6 +125,7 @@ const HAND = [
   [24.4, 1760, 500, 14, 0.65, 1],
   [25.3, 1560, 210, 4, 0.35, 1],
   [26.6, 1300, 170, 0, 0.3, 1],
+  [27.4, 1620, -90, 8, 0.26, 0],
   [28.2, 1520, 60, 6, 0.26, 1],
   [29.28, 1700, -180, 10, 0.24, 0],
 ];
@@ -230,7 +231,7 @@ export const BrandSystemTestScene: React.FC = () => {
             pathLength={100}
             strokeDasharray={100}
             strokeDashoffset={100 * (1 - system.lineDraw)}
-            opacity={(0.28 + system.railGlow * 0.4 - closing.lineFade * 0.45) * (1 - pe(t, 13, 14) * 0.6)}
+            opacity={(0.28 + system.railGlow * 0.4 - closing.lineFade * 0.45) * (1 - pe(t, 13, 14) * 0.85)}
           />
           <path
             d="M420 660 C 700 600, 900 640, 1150 575 S 1480 520, 1620 545"
@@ -262,14 +263,14 @@ export const BrandSystemTestScene: React.FC = () => {
 
           {/* lengan mesin di bawah meja, mengikuti garis, tidak mendahului */}
           <g
-            transform={`translate(${machine.armX} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 12.6, 13.6) * 125 + closing.foldBack * 150}) scale(0.8)`}
-            opacity={pe(t, 8.44, 9.1) * (1 - pe(t, 12.6, 13.4)) * Math.max(0, 1 - closing.foldBack * 1.7)}
+            transform={`translate(${lerp(machine.armX, 720, pe(t, 12.6, 13.8))} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 12.6, 13.8) * 105 + closing.foldBack * 60}) scale(${lerp(0.8, 0.5, pe(t, 12.6, 13.8))})`}
+            opacity={pe(t, 8.44, 8.7)}
           >
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
 
           {/* gerbang kuningan di mulut panggung */}
-          <g transform="translate(1512 748) scale(1.02)" opacity={pe(t, 19.8, 21.2) * Math.max(0, 1 - closing.foldBack * 1.7)}>
+          <g transform={`translate(1445 ${748 + (1 - pe(t, 19.8, 21.4)) * 400 + closing.foldBack * 260}) scale(1.02)`}>
             <BrassGate open={gate.gateOpen} lamp={gate.gateLamp} />
           </g>
 
