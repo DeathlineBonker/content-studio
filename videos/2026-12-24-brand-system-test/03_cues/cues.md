@@ -2,16 +2,16 @@
 music: none — voice only, belum ada music berlisensi di repo
 
 ## opening "Warm paper calm" [sfx: paper slide]
-Di meja kertas arsip yang sama sepanjang video, file nyata `tokens/colors.ts` terbuka di plat linen; spot sage menyapu baris paper `#FBF9F5` pada kata "paper" sementara OrchestratorCharacter meletakkan monogram IS di margin.
-## system "This is how we" [sfx: soft tap]
-Kamera mundur di meja yang sama memperlihatkan tree folder nyata `videos/2026-12-24-brand-system-test/`; pointer OrchestratorCharacter menunjuk `01_voice` lalu bergerak ke arah stage berikutnya pada kata "human direction first".
-## system.check "AI execution second" [sfx: mechanical click]
-Di meja yang sama, `content.json` asli terbuka dan typing menyorot field `personCheck` satu per satu; ReviewerCharacter menahan pointer di tiap field pada kata "every stage checked" sebelum pointer boleh lanjut.
-## chain "Voice becomes transcript" [sfx: tick]
-File nyata `01_voice/voice.mp3` tampil dengan waveform dari audio actual; baris asli `02_transcript/transcript.md` ter-typing di bawahnya mengikuti kata, lalu spot berhenti pada baris "Transcript becomes cues".
-## chain.scene "Cues become a scene"
-Heading asli `03_cues/cues.md` tampil apa adanya di plat kertas; pointer BuilderCharacter menunjuk folder nyata `04_scene` di tree yang sama, yang tetap tertutup selama cue ini dibaca.
+Kamera macro menyusuri meja kertas hangat yang sama sepanjang video; tangan manusia meletakkan plat IS emboss di margin, lalu tepi kertas terangkat seperti panel dan cahaya mesin gelap di bawah meja menyala pelan pada kata "Machine underneath".
+## system "This is how we" [sfx: pencil line]
+Kamera mengikuti tangan yang sama menggambar satu garis arah sage melintasi kertas meja; garis itu menjadi rel cahaya yang membelah permukaan kertas dan menunjuk ke ruang mesin di bawahnya pada kata "human direction first".
+## system.machine "AI execution second" [sfx: mechanical click]
+Di cutaway meja yang sama, lengan mesin bangun dan membangun mengikuti garis sage tanpa mendahuluinya; tangan manusia menahan tiap takik gerbang kecil di sepanjang garis sampai lampu sage menyala, baru mesin boleh lewat, pada kata "every stage checked".
+## chain "Voice becomes transcript" [sfx: ink scratch]
+Gelombang suara keluar dari mesin bawah meja sebagai benang tinta soot yang naik ke permukaan kertas yang sama dan menulis baris-baris transcript mengikuti kata, lalu tinta berhenti dan menandai lipatan pertama pada kata "Transcript becomes cues".
+## chain.scene "Cues become a scene" [sfx: fold]
+Kertas bertinta yang sama melipat dirinya menjadi panggung mini berlapis di atas meja; objek kertas dan cahaya mesin hidup di dalam panggung sementara tangan manusia memeriksa tiap lapisan dan kamera berputar pelan mengelilinginya.
 ## gate "do we render" [sfx: gate latch]
-File nyata `.github/workflows/render-video.yml` terbuka pada baris gate Stage 04 pass; pointer berhenti di baris itu dan tidak menekan apa pun, karena render memang belum boleh jalan.
+Lembaran template generik mengkilap meluncur masuk dari tepi meja dan dilipat pergi oleh tangan yang sama; gerbang kuningan kecil di mulut panggung tetap tertutup sampai lampu pemeriksaan sage menyala, lalu terbuka dan cahaya frame pertama mengalir keluar.
 ## closing "A system with taste memory" [sfx: soft stamp]
-Tabel pipeline asli `CONTEXT.md` terhampar di meja kertas yang sama; spot sage menyapu baris stage satu per satu pada kata "memory, and gates" lalu monogram IS menutup di margin.
+Kamera pull-back di meja yang sama saat panggung mini melipat rapi kembali menjadi plat IS di atas kertas hangat; garis sage memudar menjadi hairline, mesin di bawah meja berdenyut tenang, dan tangan manusia meninggalkan frame.

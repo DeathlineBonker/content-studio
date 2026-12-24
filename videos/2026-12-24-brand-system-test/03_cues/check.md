@@ -1,7 +1,7 @@
 # Stage 03 check
 
-- Source: cues.md ditulis ulang dari brief Stage 01 + `_shared/desk.md` + `_shared/kit.md`
-- Generated: cues.json via `node scripts/studio.mjs cues 2026-12-24-brand-system-test` — jangan edit manual
+- Source: cues.md creative revision — satu meja kertas hidup, bukan tur file
+- Generated: cues.json via parser existing `scripts/cues.mjs` — jangan edit manual
 - Input: Stage02 transcript passed, koreksi AI/cues
-- Person check: pending — James membaca brief + cues.md, pass/revise eksplisit
+- Person check: pending — James membaca cues.md, pass/revise eksplisit
 - Stage04 blocked; Stage05 forbidden

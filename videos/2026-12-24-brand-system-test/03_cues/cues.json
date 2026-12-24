@@ -5,38 +5,39 @@
     "start": 0,
     "end": 4,
     "sfx": "paper slide",
-    "visual": "Di meja kertas arsip yang sama sepanjang video, file nyata `tokens/colors.ts` terbuka di plat linen; spot sage menyapu baris paper `#FBF9F5` pada kata \"paper\" sementara OrchestratorCharacter meletakkan monogram IS di margin."
+    "visual": "Kamera macro menyusuri meja kertas hangat yang sama sepanjang video; tangan manusia meletakkan plat IS emboss di margin, lalu tepi kertas terangkat seperti panel dan cahaya mesin gelap di bawah meja menyala pelan pada kata \"Machine underneath\"."
   },
   {
     "id": "system",
     "quote": "This is how we",
     "start": 4,
     "end": 8.44,
-    "sfx": "soft tap",
-    "visual": "Kamera mundur di meja yang sama memperlihatkan tree folder nyata `videos/2026-12-24-brand-system-test/`; pointer OrchestratorCharacter menunjuk `01_voice` lalu bergerak ke arah stage berikutnya pada kata \"human direction first\"."
+    "sfx": "pencil line",
+    "visual": "Kamera mengikuti tangan yang sama menggambar satu garis arah sage melintasi kertas meja; garis itu menjadi rel cahaya yang membelah permukaan kertas dan menunjuk ke ruang mesin di bawahnya pada kata \"human direction first\"."
   },
   {
-    "id": "system.check",
+    "id": "system.machine",
     "quote": "AI execution second",
     "start": 8.44,
     "end": 13,
     "sfx": "mechanical click",
-    "visual": "Di meja yang sama, `content.json` asli terbuka dan typing menyorot field `personCheck` satu per satu; ReviewerCharacter menahan pointer di tiap field pada kata \"every stage checked\" sebelum pointer boleh lanjut."
+    "visual": "Di cutaway meja yang sama, lengan mesin bangun dan membangun mengikuti garis sage tanpa mendahuluinya; tangan manusia menahan tiap takik gerbang kecil di sepanjang garis sampai lampu sage menyala, baru mesin boleh lewat, pada kata \"every stage checked\"."
   },
   {
     "id": "chain",
     "quote": "Voice becomes transcript",
     "start": 13,
     "end": 17.54,
-    "sfx": "tick",
-    "visual": "File nyata `01_voice/voice.mp3` tampil dengan waveform dari audio actual; baris asli `02_transcript/transcript.md` ter-typing di bawahnya mengikuti kata, lalu spot berhenti pada baris \"Transcript becomes cues\"."
+    "sfx": "ink scratch",
+    "visual": "Gelombang suara keluar dari mesin bawah meja sebagai benang tinta soot yang naik ke permukaan kertas yang sama dan menulis baris-baris transcript mengikuti kata, lalu tinta berhenti dan menandai lipatan pertama pada kata \"Transcript becomes cues\"."
   },
   {
     "id": "chain.scene",
     "quote": "Cues become a scene",
     "start": 17.54,
     "end": 22.2,
-    "visual": "Heading asli `03_cues/cues.md` tampil apa adanya di plat kertas; pointer BuilderCharacter menunjuk folder nyata `04_scene` di tree yang sama, yang tetap tertutup selama cue ini dibaca."
+    "sfx": "fold",
+    "visual": "Kertas bertinta yang sama melipat dirinya menjadi panggung mini berlapis di atas meja; objek kertas dan cahaya mesin hidup di dalam panggung sementara tangan manusia memeriksa tiap lapisan dan kamera berputar pelan mengelilinginya."
   },
   {
     "id": "gate",
@@ -44,7 +45,7 @@
     "start": 22.2,
     "end": 25.24,
     "sfx": "gate latch",
-    "visual": "File nyata `.github/workflows/render-video.yml` terbuka pada baris gate Stage 04 pass; pointer berhenti di baris itu dan tidak menekan apa pun, karena render memang belum boleh jalan."
+    "visual": "Lembaran template generik mengkilap meluncur masuk dari tepi meja dan dilipat pergi oleh tangan yang sama; gerbang kuningan kecil di mulut panggung tetap tertutup sampai lampu pemeriksaan sage menyala, lalu terbuka dan cahaya frame pertama mengalir keluar."
   },
   {
     "id": "closing",
@@ -52,6 +53,6 @@
     "start": 25.24,
     "end": 29.28,
     "sfx": "soft stamp",
-    "visual": "Tabel pipeline asli `CONTEXT.md` terhampar di meja kertas yang sama; spot sage menyapu baris stage satu per satu pada kata \"memory, and gates\" lalu monogram IS menutup di margin."
+    "visual": "Kamera pull-back di meja yang sama saat panggung mini melipat rapi kembali menjadi plat IS di atas kertas hangat; garis sage memudar menjadi hairline, mesin di bawah meja berdenyut tenang, dan tangan manusia meninggalkan frame."
   }
 ]
