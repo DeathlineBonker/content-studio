@@ -1,0 +1,19 @@
+{
+  "slug": "2026-12-24-brand-system-test",
+  "title": "Warm Paper Calm, Machine Underneath",
+  "type": "voice-motion",
+  "language": "en",
+  "aspectRatios": ["16:9"],
+  "currentStage": "00_source",
+  "stages": {
+    "00_source": {"state": "waiting-person-check", "personCheck": "pending"},
+    "01_voice": {"state": "blocked", "personCheck": "pending"},
+    "02_transcript": {"state": "blocked", "personCheck": "pending"},
+    "03_cues": {"state": "blocked", "personCheck": "pending"},
+    "04_scene": {"state": "blocked", "personCheck": "pending"},
+    "05_render": {"state": "blocked", "personCheck": "pending"}
+  },
+  "sourceMedia": [],
+  "brandStyle": "ilhamsafari",
+  "publishState": "not-published"
+}
