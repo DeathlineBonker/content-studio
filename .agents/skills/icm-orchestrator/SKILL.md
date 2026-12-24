@@ -1,14 +1,12 @@
 ---
 name: icm-orchestrator
-description: Route ICM video work to exactly one stage skill and enforce gates. Use before any content-engine stage work.
+description: Route ICM stages, enforce gates. Use for ICM content production.
 ---
-
 # icm-orchestrator
-
-Read content.json + check.md. Identify current stage/person-check. Load only that stage skill. Never skip/reorder. Execute only approved contract. Stop at person check.
-
+Read content.json+check.md; identify stage/person-check; load stage skill; audit before repair; self-QC evidence before James; stop gate.
+## Anti-patterns
+PPT static layout, headline=caption, stale state, CI-as-quality, generic SaaS identity, skipping person check.
+## Evidence
+check.md with inputs, outputs, QC table, commit/run URLs, person-check record.
 ## Provenance
-- Format: Agent Skills specification (adopted).
-- Stage/gate: ICM Jake Van Clief structure + James hard rules (adapted).
-- Remotion mechanics: official remotion-dev/skills (adopted reference, do not rewrite).
-- Custom only: person-check gate, language fields, Ilham Safari brand, GitHub Actions compute/commit-back, MCP operator.
+Format Agent Skills spec; stage/gate ICM Jake+James; Remotion mechanics official remotion-dev/skills in .agents/skills/remotion-best-practices (load before composition code); brand Ilham Safari Bible/Design; custom gates James. License: repo MIT for code, Remotion engine license applies, brand assets not MIT.

@@ -1,14 +1,12 @@
 ---
 name: icm-04-scene
-description: Build ICM Stage 04 continuous animated brand scene. Use after Stage 03 pass.
+description: Stage04 continuous brand scene. Use for ICM content production.
 ---
-
 # icm-04-scene
-
-Use official Remotion skills + brand components. Output scene code in repo, contact sheet, caption-sync QC, 04_scene/check.md. Continuous motion, not storyboard cards. Stop person check; render forbidden.
-
+Input passed cues/captions/words. Map every panel to brand component/object/camera/motion/still in check.md. Import brand library, no hardcoded PPT layout, headline never repeats caption, object/state changes per panel, labeled contact sheet, still-vs-cue self-audit. Stop person check; render forbidden.
+## Anti-patterns
+PPT static layout, headline=caption, stale state, CI-as-quality, generic SaaS identity, skipping person check.
+## Evidence
+check.md with inputs, outputs, QC table, commit/run URLs, person-check record.
 ## Provenance
-- Format: Agent Skills specification (adopted).
-- Stage/gate: ICM Jake Van Clief structure + James hard rules (adapted).
-- Remotion mechanics: official remotion-dev/skills (adopted reference, do not rewrite).
-- Custom only: person-check gate, language fields, Ilham Safari brand, GitHub Actions compute/commit-back, MCP operator.
+Format Agent Skills spec; stage/gate ICM Jake+James; Remotion mechanics official remotion-dev/skills in .agents/skills/remotion-best-practices (load before composition code); brand Ilham Safari Bible/Design; custom gates James. License: repo MIT for code, Remotion engine license applies, brand assets not MIT.

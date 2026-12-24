@@ -1,14 +1,12 @@
 ---
 name: icm-00-source
-description: Create ICM Stage 00 brief/script source. Use for brief, angle, script draft.
+description: Stage00 brief. Use for ICM content production.
 ---
-
 # icm-00-source
-
-Input: topic/audience/claims. Output: 00_source/brief.md, check.md. Script language = content language; operator notes Indonesian. No voice yet. Stop person check.
-
+Input angle/audience/claims/rights. Output brief.md/check.md. QC claim source, no invented price/testimonial. Person check.
+## Anti-patterns
+PPT static layout, headline=caption, stale state, CI-as-quality, generic SaaS identity, skipping person check.
+## Evidence
+check.md with inputs, outputs, QC table, commit/run URLs, person-check record.
 ## Provenance
-- Format: Agent Skills specification (adopted).
-- Stage/gate: ICM Jake Van Clief structure + James hard rules (adapted).
-- Remotion mechanics: official remotion-dev/skills (adopted reference, do not rewrite).
-- Custom only: person-check gate, language fields, Ilham Safari brand, GitHub Actions compute/commit-back, MCP operator.
+Format Agent Skills spec; stage/gate ICM Jake+James; Remotion mechanics official remotion-dev/skills in .agents/skills/remotion-best-practices (load before composition code); brand Ilham Safari Bible/Design; custom gates James. License: repo MIT for code, Remotion engine license applies, brand assets not MIT.

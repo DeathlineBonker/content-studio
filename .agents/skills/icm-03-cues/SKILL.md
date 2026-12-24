@@ -1,14 +1,12 @@
 ---
 name: icm-03-cues
-description: Build detailed ICM Stage 03 storyboard cues from exact transcript. Use after Stage 02 pass.
+description: Stage03 cues storyboard. Use for ICM content production.
 ---
-
 # icm-03-cues
-
-Output 03_cues/cues.md, cues.json, check.md. Panel per phrase: id,start,end,quote exact,shot,visual object,action/state change,motion,transition,caption exact,SFX,brand/component,QC. Visual proves idea; caption is not headline. Operator Indonesian, quote/caption content language, JSON keys English. Stop person check; Stage 04 forbidden.
-
+Input passed transcript. Each panel: id,start,end,quote anchor,visual object,component,camera,subbeat,state,motion,caption,sfx,transition,qc specific. Caption != headline. Person check.
+## Anti-patterns
+PPT static layout, headline=caption, stale state, CI-as-quality, generic SaaS identity, skipping person check.
+## Evidence
+check.md with inputs, outputs, QC table, commit/run URLs, person-check record.
 ## Provenance
-- Format: Agent Skills specification (adopted).
-- Stage/gate: ICM Jake Van Clief structure + James hard rules (adapted).
-- Remotion mechanics: official remotion-dev/skills (adopted reference, do not rewrite).
-- Custom only: person-check gate, language fields, Ilham Safari brand, GitHub Actions compute/commit-back, MCP operator.
+Format Agent Skills spec; stage/gate ICM Jake+James; Remotion mechanics official remotion-dev/skills in .agents/skills/remotion-best-practices (load before composition code); brand Ilham Safari Bible/Design; custom gates James. License: repo MIT for code, Remotion engine license applies, brand assets not MIT.

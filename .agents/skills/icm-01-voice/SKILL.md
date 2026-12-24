@@ -1,14 +1,12 @@
 ---
 name: icm-01-voice
-description: Create ICM Stage 01 voice actual via GitHub Actions. Use after Stage 00 pass.
+description: Stage01 voice actual. Use for ICM content production.
 ---
-
 # icm-01-voice
-
-Input script/performance text. Output 01_voice/script.md, performance.txt/json, voice.mp3, voice.md, check.md via voice workflow commit-back. Voice actual is timeline. Stop person check.
-
+Input passed script+performance. GitHub voice workflow or human take. Output voice file/hash/duration/check. QC listen, rights. Person check.
+## Anti-patterns
+PPT static layout, headline=caption, stale state, CI-as-quality, generic SaaS identity, skipping person check.
+## Evidence
+check.md with inputs, outputs, QC table, commit/run URLs, person-check record.
 ## Provenance
-- Format: Agent Skills specification (adopted).
-- Stage/gate: ICM Jake Van Clief structure + James hard rules (adapted).
-- Remotion mechanics: official remotion-dev/skills (adopted reference, do not rewrite).
-- Custom only: person-check gate, language fields, Ilham Safari brand, GitHub Actions compute/commit-back, MCP operator.
+Format Agent Skills spec; stage/gate ICM Jake+James; Remotion mechanics official remotion-dev/skills in .agents/skills/remotion-best-practices (load before composition code); brand Ilham Safari Bible/Design; custom gates James. License: repo MIT for code, Remotion engine license applies, brand assets not MIT.

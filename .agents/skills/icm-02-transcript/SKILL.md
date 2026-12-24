@@ -1,14 +1,12 @@
 ---
 name: icm-02-transcript
-description: Transcribe ICM Stage 02 from actual voice via GitHub Actions faster-whisper. Use after Stage 01 pass.
+description: Stage02 transcript. Use for ICM content production.
 ---
-
 # icm-02-transcript
-
-Output 02_transcript/transcript.md, captions.json, words.json, check.md. Transcript=spoken proof, captions=viewer text, words=word timing. Never copy script as transcript. Stop person check.
-
+Input passed voice. GitHub faster-whisper. Output transcript/captions/words/check. Apply corrections to all machine files. QC names/timing/chunk <=42 chars. Person check.
+## Anti-patterns
+PPT static layout, headline=caption, stale state, CI-as-quality, generic SaaS identity, skipping person check.
+## Evidence
+check.md with inputs, outputs, QC table, commit/run URLs, person-check record.
 ## Provenance
-- Format: Agent Skills specification (adopted).
-- Stage/gate: ICM Jake Van Clief structure + James hard rules (adapted).
-- Remotion mechanics: official remotion-dev/skills (adopted reference, do not rewrite).
-- Custom only: person-check gate, language fields, Ilham Safari brand, GitHub Actions compute/commit-back, MCP operator.
+Format Agent Skills spec; stage/gate ICM Jake+James; Remotion mechanics official remotion-dev/skills in .agents/skills/remotion-best-practices (load before composition code); brand Ilham Safari Bible/Design; custom gates James. License: repo MIT for code, Remotion engine license applies, brand assets not MIT.
