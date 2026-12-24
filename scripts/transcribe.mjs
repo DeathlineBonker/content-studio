@@ -20,7 +20,7 @@ if (!inputPath) {
   throw new Error(`Voice file not found. Expected one of: ${candidates.join(', ')}`);
 }
 
-const outputDir = path.join(process.cwd(), 'out', 'transcript', slug);
+const outputDir = path.join(process.cwd(), 'videos', slug, '02_transcript');
 fs.mkdirSync(outputDir, {recursive: true});
 const wavPath = path.join(outputDir, 'voice-16khz.wav');
 execFileSync('ffmpeg', [

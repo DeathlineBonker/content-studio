@@ -54,6 +54,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: transcript-${{ inputs.slug }}
-          path: out/transcript/${{ inputs.slug }}/
+          path: videos/${{ inputs.slug }}/02_transcript/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Commit transcript to stage folder
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "videos/${{ inputs.slug }}/02_transcript"
+          git diff --cached --quiet || git commit -m "stage 02: transcript ${{ inputs.slug }}"
+          git push
