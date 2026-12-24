@@ -88,7 +88,7 @@ export const HumanHand: React.FC<{curl?: number; pencil?: boolean}> = ({
 
     {/* telapak / punggung tangan */}
     <path
-      d="M-104 -20 Q-116 52 -66 92 Q-8 134 76 120 Q152 106 180 38 Q194 -22 158 -76 Q116 -128 30 -130 Q-78 -128 -104 -20 Z"
+      d="M-104 -20 Q-116 52 -66 92 Q-8 134 76 120 Q152 106 180 38 Q194 -22 158 -76 Q112 -112 28 -114 Q-80 -112 -104 -20 Z"
       fill="url(#hand-palm)"
     />
     {/* shading sisi + buku jari */}

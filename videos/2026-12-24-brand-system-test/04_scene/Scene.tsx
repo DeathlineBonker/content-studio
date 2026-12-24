@@ -89,7 +89,7 @@ const sectionClosing = (t: number) => ({
 /* Kamera kontinu: macro → follow garis → cutaway → naik tinta → orbit
    panggung → hold gerbang → pull-back. [t, scale, focusX, focusY, rot] */
 const CAMERA = [
-  [0, 1.48, 450, 430, -0.6],
+  [0, 1.56, 425, 455, -0.6],
   [2, 1.3, 640, 480, 0],
   [4, 1.18, 830, 545, 0],
   [8.44, 1.07, 1010, 560, 0.4],
@@ -178,7 +178,7 @@ export const BrandSystemTestScene: React.FC = () => {
   const closing = sectionClosing(t);
 
   const fold = chainScene.foldIn * (1 - closing.foldBack);
-  const inkFade = 1 - chainScene.foldIn * 0.94;
+  const inkFade = (1 - chainScene.foldIn * 0.94) * (1 - closing.foldBack * 0.92);
   const machinePulse = 0.92 + Math.sin(t * 2.1) * 0.08;
   const machineGlow = opening.machineGlow * machinePulse;
 
@@ -189,7 +189,7 @@ export const BrandSystemTestScene: React.FC = () => {
   /* Plat IS satu-satunya: margin opening → meluncur jadi plat closing. */
   const plateX = lerp(285, 960, closing.plateGlide);
   const plateY = lerp(335, 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
-  const plateScale = lerp(1.08, 1.62, closing.plateGlide);
+  const plateScale = lerp(1.16, 1.62, closing.plateGlide);
   const platePress = Math.max(opening.platePress, pe(t, 27.9, 28.4));
 
   const caption = CAPTIONS.find((c) => t * 1000 >= c.startMs && t * 1000 < c.endMs);
@@ -202,6 +202,14 @@ export const BrandSystemTestScene: React.FC = () => {
       <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
         <g transform={`translate(960 540) scale(${camScale}) rotate(${camRot}) translate(${-camX} ${-camY})`}>
           <LivingDesk panelOpen={opening.panelOpen} machineGlow={machineGlow} />
+
+          {/* panggung mini lipat dari kertas bertinta yang sama */}
+          <g transform="translate(1010 738)">
+            <FoldStage fold={fold} glow={chainScene.stageGlow} />
+          </g>
+
+          {/* benang tinta + transcript di atas lembar yang akan melipat */}
+          <InkThread progress={chain.inkUp} write={chain.inkWrite} fade={Math.max(0, inkFade)} />
 
           {/* garis arah sage → rel cahaya */}
           <path
@@ -247,14 +255,6 @@ export const BrandSystemTestScene: React.FC = () => {
           <g transform={`translate(${machine.armX} 1006) scale(0.8)`} opacity={opening.panelOpen}>
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
-
-          {/* panggung mini lipat dari kertas bertinta yang sama */}
-          <g transform="translate(1010 738)">
-            <FoldStage fold={fold} glow={chainScene.stageGlow} />
-          </g>
-
-          {/* benang tinta + transcript di atas lembar yang akan melipat */}
-          <InkThread progress={chain.inkUp} write={chain.inkWrite} fade={Math.max(0, inkFade)} />
 
           {/* gerbang kuningan di mulut panggung */}
           <g transform="translate(1512 748) scale(0.92)" opacity={pe(t, 19.8, 21.2)}>
