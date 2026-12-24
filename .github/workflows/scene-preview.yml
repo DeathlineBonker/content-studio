@@ -2,9 +2,18 @@
 name: Scene Preview
 "on":
   workflow_dispatch:
-    inputs: {slug: {required: true, type: string}, composition: {required: true, type: string}}
-permissions: {contents: write}
-concurrency: {group: scene-preview-${{ inputs.slug }}, cancel-in-progress: false}
+    inputs:
+      slug:
+        required: true
+        type: string
+      composition:
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: scene-preview-${{ inputs.slug }}
+  cancel-in-progress: false
 jobs:
   preview:
     runs-on: ubuntu-latest
@@ -12,7 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 24, cache: npm}
+        with:
+          node-version: 24
+          cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Guard slug and validate
         run: |
