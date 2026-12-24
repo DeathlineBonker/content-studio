@@ -46,7 +46,7 @@ const cue = (id: string): Cue => CUES.find((c) => c.id === id) ?? CUES[0];
 const sectionOpening = (t: number) => ({
   plateIn: pe(t, 0.25, 1.5),
   platePress: pe(t, 1.2, 1.9),
-  panelOpen: pe(t, 2.0, 3.7),
+  panelOpen: pe(t, 1.6, 3.4),
   machineGlow: pe(t, 2.2, 4.0),
 });
 
@@ -74,9 +74,9 @@ const sectionChainScene = (t: number) => ({
 
 const sectionGate = (t: number) => ({
   templateIn: pe(t, 22.35, 23.3),
-  templateAway: pe(t, 23.5, 24.7),
-  gateLamp: pe(t, 23.7, 24.35),
-  gateOpen: pe(t, 24.3, 25.15),
+  templateAway: pe(t, 23.15, 24.15),
+  gateLamp: pe(t, 23.45, 24.05),
+  gateOpen: pe(t, 24.0, 24.9),
 });
 
 const sectionClosing = (t: number) => ({
@@ -89,43 +89,44 @@ const sectionClosing = (t: number) => ({
 /* Kamera kontinu: macro → follow garis → cutaway → naik tinta → orbit
    panggung → hold gerbang → pull-back. [t, scale, focusX, focusY, rot] */
 const CAMERA = [
-  [0, 1.18, 660, 545, -0.4],
-  [2, 1.12, 760, 550, 0],
-  [4, 1.08, 900, 560, 0],
-  [8.44, 1.06, 960, 575, 0.2],
-  [10.6, 1.12, 960, 640, 0],
-  [13, 1.09, 940, 590, 0],
-  [15.2, 1.1, 950, 555, -0.3],
+  [0, 1.3, 580, 510, -0.6],
+  [2, 1.2, 700, 540, 0],
+  [4, 1.1, 860, 560, 0],
+  [8.44, 1.05, 980, 575, 0.3],
+  [10.6, 1.16, 950, 660, 0],
+  [13, 1.1, 930, 590, 0],
+  [15.2, 1.14, 920, 545, -0.5],
   [17.54, 1.08, 985, 540, 0],
-  [19.6, 1.12, 1010, 525, -0.8],
-  [22.2, 1.1, 1060, 530, 0.6],
-  [23.6, 1.12, 1120, 540, 0.3],
-  [25.24, 1.08, 1060, 535, 0],
-  [27.2, 1.0, 960, 540, 0],
-  [29.28, 0.97, 960, 550, 0],
+  [19.6, 1.15, 1010, 525, -1.8],
+  [22.2, 1.12, 1060, 530, 1.4],
+  [23.6, 1.14, 1130, 540, 0.5],
+  [25.24, 1.06, 1040, 535, 0],
+  [27.2, 0.98, 960, 540, 0],
+  [29.28, 0.94, 960, 550, 0],
 ];
 
 /* Tangan yang sama sepanjang video. [t, x, y, rot, curl, opacity] */
 const HAND = [
-  [0, 325, 235, -8, 0.42, 1],
-  [1.4, 310, 255, -6, 0.5, 1],
-  [2.2, 430, 195, -4, 0.3, 1],
-  [3.6, 540, 235, -2, 0.28, 1],
-  [4.4, 470, 545, -7, 0.38, 1],
-  [7.7, 1640, 440, -5, 0.38, 1],
-  [8.6, 820, 330, -3, 0.42, 1],
-  [9.8, 690, 380, -4, 0.52, 1],
-  [12.5, 1500, 330, -3, 0.52, 1],
-  [13.4, 1420, 260, -6, 0.2, 1],
-  [17.2, 1460, 320, -5, 0.18, 1],
-  [18.2, 700, 210, 2, 0.16, 1],
-  [21.6, 1320, 195, 5, 0.16, 1],
-  [22.6, 1680, 250, 8, 0.4, 1],
-  [24.4, 1830, 500, 14, 0.6, 1],
-  [25.3, 1560, 180, 4, 0.32, 1],
-  [26.6, 1280, 110, 0, 0.28, 1],
-  [28.7, 1720, -260, 10, 0.24, 0],
-  [29.28, 1720, -260, 10, 0.24, 0],
+  [0, 340, 300, -8, 0.45, 1],
+  [1.4, 320, 320, -6, 0.55, 1],
+  [2.2, 450, 260, -4, 0.3, 1],
+  [3.6, 540, 300, -2, 0.28, 1],
+  [4.4, 470, 545, -7, 0.42, 1],
+  [7.7, 1620, 445, -5, 0.42, 1],
+  [8.2, 1480, 90, -3, 0.3, 1],
+  [8.9, 720, 110, -3, 0.35, 1],
+  [9.8, 690, 380, -4, 0.55, 1],
+  [12.5, 1490, 335, -3, 0.55, 1],
+  [13.4, 1430, 270, -6, 0.22, 1],
+  [17.2, 1450, 320, -5, 0.2, 1],
+  [18.2, 720, 220, 2, 0.18, 1],
+  [21.6, 1310, 205, 5, 0.18, 1],
+  [22.6, 1660, 260, 8, 0.45, 1],
+  [24.4, 1840, 500, 14, 0.65, 1],
+  [25.3, 1560, 210, 4, 0.35, 1],
+  [26.6, 1300, 170, 0, 0.3, 1],
+  [28.2, 1520, 60, 6, 0.26, 1],
+  [29.28, 1700, -180, 10, 0.24, 0],
 ];
 
 const NOTCHES: [number, number][] = [
@@ -143,7 +144,7 @@ const GenericSheet: React.FC<{inn: number; away: number}> = ({inn, away}) => {
   const rot = lerp(9, -3, inn) + away * 38;
   const squash = 1 - away * 0.55;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${squash * 0.66} 0.66)`} opacity={inn * 0.96}>
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${squash * 0.52} 0.52)`} opacity={inn * 0.96}>
       <defs>
         <linearGradient id="generic-gloss" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#EFEEE9" />
@@ -187,9 +188,9 @@ export const BrandSystemTestScene: React.FC = () => {
   const pencil = t >= cue("system").start && t < cue("system.machine").start;
 
   /* Plat IS satu-satunya: margin opening → meluncur jadi plat closing. */
-  const plateToStage = pe(t, 21.4, 23.2);
+  const plateToStage = pe(t, 17.7, 19.2);
   const plateX = lerp(lerp(285, 1010, plateToStage), 960, closing.plateGlide);
-  const plateY = lerp(lerp(452, 655, plateToStage), 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
+  const plateY = lerp(lerp(452, 690, plateToStage), 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
   const plateScale = lerp(lerp(1.05, 0.62, plateToStage), 1.55, closing.plateGlide);
   const platePress = Math.max(opening.platePress, pe(t, 27.9, 28.4));
 
@@ -206,6 +207,11 @@ export const BrandSystemTestScene: React.FC = () => {
       <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
         <g transform={`translate(960 540) scale(${camScale}) rotate(${camRot}) translate(${-camX} ${-camY})`}>
           <LivingDesk panelOpen={opening.panelOpen} machineGlow={machineGlow} />
+
+          {/* plat IS yang sama, opening dan closing */}
+          <g transform={`translate(${plateX} ${plateY}) scale(${plateScale})`} opacity={opening.plateIn}>
+            <EmbossPlate size={196} press={platePress} />
+          </g>
 
           {/* panggung mini lipat dari kertas bertinta yang sama */}
           <g
@@ -261,7 +267,7 @@ export const BrandSystemTestScene: React.FC = () => {
           {/* lengan mesin di bawah meja, mengikuti garis, tidak mendahului */}
           <g
             transform={`translate(${machine.armX} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 13, 14.2) * 125 + closing.foldBack * 150}) scale(0.8)`}
-            opacity={pe(t, 8.44, 9.1) * (1 - pe(t, 13, 14.2) * 0.88) * Math.max(0, 1 - closing.foldBack * 1.7)}
+            opacity={pe(t, 8.44, 9.1) * (1 - pe(t, 13, 13.9)) * Math.max(0, 1 - closing.foldBack * 1.7)}
           >
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
@@ -273,14 +279,9 @@ export const BrandSystemTestScene: React.FC = () => {
 
           <GenericSheet inn={gate.templateIn} away={gate.templateAway} />
 
-          {/* plat IS yang sama, opening dan closing */}
-          <g transform={`translate(${plateX} ${plateY}) scale(${plateScale})`} opacity={opening.plateIn}>
-            <EmbossPlate size={196} press={platePress} />
-          </g>
-
           {/* tangan manusia yang sama, hidup lintas beat */}
-          <g transform={`translate(${handX} ${handY}) rotate(${handRot}) scale(0.64)`} opacity={handOpacity}>
-            <HumanHand curl={handCurl} pencil={pencil} />
+          <g transform={`translate(${handX} ${handY}) rotate(${handRot}) scale(0.6)`} opacity={handOpacity}>
+            <HumanHand curl={handCurl} pencil={pencil} pose={t < 4 ? 'hold' : t < 8.44 ? 'point' : t < 13 ? 'hold' : t < 17.54 ? 'open' : t < 22.2 ? 'open' : t < 25.24 ? 'push' : 'open'} />
           </g>
         </g>
       </svg>

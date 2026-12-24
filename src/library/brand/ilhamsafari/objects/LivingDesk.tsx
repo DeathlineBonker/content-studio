@@ -91,6 +91,16 @@ export const LivingDesk: React.FC<{
         <rect x={90} y={800} width={1740} height={220} fill="url(#desk-machineglow)" opacity={0.5} />
       </g>
 
+      {/* penutup depan meja: mesin tersembunyi sampai panel terangkat */}
+      <g transform={`translate(0 ${panelOpen * 205})`} opacity={1 - panelOpen * 0.25}>
+        <rect x={90} y={800} width={1740} height={220} fill="#EFE8DA" />
+        <rect x={90} y={800} width={1740} height={14} fill="#D8CCB2" />
+        {[0, 1, 2].map((i) => (
+          <line key={i} x1={160} y1={860 + i * 52} x2={1760} y2={860 + i * 52} stroke="#D8CCB2" strokeWidth={3} />
+        ))}
+        <rect x={880} y={828} width={160} height={16} rx={8} fill="#C9A35F" opacity={0.9} />
+      </g>
+
       {/* lembar-lembar kertas bertumpuk di bawah permukaan utama */}
       <g transform="rotate(-1.1 960 500)">
         <rect x={118} y={128} width={1700} height={700} fill="#E7DEC9" />

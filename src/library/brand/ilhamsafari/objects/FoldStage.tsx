@@ -46,7 +46,7 @@ export const FoldStage: React.FC<{fold?: number; glow?: number}> = ({
       <ellipse cx={4} cy={18} rx={380} ry={34} fill="#5E5138" opacity={0.5} />
 
       {/* lembar rata (keadaan sebelum melipat) */}
-      <g opacity={1 - f} transform="rotate(-1.1 0 -150)">
+      <g opacity={1 - f * 0.92} transform={`rotate(${-1.1 + f * 1.1} 0 -150) translate(0 ${f * 120}) scale(1 ${1 - f * 0.55})`}>
         <rect x={-392} y={-322} width={800} height={360} fill="#E7DEC9" opacity={0.7} />
         <rect x={-400} y={-330} width={800} height={360} fill="#F7F1E0" stroke="#CBB98F" strokeWidth={2} />
         {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -57,8 +57,7 @@ export const FoldStage: React.FC<{fold?: number; glow?: number}> = ({
         <path d="M400 -330 L400 -238 L308 -330 Z" fill="#E3D7BC" stroke="#C9B98F" strokeWidth={2} />
         <circle cx={252} cy={-96} r={34} fill="none" stroke="#C4A97E" strokeWidth={6} opacity={0.3} />
         <rect x={-372} y={-318} width={64} height={20} rx={4} fill="#C9A35F" opacity={0.85} transform="rotate(-4 -340 -308)" />
-        <text x={118} y={-118} fontFamily="Cormorant Garamond, Times New Roman, serif" fontSize={190} fill="#3F5244" opacity={0.09}>IS</text>
-        <circle cx={286} cy={-52} r={42} fill="none" stroke="#3F5244" strokeWidth={5} opacity={0.35} />
+        <line x1={-400} y1={-165} x2={400} y2={-165} stroke="#B7A888" strokeWidth={3} strokeDasharray="14 10" opacity={0.7} /><line x1={0} y1={-330} x2={0} y2={30} stroke="#B7A888" strokeWidth={3} strokeDasharray="14 10" opacity={0.55} /><circle cx={286} cy={-52} r={42} fill="none" stroke="#3F5244" strokeWidth={5} opacity={0.35} />
         <circle cx={286} cy={-52} r={30} fill="none" stroke="#3F5244" strokeWidth={2.4} opacity={0.3} />
       </g>
 

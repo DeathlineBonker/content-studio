@@ -13,9 +13,7 @@ const LINES = [
   "Voice becomes transcript.",
   "Transcript becomes cues.",
   "human direction first —",
-  "AI execution second,",
-  "every stage checked",
-  "before it moves.",
+  "every stage checked.",
 ];
 
 export const InkThread: React.FC<{
@@ -87,7 +85,7 @@ export const InkThread: React.FC<{
         seen += line.length;
         const local = Math.max(0, Math.min(1, (write * totalChars - start) / line.length));
         const shown = line.slice(0, Math.ceil(local * line.length));
-        const y = 492 + li * 47;
+        const y = 500 + li * 58;
         const wave = Math.sin(li * 2.1) * waveAmp * 0.12;
         return (
           <g key={li}>
@@ -96,7 +94,7 @@ export const InkThread: React.FC<{
               y={y}
               fontFamily={typography.body}
               fontStyle="italic"
-              fontSize={43}
+              fontSize={47}
               fill={colors.soot}
               opacity={0.92}
             >

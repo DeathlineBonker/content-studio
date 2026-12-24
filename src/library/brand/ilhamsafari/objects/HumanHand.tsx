@@ -51,10 +51,13 @@ const Finger: React.FC<{
   );
 };
 
-export const HumanHand: React.FC<{curl?: number; pencil?: boolean}> = ({
+export const HumanHand: React.FC<{curl?: number; pencil?: boolean; pose?: string}> = ({
   curl = 0.3,
   pencil = false,
-}) => (
+  pose = 'hold',
+}) => {
+  const fc = pose === 'point' ? [1.25, 1.1, 0.95, 0.08] : pose === 'open' ? [0.25, 0.18, 0.15, 0.12] : pose === 'push' ? [0.7, 0.6, 0.55, 0.5] : [1.15, 1, 0.92, 0.78];
+  return (
   <g>
     <defs>
       <linearGradient id="hand-skin" x1="0" y1="0" x2="1" y2="0.4">
@@ -113,10 +116,10 @@ export const HumanHand: React.FC<{curl?: number; pencil?: boolean}> = ({
     ) : null}
 
     {/* jari: kelingking → telunjuk, menunjuk bawah-kiri */}
-    <Finger x={118} y={96} len={148} w={40} rot={14} curl={curl * 1.15} shade="#9A6B48" />
-    <Finger x={62} y={112} len={196} w={46} rot={6} curl={curl} shade="#9A6B48" />
-    <Finger x={4} y={118} len={216} w={48} rot={-3} curl={curl * 0.92} shade="#9A6B48" />
-    <Finger x={-56} y={110} len={204} w={47} rot={-13} curl={curl * 0.78} shade="#9A6B48" />
+    <Finger x={118} y={96} len={148} w={40} rot={14} curl={curl * fc[0]} shade="#9A6B48" />
+    <Finger x={62} y={112} len={196} w={46} rot={6} curl={curl * fc[1]} shade="#9A6B48" />
+    <Finger x={4} y={118} len={216} w={48} rot={-3} curl={curl * fc[2]} shade="#9A6B48" />
+    <Finger x={-56} y={110} len={204} w={47} rot={-13} curl={curl * fc[3]} shade="#9A6B48" />
 
     {/* ibu jari di sisi kiri telapak */}
     <g transform={`translate(-92 42) rotate(${-38 - curl * 16})`}>
@@ -129,3 +132,4 @@ export const HumanHand: React.FC<{curl?: number; pencil?: boolean}> = ({
     </g>
   </g>
 );
+};
