@@ -40,8 +40,15 @@ dan wajib di-reskin ke kit ini sebelum tampil di video final.
   bawah meja; reach/grip/lamp), `objects/InkThread` (gelombang → benang
   tinta menulis transcript), `objects/FoldStage` (kertas bertinta melipat
   jadi panggung mini berlapis), `objects/BrassGate` (gerbang kuningan +
-  lampu pemeriksaan sage), `objects/EmbossPlate` (plat IS emboss fisik,
-  satu per scene).
+  lampu pemeriksaan sage; + `GateNotch` takik kecil di garis arah),
+  `objects/EmbossPlate` (plat IS emboss fisik, satu per scene; press),
+  `objects/DeskBooks` (tumpukan buku editorial; open),
+  `objects/InkBottle` (botol tinta kaca soot; level/dip),
+  `objects/GenericSheet` (lembaran template generik antagonis;
+  foldAway/gloss). Total 10 komponen dunia meja kertas, semua kode
+  parametrik SVG/React, nol ilustrasi binary; bukti state 0/0,5/1 di
+  `_shared/gallery/component-sheet.png` (composition
+  `BrandComponentSheet`).
 - `diagrams/FolderTree`, `FiveStagePipeline`, `WorkflowMap`,
   `SystemArchitecture`, `BeforeAfter`.
 - `primitives/PaperSurface`, `Hairline`, `SageBadge`, `Eyebrow`,

@@ -19,7 +19,7 @@ export const MachineArm: React.FC<{
   const l2 = 270;
   const ex = Math.sin((a1 * Math.PI) / 180) * l1;
   const ey = -Math.cos((a1 * Math.PI) / 180) * l1;
-  const open = 14 + grip * 30;
+  const open = 36 - grip * 29; // grip = gaya menutup: 0 terbuka lebar, 1 menjepit takik
   return (
     <g>
       <defs>
@@ -58,8 +58,8 @@ export const MachineArm: React.FC<{
 
       {/* segmen bahu */}
       <g transform={`translate(0 -128) rotate(${a1})`}>
-        <rect x={-27} y={-l1} width={54} height={l1} rx={24} fill="url(#arm-brass)" />
-        <rect x={-27} y={-l1} width={15} height={l1} rx={7} fill="#F0DCA6" opacity={0.55} />
+        <rect x={-36} y={-l1} width={72} height={l1} rx={30} fill="url(#arm-brass)" />
+        <rect x={-36} y={-l1} width={20} height={l1} rx={9} fill="#F0DCA6" opacity={0.55} />
         {/* piston */}
         <rect x={34} y={-l1 + 40} width={13} height={l1 - 90} rx={6} fill="#6E6A5E" />
         <rect x={37} y={-l1 + 40} width={4} height={l1 - 90} fill="#CFC9B8" />
@@ -71,8 +71,8 @@ export const MachineArm: React.FC<{
 
       {/* segmen siku + gripper */}
       <g transform={`translate(${ex} ${-128 + ey}) rotate(${a1 + a2})`}>
-        <rect x={-21} y={-l2} width={42} height={l2} rx={19} fill="url(#arm-brass)" />
-        <rect x={-21} y={-l2} width={12} height={l2} rx={6} fill="#F0DCA6" opacity={0.55} />
+        <rect x={-29} y={-l2} width={58} height={l2} rx={25} fill="url(#arm-brass)" />
+        <rect x={-29} y={-l2} width={16} height={l2} rx={7} fill="#F0DCA6" opacity={0.55} />
         <path d={`M28 -16 Q48 ${-l2 / 2} 26 ${-l2 + 30}`} fill="none" stroke="#1E1D1A" strokeWidth={8} strokeLinecap="round" />
         <circle cx={0} cy={0} r={34} fill="url(#arm-dark)" stroke="#8A6A3C" strokeWidth={6} />
         <circle cx={0} cy={0} r={12} fill="#C9A35F" />
@@ -82,11 +82,19 @@ export const MachineArm: React.FC<{
         {/* pergelangan + gripper dua jari kuningan */}
         <g transform={`translate(0 ${-l2})`}>
           <circle cx={0} cy={0} r={26} fill="url(#arm-dark)" stroke="#8A6A3C" strokeWidth={5} />
+          {/* blok takik kertas yang dijepit gripper saat grip menutup */}
+          <g opacity={grip} transform={`translate(0 ${-64 - grip * 8})`}>
+            <rect x={-30} y={-42} width={60} height={84} fill="#F6F0E1" stroke="#C9B98F" strokeWidth={4} />
+            <rect x={-30} y={-42} width={60} height={20} fill={colors.sage} />
+            <line x1={-18} y1={2} x2={18} y2={2} stroke="#A99B7E" strokeWidth={5} strokeLinecap="round" />
+            <line x1={-18} y1={20} x2={8} y2={20} stroke="#A99B7E" strokeWidth={5} strokeLinecap="round" />
+            <circle cx={0} cy={-58} r={13} fill="#A9C6B0" stroke="#8A6A3C" strokeWidth={5} />
+          </g>
           <g transform={`rotate(${-open})`}>
-            <path d="M-8 0 Q-34 -52 -26 -112 Q-12 -118 -6 -104 Q-12 -54 6 -8 Z" fill="url(#arm-brass)" />
+            <path d="M-12 0 Q-52 -62 -40 -138 Q-20 -146 -10 -128 Q-18 -64 8 -10 Z" fill="url(#arm-brass)" stroke="#7A5C30" strokeWidth={3} />
           </g>
           <g transform={`rotate(${open})`}>
-            <path d="M8 0 Q34 -52 26 -112 Q12 -118 6 -104 Q12 -54 -6 -8 Z" fill="url(#arm-brass)" />
+            <path d="M12 0 Q52 -62 40 -138 Q20 -146 10 -128 Q18 -64 -8 -10 Z" fill="url(#arm-brass)" stroke="#7A5C30" strokeWidth={3} />
           </g>
           <circle cx={0} cy={-30} r={7} fill={colors.sage} opacity={0.9} />
         </g>

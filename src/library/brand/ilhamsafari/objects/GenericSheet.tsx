@@ -12,8 +12,8 @@ export const GenericSheet: React.FC<{foldAway?: number; gloss?: number}> = ({
   gloss = 0.7,
 }) => {
   const f = foldAway;
-  const foldX = 190 * (1 - f * 1.55); // tepi kanan menekuk ke kiri
-  const skew = f * 46;
+  const foldX = 190 * (1 - f * 1.85); // tepi kanan menekuk ke kiri
+  const skew = f * 72;
   const card = (x: number, y: number, w: number, h: number, c: string) => (
     <g key={`${x}-${y}`}>
       <rect x={x} y={y} width={w} height={h} rx={10} fill={c} />
@@ -23,7 +23,7 @@ export const GenericSheet: React.FC<{foldAway?: number; gloss?: number}> = ({
     </g>
   );
   return (
-    <g transform={`rotate(${f * 26}) scale(${1 - f * 0.34} ${1 - f * 0.12})`}>
+    <g transform={`rotate(${f * 34}) scale(${1 - f * 0.42} ${1 - f * 0.16})`}>
       <defs>
         <linearGradient id="generic-bg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#F4F7FC" />

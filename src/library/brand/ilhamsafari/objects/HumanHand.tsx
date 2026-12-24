@@ -18,7 +18,7 @@ const Finger: React.FC<{
   curl: number;
   shade: string;
 }> = ({x, y, len, w, rot, curl, shade}) => {
-  const bend = curl * 38;
+  const bend = curl * 54;
   const l1 = len * 0.46;
   const l2 = len * 0.34;
   const l3 = len * 0.24;
@@ -80,8 +80,9 @@ export const HumanHand: React.FC<{curl?: number; pencil?: boolean; pose?: string
     <ellipse cx={40} cy={86} rx={215} ry={44} fill="#7A6A4E" opacity={0.22} transform="rotate(-14 40 86)" />
 
     {/* lengan + manset sage keluar frame kanan-atas */}
-    <path d="M214 -182 L470 -438 L592 -316 L336 -60 Z" fill="url(#hand-sleeve)" />
-    <path d="M214 -182 L470 -438 L522 -386 L266 -130 Z" fill="#5D7763" opacity={0.6} />
+    <path d="M228 -164 L438 -374 L534 -278 L324 -68 Z" fill="url(#hand-sleeve)" />
+    <path d="M228 -164 L438 -374 L482 -330 L272 -120 Z" fill="#5D7763" opacity={0.6} />
+    <path d="M300 -210 L396 -114 M344 -254 L440 -158" stroke="#33463A" strokeWidth={5} opacity={0.45} />
     <path d="M196 -196 L342 -52 L296 -8 L150 -152 Z" fill="#F1EAD9" />
     <path d="M196 -196 L342 -52 L322 -32 L176 -176 Z" fill="#DCD0B6" />
     <path d="M228 -164 L356 -36" stroke="#B7A888" strokeWidth={5} opacity={0.7} />
@@ -104,22 +105,28 @@ export const HumanHand: React.FC<{curl?: number; pencil?: boolean; pose?: string
     <path d="M-30 -96 Q10 -30 4 66" fill="none" stroke="#A97A52" strokeWidth={3} opacity={0.4} />
     <path d="M52 -104 Q78 -34 66 58" fill="none" stroke="#A97A52" strokeWidth={3} opacity={0.35} />
 
-    {/* pensil sage di genggaman (di belakang jari tengah, di depan telapak) */}
-    {pencil ? (
-      <g transform="translate(-58 118) rotate(24)">
-        <rect x={-9} y={-196} width={18} height={196} fill={colors.sage} />
-        <rect x={-9} y={-196} width={6} height={196} fill="#5D7763" />
-        <path d="M-9 0 L0 44 L9 0 Z" fill="#E8D3AC" />
-        <path d="M-3.4 27 L0 44 L3.4 27 Z" fill={colors.soot} />
-        <rect x={-9} y={-214} width={18} height={18} fill="#B08D57" />
-      </g>
-    ) : null}
-
     {/* jari: kelingking → telunjuk, menunjuk bawah-kiri */}
     <Finger x={118} y={96} len={148} w={40} rot={14} curl={curl * fc[0]} shade="#9A6B48" />
     <Finger x={62} y={112} len={196} w={46} rot={6} curl={curl * fc[1]} shade="#9A6B48" />
     <Finger x={4} y={118} len={216} w={48} rot={-3} curl={curl * fc[2]} shade="#9A6B48" />
     <Finger x={-56} y={110} len={204} w={47} rot={-13} curl={curl * fc[3]} shade="#9A6B48" />
+
+    {/* pensil sage panjang di depan jari: ujung grafit di (-69,301),
+        titik kontak yang dipakai scene untuk garis/takik/plat */}
+    {pencil ? (
+      <g>
+        <ellipse cx={-66} cy={306} rx={30} ry={8} fill="#7A6A4E" opacity={0.35} />
+        <g transform="translate(-20 20) rotate(10)">
+          <rect x={-11} y={-210} width={22} height={400} fill={colors.sage} />
+          <rect x={-11} y={-210} width={7} height={400} fill="#5D7763" />
+          <rect x={5} y={-210} width={6} height={400} fill="#2E3E33" opacity={0.55} />
+          <path d="M-11 190 L0 285 L11 190 Z" fill="#E8D3AC" />
+          <path d="M-4.2 258 L0 285 L4.2 258 Z" fill={colors.soot} />
+          <rect x={-11} y={-238} width={22} height={28} fill="#B08D57" />
+          <rect x={-11} y={-238} width={22} height={7} fill="#EAD096" />
+        </g>
+      </g>
+    ) : null}
 
     {/* ibu jari di sisi kiri telapak */}
     <g transform={`translate(-92 42) rotate(${-38 - curl * 16})`}>

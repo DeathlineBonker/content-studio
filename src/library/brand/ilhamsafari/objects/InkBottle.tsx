@@ -36,10 +36,15 @@ export const InkBottle: React.FC<{level?: number; dip?: number}> = ({
         fill="url(#bottle-ink)" opacity={0.92} />
       {/* permukaan tinta + riple celup */}
       <ellipse cx={0} cy={inkY - 4} rx={70} ry={10} fill="#454138" opacity={0.9} />
-      <ellipse cx={0} cy={inkY - 4} rx={18 + dip * 44} ry={3 + dip * 7}
-        fill="none" stroke="#A9C6B0" strokeWidth={3} opacity={dip * 0.85} />
-      <ellipse cx={0} cy={inkY - 4} rx={8 + dip * 22} ry={2 + dip * 4}
-        fill="none" stroke="#EAF3EC" strokeWidth={2.4} opacity={dip * 0.9} />
+      <ellipse cx={0} cy={inkY - 4 - dip * 10} rx={16 + dip * 58} ry={3 + dip * 13}
+        fill="none" stroke="#A9C6B0" strokeWidth={3 + dip * 3} opacity={dip} />
+      <ellipse cx={0} cy={inkY - 4 - dip * 10} rx={8 + dip * 34} ry={2 + dip * 8}
+        fill="none" stroke="#EAF3EC" strokeWidth={2.4 + dip * 2} opacity={dip} />
+      {/* percik tinta naik saat dip */}
+      {[-38, -14, 16, 40].map((x, i) => (
+        <circle key={x} cx={x} cy={inkY - 18 - dip * (34 + i * 9)} r={3 + dip * 4}
+          fill="#2B2A24" opacity={dip * 0.9} />
+      ))}
       {/* facet kaca + highlight */}
       <path d="M-72 0 L-80 -108 Q-80 -132 -52 -142 L-38 -146 L-44 2 Z" fill="#8A8474" opacity={0.35} />
       <path d="M-56 -128 Q-62 -60 -54 -8" fill="none" stroke="#F4EEDC" strokeWidth={9}

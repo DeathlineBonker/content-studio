@@ -35,3 +35,25 @@
 - Builder TIDAK mengklaim pass. Verifier terpisah + person check
   James menentukan. Stage05 render forbidden, tidak disentuh/
   didispatch.
+
+## Repair iteration 2 (checkpoint1 verifier defects)
+
+James: lanjut semua iterasi sampai render (2026-12-24), tanpa menunggu
+checkpoint; budget preview total maks 4, checkpoint1 memakai 1.
+Perbaikan iteration 2: CI unused `sClosing` kini dipakai glide plat;
+kit.md mendaftarkan DeskBooks/InkBottle/GenericSheet (10 komponen);
+component sheet layout 2x5 ter-clip per sel, skala lebih besar, label
+0/0,5/1, delta parameter diperkuat (press plat, open buku, dip botol,
+curl tangan, grip arm); caption opacity penuh selalu, teks transcript
+in-scene dihapus (goresan tinta tanpa huruf, tidak menduplikasi
+caption, tidak ditusuk garis sage); garis sage memudar saat kertas
+melipat jadi panggung; MachineArm lebih besar/tebal, grip = gaya
+menutup menjepit blok takik, hanya bangun di beat system.machine lalu
+mundur; pensil tangan dipanjangkan di depan jari dengan ujung grafit
+titik kontak tetap, track tangan dihitung dari target kontak (plat,
+garis, takik, tinta, sayap panggung, tepi lembaran generik), skala
+tangan tetap 0,58; gerbang terbuka jelas sebelum midpoint beat gate;
+lembaran generik melipat terlihat, tangan hanya di tepi kiri; plat IS
+ukuran tetap 196 di semua beat, jalur busur margin -> lantai panggung
+-> closing. Builder tetap TIDAK mengklaim pass; verifier + person
+check James.

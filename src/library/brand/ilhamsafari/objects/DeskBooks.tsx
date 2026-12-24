@@ -33,8 +33,8 @@ const Book: React.FC<{
 );
 
 export const DeskBooks: React.FC<{open?: number}> = ({open = 0}) => {
-  const spread = open * 150;
-  const lift = open * 26;
+  const spread = open * 270;
+  const lift = open * 62;
   return (
     <g>
       <defs>
@@ -49,7 +49,7 @@ export const DeskBooks: React.FC<{open?: number}> = ({open = 0}) => {
       {/* buku atas membuka: dua halaman menyebar dari punggung tengah */}
       <g transform={`translate(0 ${-128 - lift})`}>
         <ellipse cx={6} cy={44} rx={210} ry={15} fill="#7A6A4E" opacity={0.28} />
-        <g transform={`rotate(${-open * 7})`}>
+        <g transform={`rotate(${-open * 15})`}>
           <path d={`M0 26 L${-168 - spread * 0.4} ${6 - open * 30} L${-168 - spread * 0.4} ${-44 - open * 18} L0 ${-26} Z`}
             fill="url(#books-page)" stroke="#D8CCB2" strokeWidth={2} />
           {[0, 1, 2, 3].map((i) => (
@@ -58,7 +58,7 @@ export const DeskBooks: React.FC<{open?: number}> = ({open = 0}) => {
               strokeLinecap="round" opacity={0.55 * open + 0.12} />
           ))}
         </g>
-        <g transform={`rotate(${open * 7})`}>
+        <g transform={`rotate(${open * 15})`}>
           <path d={`M0 26 L${168 + spread * 0.4} ${6 - open * 30} L${168 + spread * 0.4} ${-44 - open * 18} L0 ${-26} Z`}
             fill="url(#books-page)" stroke="#D8CCB2" strokeWidth={2} />
           {[0, 1, 2, 3].map((i) => (
@@ -70,7 +70,7 @@ export const DeskBooks: React.FC<{open?: number}> = ({open = 0}) => {
           {/* sketsa plat kecil di halaman kanan */}
           <rect x={72} y={-34 - open * 12} width={52} height={52} fill="none"
             stroke={colors.sage} strokeWidth={3} opacity={0.25 + open * 0.6}
-            transform={`rotate(${-open * 7} 98 -8)`} />
+            transform={`rotate(${-open * 15} 98 -8)`} />
         </g>
         {/* punggung tengah + sampul bawah */}
         <path d={`M${-176 - spread * 0.4} ${34 - open * 24} L0 46 L${176 + spread * 0.4} ${34 - open * 24} L${168 + spread * 0.4} ${14 - open * 28} L0 26 L${-168 - spread * 0.4} ${14 - open * 28} Z`}

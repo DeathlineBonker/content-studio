@@ -53,35 +53,54 @@ const BrandKitGallery: React.FC = () => {
 };
 
 /* Component sheet full-code: tiap komponen kit pada state 0 / 0.5 / 1
-   berdampingan — bukti parameter mengubah geometri, bukan gambar diam. */
+   berdampingan, ter-clip per sel — bukti parameter mengubah geometri.
+   Layout 2 kolom x 5 baris agar komponen lebar tidak overflow/kecil. */
 const SHEET_CELLS: [string, (v: number) => React.ReactNode][] = [
-  ["LivingDesk panel", (v) => <g transform="translate(-660 -430) scale(0.36)"><LivingDesk panelOpen={v} machineGlow={v} /></g>],
-  ["HumanHand curl", (v) => <g transform="translate(0 40) scale(0.34)"><HumanHand curl={v} pencil pose="hold" /></g>],
-  ["MachineArm reach/grip", (v) => <g transform="translate(0 150) scale(0.3)"><MachineArm reach={v} grip={v} lamp={v} /></g>],
-  ["InkThread write", (v) => <g transform="translate(-330 -260) scale(0.3)"><InkThread progress={Math.max(0.15, v)} write={v} /></g>],
-  ["FoldStage fold", (v) => <g transform="translate(0 130) scale(0.34)"><FoldStage fold={v} glow={v} /></g>],
-  ["BrassGate open", (v) => <g transform="translate(0 160) scale(0.42)"><BrassGate open={v} lamp={v} /></g>],
-  ["EmbossPlate press", (v) => <g transform="translate(0 0)"><EmbossPlate size={150} press={v} /></g>],
-  ["DeskBooks open", (v) => <g transform="translate(0 120) scale(0.42)"><DeskBooks open={v} /></g>],
-  ["InkBottle dip", (v) => <g transform="translate(0 130) scale(0.62)"><InkBottle level={0.35 + v * 0.5} dip={v} /></g>],
-  ["GenericSheet foldAway", (v) => <g transform="translate(0 0) scale(0.42)"><GenericSheet foldAway={v} gloss={0.8} /></g>],
+  ["LivingDesk panel", (v) => <g transform="scale(0.165) translate(-960 -560)"><LivingDesk panelOpen={v} machineGlow={v} /></g>],
+  ["HumanHand curl", (v) => <g transform="scale(0.24) translate(-215 30)"><HumanHand curl={v} pencil pose="hold" /></g>],
+  ["MachineArm reach/grip", (v) => <g transform="scale(0.21) translate(0 390)"><MachineArm reach={0.25 + v * 0.7} grip={v} lamp={v} /></g>],
+  ["InkThread write", (v) => <g transform="scale(0.34) translate(-880 -700)"><InkThread progress={Math.max(0.2, v)} write={v} /></g>],
+  ["FoldStage fold", (v) => <g transform="scale(0.32) translate(0 215)"><FoldStage fold={v} glow={v} /></g>],
+  ["BrassGate open", (v) => <g transform="scale(0.31) translate(-40 245)"><BrassGate open={v} lamp={v} /></g>],
+  ["EmbossPlate press", (v) => <EmbossPlate size={150} press={v} />],
+  ["DeskBooks open", (v) => <g transform="scale(0.52) translate(0 92)"><DeskBooks open={v} /></g>],
+  ["InkBottle dip", (v) => <g transform="scale(0.68) translate(-25 95)"><InkBottle level={0.18 + v * 0.72} dip={v} /></g>],
+  ["GenericSheet foldAway", (v) => <g transform="scale(0.47)"><GenericSheet foldAway={v} gloss={0.8} /></g>],
 ];
 const BrandComponentSheet: React.FC = () => (
   <div style={{width: 1920, height: 1080, background: "#E9E1D0", position: "relative"}}>
     <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
+      <defs>
+        {SHEET_CELLS.map((_, i) => [0, 1, 2].map((j) => {
+          const cx = (i % 2) * 960 + 252 + j * 300;
+          const cy = Math.floor(i / 2) * 216 + 118;
+          return (
+            <clipPath key={`${i}-${j}`} id={`sheet-clip-${i}-${j}`}>
+              <rect x={cx - 146} y={cy - 84} width={292} height={168} />
+            </clipPath>
+          );
+        }))}
+      </defs>
       {SHEET_CELLS.map(([label, render], i) => {
-        const cx = (i % 5) * 384 + 192;
-        const cy = Math.floor(i / 5) * 540 + 270;
+        const x0 = (i % 2) * 960;
+        const y0 = Math.floor(i / 2) * 216;
         return (
           <g key={label}>
-            <rect x={cx - 184} y={cy - 262} width={368} height={524} fill="#F6F0E1" stroke="#D8CCB2" strokeWidth={2} />
-            {[0, 0.5, 1].map((v, j) => (
-              <g key={v} transform={`translate(${cx - 118 + j * 118} ${cy - 30}) scale(0.62)`}>
-                {render(v)}
-                <text x={0} y={215} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={25} fill="#5E5953">{v}</text>
-              </g>
-            ))}
-            <text x={cx} y={cy + 238} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={23} letterSpacing={1} fill="#3F5244">{label}</text>
+            <rect x={x0 + 8} y={y0 + 8} width={944} height={200} fill="#F6F0E1" stroke="#D8CCB2" strokeWidth={2} />
+            <text x={x0 + 28} y={y0 + 42} fontFamily="JetBrains Mono, monospace" fontSize={21} letterSpacing={1} fill="#3F5244">{label}</text>
+            {[0, 0.5, 1].map((v, j) => {
+              const cx = x0 + 252 + j * 300;
+              const cy = y0 + 118;
+              return (
+                <g key={v}>
+                  <rect x={cx - 146} y={cy - 84} width={292} height={168} fill="#FBF7EC" stroke="#E3DDD3" strokeWidth={1.5} />
+                  <g clipPath={`url(#sheet-clip-${i}-${j})`}>
+                    <g transform={`translate(${cx} ${cy})`}>{render(v)}</g>
+                  </g>
+                  <text x={cx} y={cy + 104} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={22} fontWeight="bold" fill="#5E5953">{v}</text>
+                </g>
+              );
+            })}
           </g>
         );
       })}
