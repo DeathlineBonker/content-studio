@@ -1,3 +1,2 @@
-# Ilham Safari brand library
-
-On-brand design system. Generic library is mechanics only.
+# Ilham Safari brand
+Warm paper calm, machine underneath. Tokens in tokens/, objects in objects/BrandObjects.tsx. Font stacks Cormorant Garamond/Times/JetBrains Mono with fallbacks; font file loading not yet in repo (license/asset gate M7), do not claim loaded. Motion: spring damping15, ease .16,1,.3,1, enter18/hold24/exit14, stagger4. Generic = mechanics only, must reskin; dark-blue SaaS forbidden in final.
