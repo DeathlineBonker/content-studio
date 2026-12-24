@@ -33,6 +33,7 @@ jobs:
       - name: Validate template and sample
         run: |
           node scripts/validate.mjs _templates/video
+          node .agents/skills/icm-03-cues/scripts/validate-cues.mjs videos/2026-12-24-brand-system-test
           node scripts/validate.mjs videos/2026-12-24-brand-system-test
       - name: Composition registry smoke test
         run: npx remotion compositions

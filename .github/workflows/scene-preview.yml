@@ -35,19 +35,19 @@ jobs:
           mkdir -p /tmp/stills
           python3 - <<'PY' > /tmp/panels.txt
           import json
-          cues=json.load(open("videos/${{ inputs.slug }}/03_cues/cues.json"))
-          for c in cues: print(c["id"], int((c["start"]+c["end"])/2*30))
+          data=json.load(open("videos/${{ inputs.slug }}/03_cues/cues.json")); cues=data["panels"] if isinstance(data,dict) else data
+          for c in cues: print(c["panelId"], c["time"]["previewFrame"])
           PY
           while read id frame; do npx remotion still src/index.ts "${{ inputs.composition }}" "/tmp/stills/$id.png" --frame=$frame; done < /tmp/panels.txt
           python3 - <<'PY'
           from PIL import Image,ImageDraw
           import json
-          cues=json.load(open("videos/${{ inputs.slug }}/03_cues/cues.json"))
+          data=json.load(open("videos/${{ inputs.slug }}/03_cues/cues.json")); cues=data["panels"] if isinstance(data,dict) else data
           cols=3; rows=(len(cues)+cols-1)//cols; W,H=640,400
           sheet=Image.new('RGB',(cols*W,rows*H),(251,249,245)); d=ImageDraw.Draw(sheet)
           for i,c in enumerate(cues):
-              im=Image.open(f"/tmp/stills/{c['id']}.png").resize((W,360)); x=(i%cols)*W; y=(i//cols)*H
-              sheet.paste(im,(x,y)); d.rectangle([x,y+360,x+W,y+H],fill=(24,24,22)); d.text((x+16,y+372),f"{c['id']} {c['start']:.2f}-{c['end']:.2f}s {c['quote'][:48]}",fill=(234,230,223))
+              im=Image.open(f"/tmp/stills/{c['panelId']}.png").resize((W,360)); x=(i%cols)*W; y=(i//cols)*H
+              sheet.paste(im,(x,y)); d.rectangle([x,y+360,x+W,y+H],fill=(24,24,22)); d.text((x+16,y+372),f"{c['panelId']} {c['start']:.2f}-{c['end']:.2f}s thumb:{c['thumbnail']} {c['quote'][:32]}",fill=(234,230,223))
           sheet.save("videos/${{ inputs.slug }}/04_scene/contact-sheet.png")
           PY
       - name: Commit contact sheet

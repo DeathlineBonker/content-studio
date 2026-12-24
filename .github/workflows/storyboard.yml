@@ -1,0 +1,36 @@
+name: Storyboard Panels
+"on":
+  workflow_dispatch:
+    inputs:
+      slug:
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: storyboard-${{ inputs.slug }}
+  cancel-in-progress: false
+jobs:
+  storyboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Guard slug
+        run: echo "${{ inputs.slug }}" | grep -Eq '^[a-z0-9][a-z0-9-]*$'
+      - name: Generate panels sheet styleframes animatic
+        run: |
+          pip install "pillow>=11,<13"
+          python3 scripts/storyboard-panels.py "videos/${{ inputs.slug }}"
+      - name: Validate cues
+        run: |
+          node .agents/skills/icm-03-cues/scripts/validate-cues.mjs "videos/${{ inputs.slug }}"
+          node scripts/validate.mjs "videos/${{ inputs.slug }}"
+      - name: Commit storyboard outputs
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "videos/${{ inputs.slug }}/03_cues"; git diff --cached --quiet || git commit -m "stage 03: storyboard panels ${{ inputs.slug }}"; git push

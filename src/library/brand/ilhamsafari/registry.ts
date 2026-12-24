@@ -1,1 +1,26 @@
-export const brandRegistry=[{name:"PaperSurface",status:"preview-pass",evidence:"BrandFoundationPreview"},{name:"Monogram",status:"preview-pass",evidence:"BrandFoundationPreview"},{name:"Wordmark",status:"preview-pass",evidence:"BrandFoundationPreview"},{name:"Waveform",status:"candidate",evidence:"BrandSystemTest Stage04 v2"},{name:"TranscriptLines",status:"candidate",evidence:"BrandSystemTest Stage04 v2"},{name:"CueCard",status:"candidate",evidence:"BrandSystemTest Stage04 v2"},{name:"GateRow",status:"candidate",evidence:"BrandSystemTest Stage04 v2"},{name:"OperatorArrow",status:"candidate",evidence:"BrandSystemTest Stage04 v2"},{name:"SceneFrame",status:"candidate",evidence:"BrandSystemTest Stage04 v2"},{name:"GenericReject",status:"candidate",evidence:"BrandSystemTest Stage04 v2"},{name:"FinalPlate",status:"candidate",evidence:"BrandSystemTest Stage04 v2"}] as const;
+export const brandRegistry=[
+{name:"PaperSurface",status:"preview-pass",evidence:"BrandFoundationPreview"},
+{name:"Monogram",status:"preview-pass",evidence:"BrandFoundationPreview"},
+{name:"Wordmark",status:"preview-pass",evidence:"BrandFoundationPreview"},
+{name:"Waveform",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"TranscriptLines",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"CueCard",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"GateRow",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"OperatorArrow",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"SceneFrame",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"GenericReject",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"FinalPlate",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"PaperDesk",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"ArchivalPaperTexture",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"MachineBay",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"FolderFactory",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"GateDoor",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"OperatorFigure",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"DirectionRail",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"WaveformRibbon",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"TranscriptSheet",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"SceneViewport",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"PassStamp",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"RenderPress",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"},
+{name:"BrandPlate",status:"candidate",evidence:"Stage03 storyboard spec 2026-12-24; Stage04 implementation pending person check"}
+] as const;

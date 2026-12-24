@@ -24,12 +24,12 @@
     "03_cues": {
       "state": "waiting-person-check",
       "personCheck": "pending",
-      "revision": "real illustration storyboard standard"
+      "revision": "storyboard system: thumbnails/styleframes/cue X-sheet/animatic"
     },
     "04_scene": {
-      "state": "blocked-revise",
+      "state": "blocked",
       "personCheck": "revise",
-      "revision": "v2 rejected quality; rebuild only after Stage03 pass"
+      "revision": "rebuild only after Stage03 storyboard pass"
     },
     "05_render": {
       "state": "blocked",
