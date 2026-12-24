@@ -1,0 +1,1 @@
+import React from "react";import {colors} from "../tokens";export const DarkInsetPlate:React.FC<{children?:React.ReactNode}>=({children})=><div style={{display:"block",gap:48,background:colors.dark,border:`1px solid ${colors.hairline}`,borderRadius:8,padding:48,color:colors.warmLinen}}>{children}</div>;

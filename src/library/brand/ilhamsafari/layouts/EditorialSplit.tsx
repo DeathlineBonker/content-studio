@@ -1,0 +1,1 @@
+import React from "react";import {colors} from "../tokens";export const EditorialSplit:React.FC<{children?:React.ReactNode}>=({children})=><div style={{display:"flex",gap:48,background:colors.linen,border:`1px solid ${colors.hairline}`,borderRadius:8,padding:48,color:colors.soot}}>{children}</div>;

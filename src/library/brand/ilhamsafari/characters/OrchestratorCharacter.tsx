@@ -1,0 +1,1 @@
+import React from "react";import {OperatorAvatar} from "../avatars";import {typography,colors} from "../tokens";export const OrchestratorCharacter:React.FC=()=><div style={{textAlign:"center"}}><OperatorAvatar size={180}/><div style={{fontFamily:typography.mono,color:colors.sage,letterSpacing:3,textTransform:"uppercase",marginTop:16}}>Orchestrator</div></div>;

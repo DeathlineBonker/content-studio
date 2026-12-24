@@ -1,0 +1,1 @@
+import React from "react";import {colors,typography} from "../tokens";export const FiveStagePipeline:React.FC=()=><div style={{border:`1px solid ${colors.hairline}`,background:colors.paper,padding:36,fontFamily:typography.mono,fontSize:30,color:colors.soot}}>00 Source → 01 Voice → 02 Transcript → 03 Cues → 04 Scene → 05 Render</div>;

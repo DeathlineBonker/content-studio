@@ -1,0 +1,1 @@
+import React from "react";import {colors,typography} from "../tokens";export const BeforeAfter:React.FC=()=><div style={{border:`1px solid ${colors.hairline}`,background:colors.paper,padding:36,fontFamily:typography.mono,fontSize:30,color:colors.soot}}>Scattered manual work → System you can run</div>;
