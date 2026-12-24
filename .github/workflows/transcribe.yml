@@ -2,11 +2,26 @@ name: Transcribe
 "on":
   workflow_dispatch:
     inputs:
-      slug: {description: Video slug under videos/, required: true, type: string}
-      language: {description: Spoken language code, required: true, default: en, type: string}
-      model: {description: Whisper model, required: true, default: base, type: choice, options: [tiny, base, small, medium]}
-permissions: {contents: write}
-concurrency: {group: transcribe-${{ inputs.slug }}, cancel-in-progress: false}
+      slug:
+        description: Video slug under videos/
+        required: true
+        type: string
+      language:
+        description: Spoken language code
+        required: true
+        default: en
+        type: string
+      model:
+        description: Whisper model
+        required: true
+        default: base
+        type: choice
+        options: [tiny, base, small, medium]
+permissions:
+  contents: write
+concurrency:
+  group: transcribe-${{ inputs.slug }}
+  cancel-in-progress: false
 jobs:
   transcribe:
     runs-on: ubuntu-latest
@@ -14,7 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: '3.12', cache: pip}
+        with:
+          python-version: '3.12'
       - name: Install faster-whisper
         run: pip install faster-whisper==1.2.1
       - name: Transcribe voice
