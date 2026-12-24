@@ -22,6 +22,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Render stills contact sheet
         run: |
+          pip install pillow
           mkdir -p /tmp/stills
           for frame in 15 75 180 330 420 540 630 735 840; do npx remotion still src/index.ts "${{ inputs.composition }}" "/tmp/stills/$frame.png" --frame=$frame; done
           python3 - <<'PY'
