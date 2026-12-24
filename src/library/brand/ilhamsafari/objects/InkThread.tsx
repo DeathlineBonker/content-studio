@@ -83,7 +83,7 @@ export const InkThread: React.FC<{
         const start = seen;
         seen += line.length;
         const local = Math.max(0, Math.min(1, (write * totalChars - start) / line.length));
-        const shown = line.slice(0, Math.ceil(local * line.length));
+        const words = line.split(" "); const shown = words.slice(0, Math.ceil(local * words.length)).join(" ");
         const y = 500 + li * 58;
         const wave = Math.sin(li * 2.1) * waveAmp * 0.12;
         return (
@@ -100,7 +100,7 @@ export const InkThread: React.FC<{
               {shown}
             </text>
             {local > 0 && local < 1 ? (
-              <circle cx={712 + wave + shown.length * 16.4} cy={y - 10} r={5} fill={colors.soot} />
+              <circle cx={712 + wave + shown.length * 17} cy={y - 10} r={5} fill={colors.soot} />
             ) : null}
           </g>
         );

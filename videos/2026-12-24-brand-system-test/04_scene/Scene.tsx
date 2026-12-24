@@ -126,7 +126,8 @@ const HAND = [
   [24.4, 1720, 520, 10, 0.65, 1],
   [25.3, 1560, 210, 4, 0.35, 1],
   [26.6, 1300, 170, 0, 0.3, 1],
-  [27.0, 1620, -90, 8, 0.26, 0],
+  [27.3, 1500, 120, 6, 0.28, 1],
+  [28.5, 1720, -140, 10, 0.24, 0],
   [29.28, 1700, -180, 10, 0.24, 0],
 ];
 
@@ -185,10 +186,10 @@ export const BrandSystemTestScene: React.FC = () => {
   const pencil = t >= cue("system").start && t < cue("system.machine").start;
 
   /* Plat IS satu-satunya: margin opening → meluncur jadi plat closing. */
-  const plateToStage = pe(t, 17.7, 19.2);
+  const plateToStage = pe(t, 16.8, 19.4);
   const plateX = lerp(lerp(285, 1010, plateToStage), 960, closing.plateGlide);
   const plateY = lerp(lerp(452, 698, plateToStage), 468, closing.plateGlide) - (1 - opening.plateIn) * 130;
-  const plateScale = lerp(lerp(1.05, 0.55, plateToStage), 1.55, closing.plateGlide);
+  const plateScale = lerp(lerp(1.05, 0.55, plateToStage), 1.9, closing.plateGlide);
   const platePress = Math.max(opening.platePress, pe(t, 27.9, 28.4));
 
   const nowMs = t * 1000;
@@ -263,14 +264,14 @@ export const BrandSystemTestScene: React.FC = () => {
 
           {/* lengan mesin di bawah meja, mengikuti garis, tidak mendahului */}
           <g
-            transform={`translate(${lerp(machine.armX, 720, pe(t, 12.6, 13.8))} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 12.6, 14.2) * 230 + closing.foldBack * 60}) scale(${lerp(0.8, 0.5, pe(t, 12.6, 13.8))})`}
+            transform={`translate(${lerp(machine.armX, 720, pe(t, 12.6, 13.8))} ${lerp(1150, 1006, pe(t, 8.44, 9.6)) + pe(t, 12.6, 14.2) * 400 + closing.foldBack * 60}) scale(${lerp(0.8, 0.5, pe(t, 12.6, 13.8))})`}
             opacity={pe(t, 8.44, 8.7)}
           >
             <MachineArm reach={machine.armReach} grip={machine.armGrip} lamp={machineGlow} />
           </g>
 
           {/* gerbang kuningan di mulut panggung */}
-          <g transform={`translate(1310 ${748 + (1 - pe(t, 21.6, 23.0)) * 920 + closing.foldBack * 460}) scale(1.02)`}>
+          <g transform={`translate(1310 ${748 + (1 - pe(t, 21.6, 23.0)) * 920 + closing.foldBack * 920}) scale(1.02)`}>
             <BrassGate open={gate.gateOpen} lamp={gate.gateLamp} />
           </g>
 
