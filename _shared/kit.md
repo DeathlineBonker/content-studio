@@ -32,6 +32,16 @@ dan wajib di-reskin ke kit ini sebelum tampil di video final.
   di-re-export `objects/index.ts`): `Waveform`, `TranscriptLines`,
   `CueCard`, `GateRow`, `OperatorArrow`, `SceneFrame`, `FinalPlate`,
   `CaptionChunk`.
+- Dunia meja kertas hidup (Stage04 v2, render `<g>` SVG, gallery
+  `_shared/gallery/kit-*.png`, preview composition `BrandKitGallery`):
+  `objects/LivingDesk` (meja kertas bertekstur, panel terangkat, ruang
+  mesin + lampu sage), `objects/HumanHand` (tangan editorial stylized,
+  bukan likeness; curl + pensil), `objects/MachineArm` (lengan kuningan
+  bawah meja; reach/grip/lamp), `objects/InkThread` (gelombang → benang
+  tinta menulis transcript), `objects/FoldStage` (kertas bertinta melipat
+  jadi panggung mini berlapis), `objects/BrassGate` (gerbang kuningan +
+  lampu pemeriksaan sage), `objects/EmbossPlate` (plat IS emboss fisik,
+  satu per scene).
 - `diagrams/FolderTree`, `FiveStagePipeline`, `WorkflowMap`,
   `SystemArchitecture`, `BeforeAfter`.
 - `primitives/PaperSurface`, `Hairline`, `SageBadge`, `Eyebrow`,
@@ -56,6 +66,6 @@ dan wajib di-reskin ke kit ini sebelum tampil di video final.
   Times New Roman / JetBrains Mono dengan fallback, file font belum
   dimuat dari repo.
 - Cast likeness James/Nana, ruangan selain di atas, props selain di
-  atas: belum ada.
+  atas: belum ada. Tangan di kit adalah stylized editorial, bukan likeness.
 - Music dan SFX asset: belum ada file-nya (lihat `_shared/sound.md`).
 - Screenshot layar nyata tersimpan: belum ada (lihat `_shared/desk.md`).

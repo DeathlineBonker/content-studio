@@ -1,19 +1,21 @@
-# Stage04 check v2
-- Stage03 pass James; Stage04 v1 revise PPT; v2 fidelity repair
-- Brand import BrandObjects; caption chunk exact corrected
-| Panel | Component/object | Motion | Still |
-|---|---|---|---|
-|01A|Monogram IS|hairline draw|midpoint|
-|01B|Dark telemetry plate|slide up|midpoint|
-|02A|Folder+GateRow|gates light|midpoint|
-|02B|OperatorArrow|draw-on|midpoint|
-|02C|AI plate+GateRow|checks|midpoint|
-|03A|Waveform+TranscriptLines|morph|midpoint|
-|03B|TranscriptLines+CueCard|lift|midpoint|
-|03C|SceneFrame+CueCard+object|scale/move|midpoint|
-|04A|GateRow+PASS stamp|stamp unlock|midpoint|
-|05A|GenericReject|cross+exit|midpoint|
-|05B|FinalPlate|rise|midpoint|
-- Self-QC: distinct object/layout per panel, headline not caption, anti-PPT
-- Contact sheet labeled by Scene Preview workflow
-- Person check pending James; Stage05 render forbidden
+# Stage 04 check — Scene v2: Warm Paper Calm, Machine Underneath
+
+- Contract: stage04-scene-contract-v2 (James "eksekusi", Stage03 pass tercatat)
+- Scene: satu fungsi kontinu `Scene.tsx` membaca `03_cues/cues.json` (7 beat,
+  0–29,28 dtk) + `02_transcript/captions.json` (koreksi AI/cues). Beat =
+  section fungsi per cue id; meja/tangan/garis/mesin/tinta/panggung/gerbang/
+  plat yang sama hidup lintas beat; plat IS hanya satu. Kamera bergerak
+  kontinu, bukan cut slide. Tidak ada headline; caption bukan headline.
+- Komponen brand baru: LivingDesk, HumanHand, MachineArm, InkThread,
+  FoldStage, BrassGate, EmbossPlate — terdaftar `_shared/kit.md`, gallery
+  still `_shared/gallery/kit-*.png` dari GitHub Actions.
+- Konflik dicatat: brief lama `01_voice/brief.md` (must-show file nyata/tur
+  file) SUPERSEDED oleh cues kreatif yang dipass James; scene mengikuti cues.
+  Brief tidak diedit di batch ini.
+- Jujur belum ada: file font/logo binary di repo (stack Cormorant Garamond /
+  Times New Roman / JetBrains Mono + fallback, tidak diklaim ter-load);
+  music none; SFX cue = intent timing, asset belum ada, tidak dikarang.
+- Preview: GitHub Actions scene-preview — still midpoint 7 beat + still
+  transisi antar beat, contact sheet berlabel beat/waktu.
+- Builder TIDAK mengklaim pass. Verifier terpisah + person check James
+  menentukan. Stage05 render forbidden, tidak disentuh/didispatch.

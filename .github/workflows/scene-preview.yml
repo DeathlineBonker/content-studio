@@ -16,7 +16,7 @@ concurrency:
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - run: echo "${{ inputs.slug }}" | grep -Eq '^[a-z0-9][a-z0-9-]*$'
       - uses: actions/checkout@v4
@@ -24,14 +24,67 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg + label font
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Validate and stills (studio command, Stage03 gate inside)
+      - name: Validate and midpoint stills (studio command, Stage03 gate inside)
         run: |
           node scripts/validate.mjs "videos/${{ inputs.slug }}"
           node scripts/studio.mjs stills "${{ inputs.slug }}" "${{ inputs.composition }}"
-      - name: Commit contact sheet
+      - name: Transition stills, gallery stills, labeled contact sheet
+        env:
+          SLUG: ${{ inputs.slug }}
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          slug = os.environ["SLUG"]; comp = os.environ["COMPOSITION"]
+          root = f"videos/{slug}"
+          cues = json.load(open(f"{root}/03_cues/cues.json"))
+          fps = 30
+          def still(composition, frame, out):
+              subprocess.run(["npx", "remotion", "still", "src/index.ts", composition, out,
+                              f"--frame={frame}"], check=True)
+          items = []  # (file, label) urut beat, transisi, beat, ...
+          for i, cue in enumerate(cues):
+              mid = (cue["start"] + cue["end"]) / 2
+              f = f"{root}/04_scene/stills/beat-{i+1:02d}-{cue['id'].replace('.', '-')}.png"
+              items.append((f, f"{i+1:02d} {cue['id']} {mid:.1f}s"))
+              if i < len(cues) - 1:
+                  tf = f"{root}/04_scene/stills/transition-{i+1:02d}.png"
+                  still(comp, int(cue["end"] * fps), tf)
+                  items.append((tf, f"transisi {cue['end']:.1f}s"))
+          os.makedirs("_shared/gallery", exist_ok=True)
+          kit = ["living-desk", "human-hand", "machine-arm", "ink-thread",
+                 "fold-stage", "brass-gate", "emboss-plate"]
+          for i, name in enumerate(kit):
+              still("BrandKitGallery", i * 30 + 15, f"_shared/gallery/kit-{name}.png")
+          # label tiap still lalu susun contact sheet
+          font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          labeled = []
+          for i, (f, label) in enumerate(items):
+              out = f"/tmp/labeled-{i:02d}.png"
+              vf = (f"scale=640:360,drawtext=fontfile={font}:text='{label}':"
+                    "x=14:y=h-42:fontsize=25:fontcolor=white:"
+                    "box=1:boxcolor=black@0.62:boxborderw=8")
+              subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f, "-vf", vf,
+                              "-frames:v", "1", out], check=True)
+              labeled.append(out)
+          cols = 3
+          layout = "|".join(f"{(i % cols) * 640}_{(i // cols) * 360}" for i in range(len(labeled)))
+          cmd = ["ffmpeg", "-y", "-v", "error"]
+          for f in labeled:
+              cmd += ["-i", f]
+          cmd += ["-filter_complex",
+                  "".join(f"[{i}]" for i in range(len(labeled)))
+                  + f"xstack=inputs={len(labeled)}:layout={layout}[out]",
+                  "-map", "[out]", "-frames:v", "1", f"{root}/04_scene/contact-sheet.png"]
+          subprocess.run(cmd, check=True)
+          print(f"contact sheet: {len(items)} labeled stills, gallery: {len(kit)} kit stills")
+          PY
+      - name: Commit contact sheet, stills, gallery
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "videos/${{ inputs.slug }}/04_scene/contact-sheet.png"; git diff --cached --quiet || git commit -m "stage 04: contact sheet ${{ inputs.slug }}"; git push
+          git add "videos/${{ inputs.slug }}/04_scene/contact-sheet.png" "videos/${{ inputs.slug }}/04_scene/stills" "_shared/gallery"
+          git diff --cached --quiet || git commit -m "stage 04: contact sheet + stills + kit gallery ${{ inputs.slug }}"
+          git push

@@ -6,7 +6,7 @@
   "aspectRatios": [
     "16:9"
   ],
-  "currentStage": "03_cues",
+  "currentStage": "04_scene",
   "stages": {
     "00_source": {
       "state": "person-check-pass",
@@ -22,14 +22,15 @@
       "corrections": "AI not eye; cues not queues"
     },
     "03_cues": {
-      "state": "waiting-person-check",
-      "personCheck": "pending",
+      "state": "person-check-pass",
+      "personCheck": "pass",
+      "personCheckNote": "James: \"pass, lanjut stage 4\" 2026-12-24 20:43 +08",
       "revision": "creative revision: living paper desk, 7 beats"
     },
     "04_scene": {
-      "state": "blocked",
-      "personCheck": "revise",
-      "revision": "rebuild only after Stage03 pass"
+      "state": "waiting-person-check",
+      "personCheck": "pending",
+      "revision": "v2 scene kontinu meja kertas hidup, contract stage04-scene-contract-v2"
     },
     "05_render": {
       "state": "forbidden",
