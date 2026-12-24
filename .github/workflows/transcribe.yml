@@ -1,63 +1,24 @@
 name: Transcribe
-
 on:
   workflow_dispatch:
     inputs:
-      slug:
-        description: Video slug under videos/
-        required: true
-        type: string
-      language:
-        description: Spoken language code
-        required: true
-        default: id
-        type: string
-      model:
-        description: Whisper model
-        required: true
-        default: small
-        type: choice
-        options: [tiny, base, small, medium, large-v3-turbo]
-
-concurrency:
-  group: transcribe-${{ inputs.slug }}
-  cancel-in-progress: false
-
+      slug: {description: Video slug under videos/, required: true, type: string}
+      language: {description: Spoken language code, required: true, default: en, type: string}
+      model: {description: Whisper model, required: true, default: base, type: choice, options: [tiny, base, small, medium]}
+permissions: {contents: write}
+concurrency: {group: transcribe-${{ inputs.slug }}, cancel-in-progress: false}
 jobs:
   transcribe:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - name: Install FFmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          ffmpeg -version | head -1
-          ffprobe -version | head -1
-      - name: Cache Whisper.cpp and model
-        uses: actions/cache@v4
-        with:
-          path: whisper.cpp
-          key: whisper-cpp-1.5.5-${{ runner.os }}-${{ inputs.model }}
-      - name: Install deps
-        timeout-minutes: 3
-        run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - name: Install faster-whisper
+        run: pip install faster-whisper==1.2.1
       - name: Transcribe voice
-        run: node scripts/transcribe.mjs "${{ inputs.slug }}" "${{ inputs.language }}" "${{ inputs.model }}"
-      - name: Upload transcript package
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: transcript-${{ inputs.slug }}
-          path: videos/${{ inputs.slug }}/02_transcript/
-          if-no-files-found: warn
-          retention-days: 14
-
+        run: python scripts/transcribe.py "${{ inputs.slug }}" "${{ inputs.language }}" "${{ inputs.model }}"
       - name: Commit transcript to stage folder
         run: |
           git config user.name "github-actions[bot]"
